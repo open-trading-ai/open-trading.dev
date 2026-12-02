@@ -1,0 +1,7 @@
+node_modules
+.nx
+.git
+.vscode
+dist
+*.md
+!brand/voice.md

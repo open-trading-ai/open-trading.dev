@@ -1,0 +1,21 @@
+@use '../../../brand/tokens.scss';
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Syne:wght@600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--ot-font-body);
+  color: var(--ot-text);
+  background: var(--ot-body-bg);
+}
