@@ -14,6 +14,8 @@ export const siteUrls = {
     'https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/CHANGELOG.md',
   forum: 'https://forum.open-trading.ai/',
   communityGuidelines: 'https://open-trading.ai/community',
+  buyMeACoffee: 'https://buymeacoffee.com/interchouette',
+  paypal: 'https://paypal.me/interchouette',
   docs: 'https://docs.open-trading.dev/',
   docsGetStarted: 'https://docs.open-trading.dev/get-started/',
   docsDevelop: 'https://docs.open-trading.dev/develop/',
