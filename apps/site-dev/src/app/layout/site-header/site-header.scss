@@ -1,0 +1,80 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(0.75rem);
+  background: color-mix(in srgb, var(--ot-body-bg) 82%, transparent);
+  border-bottom: 0.0625rem solid var(--ot-border);
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ot-text);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.header__mark {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.header__wordmark {
+  font-family: var(--ot-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header__badge {
+  font-family: var(--ot-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ot-ask);
+  border: 0.0625rem solid color-mix(in srgb, var(--ot-ask) 45%, var(--ot-border));
+  border-radius: 0.3rem;
+  padding: 0.12rem 0.4rem;
+}
+
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.header__nav a {
+  color: var(--ot-text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.header__nav a:hover,
+.header__nav a.is-active {
+  color: var(--ot-text);
+}
+
+.header__cta {
+  min-height: 2.4rem;
+  padding-inline: 1rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 56rem) {
+  .header__cta {
+    width: 100%;
+  }
+}

@@ -1,43 +1,20 @@
-.shell {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
-  max-width: 40rem;
-  margin: 0 auto;
-}
-
-.shell__brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.shell__mark {
-  display: block;
-  width: 3rem;
-  height: 3rem;
-}
-
-.shell__title {
-  margin: 0;
-  font-family: var(--ot-font-display);
-  font-size: 2rem;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 40;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.4rem;
+  background: var(--ot-primary);
+  color: var(--ot-on-primary);
+  text-decoration: none;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
-.shell__lede {
-  margin: 0;
-  color: var(--ot-text-muted);
-  font-size: 1.125rem;
-  line-height: 1.5;
+.skip-link:focus {
+  top: 1rem;
 }
 
-.shell__meta {
-  margin: 0;
-  color: var(--ot-primary);
-  font-size: 0.875rem;
+.main {
+  min-height: 60vh;
 }

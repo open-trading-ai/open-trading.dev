@@ -1,0 +1,70 @@
+<article class="ot-page ot-page--wide ot-container">
+  <header class="ot-page__header ot-motion-hero">
+    <p class="ot-page__eyebrow">MCP</p>
+    <h1 class="ot-page__title">Same product, agent-shaped</h1>
+    <p class="ot-page__lede">
+      OpenTrading ships a Model Context Protocol server so editors and agents
+      can call markets, plans, alerts, and watchlists without scraping the UI.
+    </p>
+  </header>
+
+  <section class="ot-page__section ot-motion-reveal" aria-labelledby="mcp-how">
+    <h2 id="mcp-how">How it plugs in</h2>
+    <p>
+      Cursor uses stdio via the repo launcher. Claude Desktop can point at the
+      same script. MCP Inspector prefers HTTP on loopback
+      (<code class="inline">make run-mcp-http</code>). Live feed and order book
+      need the Rust API; alerts and watchlists need Nest.
+    </p>
+    <div class="ot-term">
+      <div class="ot-term__bar">
+        <span class="ot-term__dots" aria-hidden="true"></span>
+        <span class="ot-term__title">env (defaults)</span>
+      </div>
+      <pre class="ot-term__body">OT_RUST_URL=http://localhost:2000
+OT_NEST_URL=http://localhost:3000
+<span class="ot-term__comment"># optional: OT_NEST_SESSION for shared browser cookie</span></pre>
+    </div>
+  </section>
+
+  <section class="domains" aria-labelledby="mcp-domains">
+    <h2 id="mcp-domains" class="domains__heading">Tool domains</h2>
+    <p class="domains__lede">
+      Dozens of typed tools on the public router — markets through watchlists.
+      Rebuild the binary and reload MCP servers after catalog changes so
+      <code class="inline">tools/list</code> matches reality.
+    </p>
+    <ul class="domains__list">
+      @for (domain of domains; track domain.title) {
+      <li class="domains__item">
+        <h3 class="domains__title">{{ domain.title }}</h3>
+        <p class="domains__body">{{ domain.body }}</p>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="mcp-smoke">
+    <h2 id="mcp-smoke">Smoke</h2>
+    <p>
+      Host hybrid up, then
+      <code class="inline">./scripts/smoke-product-mcp.sh</code>. Hosted demo
+      keeps MCP HTTP disabled — use a local stack for agent work.
+    </p>
+    <div class="ot-page__actions">
+      <a class="ot-btn ot-btn--primary" routerLink="/get-started">Get started</a>
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.docsMcp"
+        rel="noopener noreferrer"
+        >Docs: MCP</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.github"
+        rel="noopener noreferrer"
+        >backend/crates/mcp</a
+      >
+    </div>
+  </section>
+</article>

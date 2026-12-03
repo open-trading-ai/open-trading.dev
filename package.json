@@ -2,7 +2,11 @@
   "name": "@open-trading.dev/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "start": "nx serve site-dev",
+    "build": "nx build site-dev",
+    "lint": "nx lint site-dev"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "~22.3.2",

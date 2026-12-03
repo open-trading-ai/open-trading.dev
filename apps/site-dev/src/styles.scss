@@ -1,11 +1,20 @@
 @use '../../../brand/tokens.scss';
+@use '../../../brand/motion.scss';
 
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Syne:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Syne:wght@600;700&display=swap');
+
+:root {
+  --ot-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -17,5 +26,268 @@ body {
 body {
   font-family: var(--ot-font-body);
   color: var(--ot-text);
-  background: var(--ot-body-bg);
+  background:
+    radial-gradient(
+      70rem 36rem at 8% -12%,
+      color-mix(in srgb, var(--ot-primary) 16%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      48rem 28rem at 92% 4%,
+      color-mix(in srgb, var(--ot-ask) 9%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ot-surface) 35%, transparent),
+      transparent 18rem
+    ),
+    var(--ot-body-bg);
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--ot-primary);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ot-primary-hover);
+}
+
+:focus-visible {
+  outline: 0.125rem solid var(--ot-primary);
+  outline-offset: 0.2rem;
+}
+
+.ot-container {
+  width: min(72rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.ot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 0.0625rem solid transparent;
+  font-family: var(--ot-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.ot-btn--primary {
+  background: var(--ot-primary);
+  color: var(--ot-on-primary);
+}
+
+.ot-btn--primary:hover {
+  background: var(--ot-primary-hover);
+  color: var(--ot-on-primary);
+}
+
+.ot-btn--ghost {
+  background: transparent;
+  border-color: var(--ot-border);
+  color: var(--ot-text);
+}
+
+.ot-btn--ghost:hover {
+  border-color: color-mix(in srgb, var(--ot-text-muted) 50%, var(--ot-border));
+  color: var(--ot-text);
+  background: color-mix(in srgb, var(--ot-surface) 70%, transparent);
+}
+
+.ot-section-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--ot-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ot-section-lede {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--ot-text-muted);
+  font-size: 1.125rem;
+}
+
+.ot-page {
+  display: grid;
+  gap: 2rem;
+  padding-block: 3rem 4rem;
+  max-width: 46rem;
+}
+
+.ot-page--wide {
+  max-width: 56rem;
+}
+
+.ot-page__eyebrow {
+  margin: 0;
+  color: var(--ot-primary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.ot-page__title {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ot-page__lede {
+  margin: 0;
+  color: var(--ot-text-muted);
+  font-size: 1.2rem;
+}
+
+.ot-page__header {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ot-page__section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ot-page__section h2 {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ot-page__section p,
+.ot-page__section li {
+  margin: 0;
+  color: var(--ot-text-muted);
+}
+
+.ot-page__section ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ot-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ot-term {
+  border: 0.0625rem solid var(--ot-border);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: #0b0e14;
+  font-family: var(--ot-font-mono);
+}
+
+.ot-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--ot-surface-elevated);
+  border-bottom: 0.0625rem solid var(--ot-border);
+}
+
+.ot-term__dots {
+  width: 3.1rem;
+  height: 0.55rem;
+  border-radius: 999rem;
+  background: linear-gradient(
+    90deg,
+    var(--ot-down) 0 0.55rem,
+    transparent 0.55rem 0.85rem,
+    var(--ot-ask) 0.85rem 1.4rem,
+    transparent 1.4rem 1.7rem,
+    var(--ot-up) 1.7rem 2.25rem
+  );
+  flex-shrink: 0;
+}
+
+.ot-term__title {
+  color: var(--ot-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ot-term__body {
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  color: var(--ot-text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.ot-term__prompt {
+  color: var(--ot-up);
+}
+
+.ot-term__comment {
+  color: var(--ot-text-muted);
+}
+
+.ot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 0.0625rem solid var(--ot-border);
+  background: color-mix(in srgb, var(--ot-surface) 80%, transparent);
+  color: var(--ot-text-muted);
+  font-family: var(--ot-font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ot-status__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999rem;
+  background: var(--ot-text-muted);
+}
+
+.ot-status--live .ot-status__dot {
+  background: var(--ot-up);
+}
+
+.ot-status--soon .ot-status__dot {
+  background: var(--ot-ask);
+}
+
+.ot-status--open .ot-status__dot {
+  background: var(--ot-primary);
 }

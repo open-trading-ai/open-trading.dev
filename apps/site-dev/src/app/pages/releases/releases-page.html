@@ -1,0 +1,61 @@
+<article class="ot-page ot-page--wide ot-container">
+  <header class="ot-page__header ot-motion-hero">
+    <p class="ot-page__eyebrow">Releases</p>
+    <h1 class="ot-page__title">Cadence without theater</h1>
+    <p class="ot-page__lede">
+      Stable tags when the checklist passes. A rolling pre-release image for the
+      shared demo. Changelog in the repo — not a launch blog every Tuesday.
+    </p>
+  </header>
+
+  <section class="cadence ot-motion-reveal" aria-labelledby="rel-cadence">
+    <h2 id="rel-cadence" class="cadence__heading">What ships</h2>
+    <ul class="cadence__list">
+      @for (item of cadence; track item.title) {
+      <li class="cadence__item">
+        <h3 class="cadence__title">{{ item.title }}</h3>
+        <p class="cadence__body">{{ item.body }}</p>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="rel-demo">
+    <h2 id="rel-demo">Hosted demo</h2>
+    <p>
+      demo.open-trading.ai tracks the pre-release product image behind Apache.
+      Accept the legal gate there before you dig in — it is software, not a
+      broker.
+    </p>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="rel-links">
+    <h2 id="rel-links">Follow the paper trail</h2>
+    <div class="ot-page__actions">
+      <a
+        class="ot-btn ot-btn--primary"
+        [href]="urls.changelog"
+        rel="noopener noreferrer"
+        >CHANGELOG.md</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.releasing"
+        rel="noopener noreferrer"
+        >RELEASING.md</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.docsReleasing"
+        rel="noopener noreferrer"
+        >Docs: releasing</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.demo"
+        rel="noopener noreferrer"
+        >Hosted demo</a
+      >
+    </div>
+  </section>
+</article>

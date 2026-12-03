@@ -1,0 +1,61 @@
+<footer class="footer">
+  <div class="footer__inner ot-container">
+    <div class="footer__brand">
+      <img
+        class="footer__mark"
+        src="/brand/app-icon-ot.svg"
+        alt=""
+        decoding="async"
+      />
+      <p class="footer__tag">
+        Developer surface for OpenTrading — install paths, architecture, MCP,
+        and contribution. Reference docs live at docs.open-trading.dev.
+      </p>
+    </div>
+    <nav class="footer__cols" aria-label="Footer">
+      <div>
+        <h2 class="footer__heading">Build</h2>
+        <ul>
+          <li><a routerLink="/get-started">Get started</a></li>
+          <li><a routerLink="/architecture">Architecture</a></li>
+          <li><a routerLink="/mcp">MCP</a></li>
+          <li><a routerLink="/contribute">Contribute</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Product</h2>
+        <ul>
+          <li>
+            <a [href]="urls.product" rel="noopener noreferrer">open-trading.ai</a>
+          </li>
+          <li>
+            <a [href]="urls.demo" rel="noopener noreferrer">Hosted demo</a>
+          </li>
+          <li>
+            <a [href]="urls.github" rel="noopener noreferrer">GitHub</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Docs &amp; community</h2>
+        <ul>
+          <li>
+            <a [href]="urls.docs" rel="noopener noreferrer">Reference docs</a>
+          </li>
+          <li>
+            <a [href]="urls.forum" rel="noopener noreferrer">Forum</a>
+          </li>
+          <li><a routerLink="/releases">Releases</a></li>
+          <li>
+            <a [href]="urls.license" rel="noopener noreferrer">BUSL license</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <p class="footer__risk">
+      Trading involves risk of loss. OpenTrading is software — not investment
+      advice, not a broker, not a signal service.
+    </p>
+    <p class="footer__copy">© {{ year }} OpenTrading</p>
+  </div>
+</footer>

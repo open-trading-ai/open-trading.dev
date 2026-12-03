@@ -1,0 +1,143 @@
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: 3rem 2.5rem;
+  align-items: center;
+}
+
+.hero__copy {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 36rem;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.hero__mark {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: clamp(2.25rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero__lede {
+  margin: 0;
+  color: var(--ot-text-muted);
+  font-size: 1.2rem;
+  max-width: 34rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.hero__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__term {
+  min-width: 0;
+}
+
+.tracks {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2.5rem 1.5rem;
+}
+
+.tracks__list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 0.0625rem solid var(--ot-border);
+}
+
+.tracks__item {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.35rem 0;
+  border-bottom: 0.0625rem solid var(--ot-border);
+}
+
+@media (min-width: 48rem) {
+  .tracks__item {
+    grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+.tracks__title {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tracks__title a {
+  color: var(--ot-text);
+  text-decoration: none;
+}
+
+.tracks__title a:hover {
+  color: var(--ot-primary);
+}
+
+.tracks__body {
+  margin: 0;
+  color: var(--ot-text-muted);
+}
+
+.docs-teaser {
+  padding-block: 1rem 3rem;
+}
+
+.docs-teaser__panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.85rem;
+  border: 0.0625rem solid var(--ot-border);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ot-ask) 10%, transparent),
+      transparent 42%
+    ),
+    var(--ot-surface);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    padding-block: 4rem 3rem;
+    gap: 2rem;
+  }
+}

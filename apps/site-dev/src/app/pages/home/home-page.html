@@ -1,0 +1,104 @@
+<section class="hero ot-container" aria-labelledby="hero-title">
+  <div class="hero__copy ot-motion-hero">
+    <p class="hero__eyebrow">
+      <img
+        class="hero__mark"
+        src="/brand/app-icon-ot.svg"
+        alt=""
+        decoding="async"
+      />
+      <span>OpenTrading · developers</span>
+    </p>
+    <h1 id="hero-title" class="hero__title">Build on OpenTrading</h1>
+    <p class="hero__lede">
+      Source-available trading workstation. Ports, MCP, and contribution paths
+      — not a docs landfill with a hero bolted on.
+    </p>
+    <div class="hero__actions">
+      <a class="ot-btn ot-btn--primary" routerLink="/get-started">Get started</a>
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.github"
+        rel="noopener noreferrer"
+        >Clone on GitHub</a
+      >
+    </div>
+    <ul class="hero__status" aria-label="Status">
+      <li>
+        <span class="ot-status ot-status--live"
+          ><span class="ot-status__dot" aria-hidden="true"></span> demo live</span
+        >
+      </li>
+      <li>
+        <span class="ot-status ot-status--open"
+          ><span class="ot-status__dot" aria-hidden="true"></span> MCP tools</span
+        >
+      </li>
+      <li>
+        <span class="ot-status ot-status--soon"
+          ><span class="ot-status__dot" aria-hidden="true"></span> docs soon</span
+        >
+      </li>
+    </ul>
+  </div>
+
+  <div class="hero__term ot-motion-hero-delay" aria-label="Hybrid stack snapshot">
+    <div class="ot-term ot-motion-demo-pulse">
+      <div class="ot-term__bar">
+        <span class="ot-term__dots" aria-hidden="true"></span>
+        <span class="ot-term__title">host hybrid · local</span>
+      </div>
+      <pre class="ot-term__body"><span class="ot-term__comment"># Prefer host hybrid while iterating</span>
+<span class="ot-term__prompt">$</span> make docker-run          <span class="ot-term__comment"># Postgres + PostgREST</span>
+<span class="ot-term__prompt">$</span> make run                 <span class="ot-term__comment"># Rust API :2000</span>
+<span class="ot-term__comment"># Nest :3000 · Angular :4200 · MCP stdio or :8181</span></pre>
+    </div>
+  </div>
+</section>
+
+<section
+  class="tracks ot-container ot-motion-reveal"
+  aria-labelledby="tracks-title"
+>
+  <h2 id="tracks-title" class="ot-section-title">One job per page</h2>
+  <p class="ot-section-lede">
+    Story here; reference pages in Astro docs when they ship. Link out when you
+    need the long form.
+  </p>
+  <ul class="tracks__list">
+    @for (track of tracks; track track.title) {
+    <li class="tracks__item">
+      <h3 class="tracks__title">
+        <a [routerLink]="track.link">{{ track.title }}</a>
+      </h3>
+      <p class="tracks__body">{{ track.body }}</p>
+    </li>
+    }
+  </ul>
+</section>
+
+<section class="docs-teaser ot-container" aria-labelledby="docs-title">
+  <div class="docs-teaser__panel">
+    <h2 id="docs-title" class="ot-section-title">Reference docs</h2>
+    <p class="ot-section-lede">
+      Curated get-started, develop, security, and releasing pages will live at
+      docs.open-trading.dev. Until then, the product repo docs still hold the
+      truth.
+    </p>
+    <div class="ot-page__actions">
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.docs"
+        rel="noopener noreferrer"
+        >docs.open-trading.dev</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.development"
+        rel="noopener noreferrer"
+        >DEVELOPMENT.md</a
+      >
+      <a class="ot-btn ot-btn--ghost" routerLink="/releases">Releases</a>
+    </div>
+  </div>
+</section>

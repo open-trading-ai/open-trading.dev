@@ -1,0 +1,64 @@
+@keyframes ot-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ot-demo-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ot-primary) 35%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--ot-primary) 0%, transparent);
+  }
+}
+
+@keyframes ot-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ot-motion-hero {
+  animation: ot-hero-enter 0.7s ease-out both;
+}
+
+.ot-motion-hero-delay {
+  animation: ot-hero-enter 0.7s ease-out 0.12s both;
+}
+
+.ot-motion-hero-delay-2 {
+  animation: ot-hero-enter 0.7s ease-out 0.24s both;
+}
+
+.ot-motion-demo-pulse {
+  animation: ot-demo-pulse 2.8s ease-in-out infinite;
+}
+
+.ot-motion-reveal {
+  animation: ot-reveal 0.65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-motion-hero,
+  .ot-motion-hero-delay,
+  .ot-motion-hero-delay-2,
+  .ot-motion-demo-pulse,
+  .ot-motion-reveal {
+    animation: none;
+  }
+}

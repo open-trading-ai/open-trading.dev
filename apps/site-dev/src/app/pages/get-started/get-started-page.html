@@ -1,0 +1,80 @@
+<article class="ot-page ot-page--wide ot-container">
+  <header class="ot-page__header ot-motion-hero">
+    <p class="ot-page__eyebrow">Get started</p>
+    <h1 class="ot-page__title">Boot it, then argue about fonts</h1>
+    <p class="ot-page__lede">
+      Two honest paths: host hybrid for day-to-day UI work, or the all-in-one
+      Docker stack when you want one process to babysit.
+    </p>
+  </header>
+
+  <section class="ot-page__section ot-motion-reveal" aria-labelledby="gs-hybrid">
+    <h2 id="gs-hybrid">Host hybrid</h2>
+    <p>
+      SQL and PostgREST in containers; Rust, Nest, and Angular on the host.
+      Faster reload loop. Prefer this while iterating on the workstation.
+    </p>
+    <div class="ot-term">
+      <div class="ot-term__bar">
+        <span class="ot-term__dots" aria-hidden="true"></span>
+        <span class="ot-term__title">repo root</span>
+      </div>
+      <pre class="ot-term__body"><span class="ot-term__prompt">$</span> test -f frontend/.env || cp frontend/.env.example frontend/.env
+<span class="ot-term__prompt">$</span> make docker-run
+<span class="ot-term__prompt">$</span> make run
+<span class="ot-term__comment"># then Nest + Angular per frontend/README.md</span></pre>
+    </div>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="gs-docker">
+    <h2 id="gs-docker">Docker all-in-one</h2>
+    <p>
+      One Compose app for demos and “does the image still boot?” checks. UI on
+      :8080. Keep secrets out of the tree — use the env examples, not committed
+      credentials.
+    </p>
+    <div class="ot-term">
+      <div class="ot-term__bar">
+        <span class="ot-term__dots" aria-hidden="true"></span>
+        <span class="ot-term__title">make docker-run-dev</span>
+      </div>
+      <pre class="ot-term__body"><span class="ot-term__prompt">$</span> make docker-run-dev
+<span class="ot-term__comment"># http://localhost:8080 · /api/health · /trading/health</span></pre>
+    </div>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="gs-ports">
+    <h2 id="gs-ports">Ports worth memorizing</h2>
+    <ul class="ports">
+      @for (row of ports; track row.port) {
+      <li>
+        <code class="ports__port">{{ row.port }}</code>
+        <span>{{ row.role }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="gs-next">
+    <h2 id="gs-next">Next</h2>
+    <p>
+      Architecture explains the seams. MCP covers the agent surface. Product
+      docs still own the long form until Astro docs are live.
+    </p>
+    <div class="ot-page__actions">
+      <a class="ot-btn ot-btn--primary" routerLink="/architecture">Architecture</a>
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.docsGetStarted"
+        rel="noopener noreferrer"
+        >Docs: get started</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.development"
+        rel="noopener noreferrer"
+        >DEVELOPMENT.md</a
+      >
+    </div>
+  </section>
+</article>

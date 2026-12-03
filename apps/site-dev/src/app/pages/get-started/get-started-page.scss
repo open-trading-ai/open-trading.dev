@@ -1,0 +1,31 @@
+.ports {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 0.0625rem solid var(--ot-border);
+}
+
+.ports li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0;
+  border-bottom: 0.0625rem solid var(--ot-border);
+  color: var(--ot-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .ports li {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+  }
+}
+
+.ports__port {
+  font-family: var(--ot-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ot-text);
+}

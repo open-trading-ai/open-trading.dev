@@ -1,0 +1,73 @@
+<article class="ot-page ot-container">
+  <header class="ot-page__header ot-motion-hero">
+    <p class="ot-page__eyebrow">Contribute</p>
+    <h1 class="ot-page__title">Patches welcome. Surprises less so.</h1>
+    <p class="ot-page__lede">
+      Read the license and risk disclaimer first. Then run the same checks CI
+      runs — Rust, frontend, audits — before you open a change.
+    </p>
+  </header>
+
+  <section class="ot-page__section ot-motion-reveal" aria-labelledby="c-license">
+    <h2 id="c-license">License honesty</h2>
+    <p>
+      OpenTrading ships under Business Source License (BUSL). You can read it,
+      run it, and contribute. Competing hosted redistribution has limits — that
+      is in the license text, not a marketing footnote.
+    </p>
+    <p>
+      <a [href]="urls.license" rel="noopener noreferrer">BUSL on GitHub</a>
+    </p>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="c-prereq">
+    <h2 id="c-prereq">Prerequisites</h2>
+    <ul>
+      <li>Rust via rustup (toolchain pinned in the backend tree)</li>
+      <li>Node.js 24 + npm for frontend and desktop tooling</li>
+      <li>Docker / Compose for Postgres and PostgREST when you need data</li>
+      <li>Platform libs for Tauri packaging when you touch desktop</li>
+    </ul>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="c-checks">
+    <h2 id="c-checks">Checks that matter</h2>
+    <p>
+      Prefer the Make targets in the product repo over improvising. Metadata,
+      license headers, backend CI, WASM, frontend lint/tests, and advisory
+      audits all have named entry points — see CONTRIBUTING.md.
+    </p>
+    <div class="ot-term">
+      <div class="ot-term__bar">
+        <span class="ot-term__dots" aria-hidden="true"></span>
+        <span class="ot-term__title">sample</span>
+      </div>
+      <pre class="ot-term__body"><span class="ot-term__prompt">$</span> make ci-backend
+<span class="ot-term__prompt">$</span> make lint-frontend test-frontend
+<span class="ot-term__prompt">$</span> make audit deny</pre>
+    </div>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="c-community">
+    <h2 id="c-community">Talk it out</h2>
+    <p>
+      Forum categories for support and showcase come online next. Until then,
+      GitHub is the durable trail for code review.
+    </p>
+    <div class="ot-page__actions">
+      <a
+        class="ot-btn ot-btn--primary"
+        [href]="urls.contributing"
+        rel="noopener noreferrer"
+        >CONTRIBUTING.md</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.forum"
+        rel="noopener noreferrer"
+        >Forum</a
+      >
+      <a class="ot-btn ot-btn--ghost" routerLink="/releases">Releases</a>
+    </div>
+  </section>
+</article>

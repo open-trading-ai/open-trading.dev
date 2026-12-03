@@ -1,0 +1,49 @@
+.cadence {
+  display: grid;
+  gap: 1rem;
+}
+
+.cadence__heading {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cadence__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 0.0625rem solid var(--ot-border);
+}
+
+.cadence__item {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.15rem 0;
+  border-bottom: 0.0625rem solid var(--ot-border);
+}
+
+@media (min-width: 48rem) {
+  .cadence__item {
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+  }
+}
+
+.cadence__title {
+  margin: 0;
+  font-family: var(--ot-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cadence__body {
+  margin: 0;
+  color: var(--ot-text-muted);
+}

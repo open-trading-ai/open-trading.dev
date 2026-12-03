@@ -1,0 +1,60 @@
+<article class="ot-page ot-page--wide ot-container">
+  <header class="ot-page__header ot-motion-hero">
+    <p class="ot-page__eyebrow">Architecture</p>
+    <h1 class="ot-page__title">Seams you can point at</h1>
+    <p class="ot-page__lede">
+      OpenTrading is a workstation stack, not a single binary with vibes. Know
+      which process owns charts, sessions, markets, and agent tools.
+    </p>
+  </header>
+
+  <section class="ot-page__section ot-motion-reveal" aria-labelledby="arch-story">
+    <h2 id="arch-story">The story in one breath</h2>
+    <p>
+      The browser talks to Nest for session work and to the Rust API for live
+      markets and model workflows. SQL backs durable state. MCP re-exports the
+      same domains so an editor agent can call tools without inventing a second
+      API mythology.
+    </p>
+  </section>
+
+  <section class="layers" aria-labelledby="arch-layers">
+    <h2 id="arch-layers" class="layers__heading">Layers</h2>
+    <ul class="layers__list">
+      @for (layer of layers; track layer.name) {
+      <li class="layers__item">
+        <h3 class="layers__name">{{ layer.name }}</h3>
+        <p class="layers__body">{{ layer.body }}</p>
+      </li>
+      }
+    </ul>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="arch-deploy">
+    <h2 id="arch-deploy">Deploy shapes</h2>
+    <p>
+      Local hybrid for development. All-in-one Docker for demos and image
+      smoke. Hosted demo at demo.open-trading.ai runs the product image behind
+      Apache TLS — legal gate on, MCP HTTP off in that environment.
+    </p>
+  </section>
+
+  <section class="ot-page__section" aria-labelledby="arch-next">
+    <h2 id="arch-next">Dive deeper</h2>
+    <div class="ot-page__actions">
+      <a class="ot-btn ot-btn--primary" routerLink="/mcp">MCP tools</a>
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.docsDevelop"
+        rel="noopener noreferrer"
+        >Docs: develop</a
+      >
+      <a
+        class="ot-btn ot-btn--ghost"
+        [href]="urls.github"
+        rel="noopener noreferrer"
+        >Source on GitHub</a
+      >
+    </div>
+  </section>
+</article>
