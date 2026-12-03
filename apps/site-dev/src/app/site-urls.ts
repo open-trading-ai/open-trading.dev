@@ -16,6 +16,7 @@ export const siteUrls = {
   communityGuidelines: 'https://open-trading.ai/community',
   buyMeACoffee: 'https://buymeacoffee.com/interchouette',
   paypal: 'https://paypal.me/interchouette',
+  revolut: 'https://revolut.me/interchouette',
   docs: 'https://docs.open-trading.dev/',
   docsGetStarted: 'https://docs.open-trading.dev/get-started/',
   docsDevelop: 'https://docs.open-trading.dev/develop/',
