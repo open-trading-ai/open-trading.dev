@@ -1,0 +1,40 @@
+---
+title: Get started
+description: Boot OpenTrading with Docker all-in-one for a local evaluation.
+---
+
+For a local evaluation, install Docker with the Compose plugin and GNU Make.
+From the **OpenTrading** product repository root:
+
+```sh
+test -f frontend/.env || cp frontend/.env.example frontend/.env
+test -f backend/.env || touch backend/.env
+make docker-run-dev
+```
+
+Open `http://localhost:8080`. In another terminal:
+
+```sh
+curl http://localhost:8080/api/health
+curl http://localhost:8080/trading/health
+```
+
+Stop with `make docker-stop-dev` (named volume kept).
+`make docker-clean-dev` **deletes** the volume and its data.
+
+## Defaults are for development only
+
+Change credentials and review configuration before exposing the stack to an
+untrusted network. Compose needs both env files even when empty — do not commit
+secrets.
+
+Optional knobs:
+
+- `APP_PORT` — host UI port (default `8080`)
+- `MCP_HTTP_PORT` — loopback MCP HTTP port (default `8181`)
+
+## Prefer host hybrid while coding?
+
+Day-to-day UI work is faster with SQL in containers and apps on the host. See
+[Develop](/develop/). Narrative overview:
+[open-trading.dev/get-started](https://open-trading.dev/get-started).

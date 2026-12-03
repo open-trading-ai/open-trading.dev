@@ -1,0 +1,36 @@
+---
+title: Releasing
+description: OpenTrading release cadence, images, and desktop assets.
+---
+
+## Stable
+
+1. Set the version (`make version-set VERSION=x.y.z` in the product repo)
+2. Update `docs/CHANGELOG.md` and run the checks in `docs/CONTRIBUTING.md`
+3. Publish a non-prerelease GitHub Release for the matching `release-v…` tag
+
+The release workflow builds from that commit, runs CI, attaches desktop assets,
+and publishes Docker images. Releases are currently **mutable**: assets with
+matching names can be replaced on re-run.
+
+## Rolling tip (`pre-release`)
+
+For the hosted demo and day-to-day image pulls, the
+`docker-build-push-dev` workflow on `dev` publishes:
+
+`ghcr.io/open-trading-ai/open-trading:pre-release`
+
+Local equivalents: `make docker-build-dev` then `make docker-push-dev-ghcr-ot`.
+
+## Desktop assets
+
+Stable and preview workflows can produce Electron and Tauri packages for Linux,
+Windows, and macOS. Windows and macOS installers may be **unsigned**; systems
+can warn. Verify downloads with the published `SHA256SUMS` when present.
+
+## Follow along
+
+- Product changelog: repository `docs/CHANGELOG.md`
+- Full releasing notes: repository `docs/RELEASING.md`
+- Narrative: [open-trading.dev/releases](https://open-trading.dev/releases)
+- Demo: [demo.open-trading.ai](https://demo.open-trading.ai/)

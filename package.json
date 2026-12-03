@@ -5,7 +5,9 @@
   "scripts": {
     "start": "nx serve site-dev",
     "build": "nx build site-dev",
-    "lint": "nx lint site-dev"
+    "lint": "nx lint site-dev",
+    "docs:dev": "npm --prefix apps/docs run dev",
+    "docs:build": "npm --prefix apps/docs run build"
   },
   "private": true,
   "dependencies": {

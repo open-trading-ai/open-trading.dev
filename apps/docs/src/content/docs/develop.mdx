@@ -1,0 +1,44 @@
+---
+title: Develop
+description: Host hybrid local development for OpenTrading.
+---
+
+Install Node.js 24, npm, Rust (toolchain pinned in the product `backend/`
+tree), Docker, and Compose. Desktop shells need extra OS libraries.
+
+## Host hybrid
+
+From the product repository root:
+
+```sh
+make docker-run   # Postgres + PostgREST
+make run          # Rust API on :2000 (builds MCP as needed)
+```
+
+In other terminals, start Nest and Angular per the product frontend guide.
+
+| Port | Role |
+| --- | --- |
+| `:4200` | Angular workstation |
+| `:3000` | Nest (session, alerts, watchlists) |
+| `:2000` | Rust markets API |
+| `:8080` | Docker all-in-one UI |
+| `:8181` | MCP HTTP (loopback) |
+
+Stop data services with `make docker-stop`. The separate SQL service uses an
+anonymous volume: recreating the container does **not** automatically reattach
+old data — back up or manage volumes explicitly.
+
+## All-in-one Docker
+
+Use `make docker-run-dev` when you want one Compose stack (see
+[Get started](/get-started/)). Prefer hybrid while iterating on the
+workstation UI.
+
+## Checks
+
+Contributing prerequisites and CI entry points live in the product
+`docs/CONTRIBUTING.md`. Typical Make targets include backend CI, frontend
+lint/tests, and advisory audits.
+
+More narrative: [open-trading.dev/architecture](https://open-trading.dev/architecture).

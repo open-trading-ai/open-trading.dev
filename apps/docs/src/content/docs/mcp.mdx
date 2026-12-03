@@ -1,0 +1,44 @@
+---
+title: MCP
+description: OpenTrading Model Context Protocol server for external AI clients.
+---
+
+OpenTrading ships a product MCP server so editors and agents can call markets,
+plans, alerts, and watchlists without scraping the UI.
+
+## Transports
+
+| Client | Transport | Notes |
+| --- | --- | --- |
+| Cursor | stdio | Repo launcher / `make run-mcp` |
+| Claude Desktop | stdio | Same script with an absolute checkout path |
+| MCP Inspector | HTTP | `make run-mcp-http` on loopback |
+
+After catalog changes, rebuild the MCP binary and **reload MCP servers** in the
+client so `tools/list` matches reality.
+
+## Environment
+
+| Variable | Default | Role |
+| --- | --- | --- |
+| `OT_RUST_URL` | `http://localhost:2000` | Live feed, order book, plan, LLM, pattern |
+| `OT_NEST_URL` | `http://localhost:3000` | Alerts and watchlists CRUD |
+| `OT_NEST_SESSION` | unset | Optional shared Nest session cookie / JWT |
+
+Live feed and order book need Rust. Alerts and watchlists need Nest. Hosted
+demo keeps MCP HTTP disabled — use a local stack for agent work.
+
+## Tool domains
+
+- **Markets & indicators** — search, browse, OHLC, order book, trades,
+  performance, indicator bundles
+- **Plans & LLM catalog** — level helpers, trading-plan generation, provider
+  and model lists (including Ollama when local)
+- **Pattern recognition** — screenshot-backed `recognize_pattern`
+- **Alerts & watchlists** — Nest session CRUD
+
+Exact tool names and shapes live in the product repository under
+`backend/crates/mcp/`. Smoke against a hybrid stack with
+`./scripts/smoke-product-mcp.sh`.
+
+Developer overview: [open-trading.dev/mcp](https://open-trading.dev/mcp).

@@ -1,0 +1,25 @@
+---
+title: Security
+description: How to report OpenTrading security issues and harden deployments.
+---
+
+Do **not** publish credentials or detailed vulnerability reports in public
+issues. Contact maintainers privately at `contact@interchouette.net` with:
+
+- affected version
+- reproduction steps
+- impact summary
+
+Do not include production secrets or private user data.
+
+## Deployment hygiene
+
+- Change every development credential before any shared or public deploy
+- Restrict network exposure; keep MCP HTTP on loopback unless you intend
+  otherwise
+- Review privacy and risk notices in the product `legal/` tree
+- Desktop installers may be unsigned depending on the release — see
+  [Releasing](/releasing/)
+
+Hosted demo runs behind a legal gate with hardened demo defaults (secrets
+required, MCP HTTP off). Treat every model output as something you still verify.
