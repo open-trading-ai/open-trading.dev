@@ -1,4 +1,9 @@
-:root {
+/* OpenTrading Starlight palette.
+   Dark tokens must NOT sit alone on :root — they would win over light
+   when specificity ties. Scope by data-theme; default dark matches product. */
+
+:root,
+:root[data-theme='dark'] {
   --sl-color-accent-low: #1a2744;
   --sl-color-accent: #2962ff;
   --sl-color-accent-high: #8ab4ff;
@@ -10,4 +15,20 @@
   --sl-color-gray-5: #2a2e39;
   --sl-color-gray-6: #1e222d;
   --sl-color-black: #131722;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6e2ff;
+  --sl-color-accent: #2962ff;
+  --sl-color-accent-high: #1e53e5;
+  --sl-color-white: #131722;
+  --sl-color-gray-1: #1e222d;
+  --sl-color-gray-2: #2a2e39;
+  --sl-color-gray-3: #4a4e59;
+  --sl-color-gray-4: #787b86;
+  --sl-color-gray-5: #c5c8d1;
+  --sl-color-gray-6: #e8eaef;
+  --sl-color-black: #f5f6f8;
+  color-scheme: light;
 }
