@@ -1,44 +1,132 @@
 ---
-title: Develop
-description: Host hybrid local development for OpenTrading.
+title: Local development
+description: Run Angular, NestJS and Rust on the host with PostgreSQL and PostgREST in Docker.
 ---
 
-Install Node.js 24, npm, Rust (toolchain pinned in the product `backend/`
-tree), Docker, and Compose. Desktop shells need extra OS libraries.
+import { Aside } from '@astrojs/starlight/components';
 
-## Host hybrid
+<p class="lead">
+  Run the services separately so you can rebuild one part of the workstation and
+  read its logs without rebuilding the entire container.
+</p>
 
-From the product repository root:
+## Before you start
 
-```sh
-make docker-run   # Postgres + PostgREST
-make run          # Rust API on :2000 (builds MCP as needed)
+Install **Node.js 24 and npm**, **Rust via rustup**, **Docker with Compose**, and
+**GNU Make**. The backend selects its toolchain in `backend/rust-toolchain.toml`.
+The supplied PostgREST configuration uses host networking; check Docker's
+support on your operating system.
+
+Work from a local checkout of the
+[product repository](https://github.com/open-trading-ai/OpenTrading).
+Prepare the environment files and required `POSTGRES_*` values in
+[Configuration](/configuration/#host-service-addresses). The Rust API will not
+start without a configured database.
+
+If you only want to evaluate the application, use the
+[complete Docker stack](/get-started/) instead.
+
+## 1. Start the data services
+
+<Aside type="caution" title="Protect existing hybrid data">
+  `make docker-run` recreates the separate SQL container. Its previous anonymous
+  volume is not automatically reattached. Back up or explicitly manage that data
+  before running it again. This differs from the complete app's named volume.
+</Aside>
+
+```sh title="Terminal · product repository"
+make docker-run
 ```
 
-In other terminals, start Nest and Angular per the product frontend guide.
+This starts PostgreSQL and PostgREST, **not** the workstation. Expect PostgreSQL
+on `5433` and PostgREST on `2345`.
 
-| Port | Role |
-| --- | --- |
-| `:4200` | Angular workstation |
-| `:3000` | Nest (session, alerts, watchlists) |
-| `:2000` | Rust markets API |
-| `:8080` | Docker all-in-one UI |
-| `:8181` | MCP HTTP (loopback) |
+## 2. Start the Rust API
 
-Stop data services with `make docker-stop`. The separate SQL service uses an
-anonymous volume: recreating the container does **not** automatically reattach
-old data — back up or manage volumes explicitly.
+With the backend environment configured, run from the product repository root:
 
-## All-in-one Docker
+```sh title="Terminal 1 · Rust API"
+make run
+```
 
-Use `make docker-run-dev` when you want one Compose stack (see
-[Get started](/get-started/)). Prefer hybrid while iterating on the
-workstation UI.
+The target builds MCP and runs the Rust API in the foreground. Leave the
+terminal open. The default API address is `http://localhost:2000`.
 
-## Checks
+## 3. Start NestJS and Angular
 
-Contributing prerequisites and CI entry points live in the product
-`docs/CONTRIBUTING.md`. Typical Make targets include backend CI, frontend
-lint/tests, and advisory audits.
+Open another terminal at the product repository root:
 
-More narrative: [open-trading.dev/architecture](https://open-trading.dev/architecture).
+```sh title="Terminal 2 · NestJS"
+cd frontend
+npm ci
+npm run start:api
+```
+
+After dependency installation, open a third terminal at the product repository
+root:
+
+```sh title="Terminal 3 · Angular"
+cd frontend
+npm run start:www
+```
+
+Expect NestJS on `3000` and the workstation on `4200`. The Angular development
+proxy forwards `/api` to NestJS.
+
+## 4. Verify your workspace
+
+```sh title="Terminal · service checks"
+curl --fail --show-error http://localhost:3000/api/health
+curl --fail --show-error http://localhost:2000/health
+```
+
+Both requests should succeed. Open [localhost:4200](http://localhost:4200) and
+exercise the feature you are developing. Exchange and AI features can still
+need external services or credentials after these checks pass.
+
+| Local address    | Purpose                                      |
+| ---------------- | -------------------------------------------- |
+| `localhost:4200` | Angular workstation                          |
+| `localhost:3000` | NestJS application API                       |
+| `localhost:2000` | Rust API                                     |
+| `localhost:5433` | PostgreSQL                                   |
+| `localhost:2345` | PostgREST                                    |
+| `localhost:8181` | Optional MCP HTTP server, started separately |
+
+Stop host processes with `Ctrl+C` in their terminals. Stop the data services
+with `make docker-stop`. Do not substitute a volume-cleanup target.
+
+## Work on indicators or WASM
+
+Ordinary frontend development consumes the committed `wasm/pkg/` package.
+After changing the Rust bindings or shared calculations, install `wasm-pack`
+and the browser target, then regenerate the package from the product root:
+
+```sh title="Terminal · rebuild browser bindings"
+rustup target add wasm32-unknown-unknown
+make pack
+make ci-wasm
+```
+
+The build updates `wasm/pkg/`, including its license metadata. Validate the
+frontend build and affected browser behavior afterwards; host Rust tests do
+not prove browser execution. `make -C wasm clean` deletes the generated WASM
+package, while root `make clean` preserves it.
+
+## Validate and continue
+
+Choose the checks for your change:
+
+```sh title="Terminal · focused project checks"
+make ci-backend
+make lint-frontend test-frontend
+```
+
+See [Contributing](/contributing/) for the full check matrix and prerequisites,
+[Architecture](/architecture/) for source boundaries, or
+[Desktop](/desktop/) for Electron/Tauri workflows.
+
+Sources:
+[local development](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/DEVELOPMENT.md),
+[frontend](https://github.com/open-trading-ai/OpenTrading/blob/dev/frontend/README.md),
+[WASM](https://github.com/open-trading-ai/OpenTrading/blob/dev/wasm/README.md).

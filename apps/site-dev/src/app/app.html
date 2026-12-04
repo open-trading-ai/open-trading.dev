@@ -1,6 +1,12 @@
-<a class="skip-link" href="#main">Skip to content</a>
+<a
+  class="skip-link"
+  [routerLink]="[]"
+  fragment="main"
+  (click)="mainContent.focus()"
+  >Skip to content</a
+>
 <ot-site-header />
-<main id="main" class="main">
+<main #mainContent id="main" class="main" tabindex="-1">
   <router-outlet />
 </main>
 <ot-site-footer />

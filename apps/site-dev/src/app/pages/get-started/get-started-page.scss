@@ -1,31 +1,89 @@
-.ports {
+.dev-hero__aside > .start-address {
+  color: var(--ot-text);
+  font-family: var(--ot-font-mono);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  letter-spacing: -0.05em;
+}
+
+.start-steps {
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  gap: 0;
-  border-top: 0.0625rem solid var(--ot-border);
 }
 
-.ports li {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.85rem 0;
-  border-bottom: 0.0625rem solid var(--ot-border);
+.start-steps li + li {
+  margin-top: 2rem;
+}
+
+.start-steps h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.start-steps h3 span {
   color: var(--ot-text-muted);
-}
-
-@media (min-width: 40rem) {
-  .ports li {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: baseline;
-    gap: 1rem;
-  }
-}
-
-.ports__port {
   font-family: var(--ot-font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ot-text);
+  font-size: 0.6875rem;
+}
+
+.start-steps li > p {
+  color: var(--ot-text-muted);
+  font-size: 0.8125rem;
+}
+
+.persistence > div {
+  display: block;
+}
+
+.persistence dt {
+  margin-bottom: 0.75rem;
+}
+
+.persistence dd {
+  max-width: 38rem;
+  font-size: 0.9375rem;
+}
+
+.port-list {
+  list-style: none;
+  margin: 2rem 0 1rem;
+  padding: 0;
+}
+
+.port-list li {
+  display: grid;
+  grid-template-columns: 7rem 1fr 1.5fr;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid var(--ot-border);
+  padding-block: 1.25rem;
+}
+
+.port-list code {
+  font-size: 1.125rem;
+}
+
+.port-list strong {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.port-list span {
+  color: var(--ot-text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+  .port-list li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .port-list span {
+    grid-column: 2;
+  }
 }

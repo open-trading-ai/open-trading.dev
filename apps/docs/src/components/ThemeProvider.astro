@@ -1,0 +1,20 @@
+{/* Resolve the theme before rendering, including when storage is unavailable. */}
+<script is:inline>
+  (() => {
+    let theme = 'dark';
+    try {
+      const stored = localStorage.getItem('starlight-theme');
+      if (stored === 'light' || stored === 'dark') theme = stored;
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'SecurityError') {
+        throw error;
+      }
+      console.warn('Theme storage read blocked; using dark mode.', error);
+    }
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'light' ? '#fbfbfc' : '#111316',
+    );
+  })();
+</script>

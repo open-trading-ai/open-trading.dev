@@ -10,27 +10,31 @@ import { siteUrls } from '../../site-urls';
 })
 export class ArchitecturePage {
   protected readonly urls = siteUrls;
-
   protected readonly layers = [
     {
       name: 'Angular workstation',
-      body: 'Charts, sidebar, AI chat, alerts UI. Product app lives in the OpenTrading monorepo — marketing sites stay in their own repos.',
+      path: 'frontend/apps/www',
+      body: 'Browser interface for charts, layouts, analysis and application state. Calls the NestJS application API.',
     },
     {
-      name: 'Nest',
-      body: 'Session-shaped HTTP: alerts, watchlists, and the glue browsers expect. Talks to Postgres and the Rust surface where needed.',
+      name: 'NestJS application API',
+      path: 'frontend/apps/api',
+      body: 'Sessions, alerts and watchlists. Delegates market and LLM work to Rust and database-backed operations to PostgREST.',
     },
     {
-      name: 'Rust API',
-      body: 'Markets, feeds, order book, LLM catalog, pattern recognition. The hot path for tape and model calls.',
+      name: 'Rust services',
+      path: 'backend/crates',
+      body: 'Exchange clients, market feeds, shared indicators and LLM workflows. The Rust API requires a configured PostgreSQL connection.',
     },
     {
-      name: 'Postgres + PostgREST',
-      body: 'Durable store and a thin REST edge for data that belongs in SQL. Hybrid keep these containerized while apps run on the host.',
+      name: 'Browser WASM bindings',
+      path: 'wasm',
+      body: 'Exposes Rust indicator calculations in the browser. Angular consumes the committed wasm/pkg package.',
     },
     {
-      name: 'MCP binary',
-      body: 'Same product capabilities shaped for agents — stdio for Cursor, optional HTTP for inspectors. Not a second product.',
+      name: 'MCP server',
+      path: 'backend/crates/mcp',
+      body: 'Typed tools for external clients and in-app chat. Dispatches to shared market code, Rust HTTP or NestJS, depending on the tool.',
     },
   ] as const;
 }

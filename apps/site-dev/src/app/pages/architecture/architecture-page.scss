@@ -1,49 +1,216 @@
-.layers {
-  display: grid;
-  gap: 1rem;
+.entry-point {
+  display: flex;
+  gap: 1.25rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ot-border);
+  padding-block: 1.25rem;
 }
 
-.layers__heading {
+.entry-point > span {
+  color: var(--ot-text-muted);
+  font-family: var(--ot-font-mono);
+  font-size: 0.6875rem;
+}
+
+.entry-point p {
   margin: 0;
-  font-family: var(--ot-font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
 }
 
-.layers__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.entry-point small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--ot-text-muted);
+  font-family: var(--ot-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+}
+
+.architecture-map {
   display: grid;
-  gap: 0;
-  border-top: 0.0625rem solid var(--ot-border);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem 4rem;
+  margin: 3rem 0 0;
 }
 
-.layers__item {
+.architecture-node {
   display: grid;
   gap: 0.4rem;
-  padding: 1.15rem 0;
-  border-bottom: 0.0625rem solid var(--ot-border);
+  padding: 1.25rem;
+  border: 1px solid #8b8e93;
 }
 
-@media (min-width: 48rem) {
-  .layers__item {
-    grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
-    gap: 1.25rem;
-    align-items: baseline;
+.architecture-node strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.architecture-node span:not(.dev-kicker) {
+  font-size: 0.8125rem;
+}
+
+.architecture-node--browser {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.architecture-node--browser strong {
+  margin-top: 0.4rem;
+}
+
+.architecture-wasm {
+  border-left: 1px solid #8b8e93;
+  padding-left: 1.5rem;
+}
+
+.architecture-node--nest {
+  color: #f5f5f2;
+  background: var(--ot-body-bg);
+  border-color: var(--ot-body-bg);
+}
+
+.architecture-node--nest .dev-kicker,
+.architecture-node--nest > span:last-child {
+  color: #a7a9af;
+}
+
+.architecture-edge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  font-size: 1.5rem;
+}
+
+.architecture-edge code {
+  font-size: 0.6875rem;
+}
+
+.architecture-branches {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.architecture-map__mcp {
+  align-self: start;
+  border-left: 1px solid #c7c8c4;
+  padding-left: 2.5rem;
+}
+
+.architecture-map__mcp h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.architecture-transport {
+  font-family: var(--ot-font-mono);
+  font-size: 0.6875rem;
+}
+
+.architecture-mcp-arrow {
+  display: block;
+  font-size: 2rem;
+}
+
+.architecture-map__mcp dl {
+  margin-top: 1.5rem;
+}
+
+.architecture-map__mcp dl > div {
+  border-top: 1px solid #c7c8c4;
+  padding-block: 1rem;
+}
+
+.architecture-map__mcp dt {
+  font-size: 0.875rem;
+}
+
+.architecture-map__mcp dd {
+  margin: 0.3rem 0 0;
+  color: var(--ot-paper-muted);
+  font-family: var(--ot-font-mono);
+  font-size: 0.6875rem;
+}
+
+.architecture-map figcaption {
+  grid-column: 1 / -1;
+  max-width: 65rem;
+  color: var(--ot-paper-muted);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+
+.architecture-layers {
+  margin-top: 2.5rem;
+}
+
+.architecture-layers article {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2rem;
+  border-top: 1px solid var(--ot-border);
+  padding-block: 1.75rem;
+}
+
+.architecture-layers h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.architecture-layers a {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.architecture-layers p {
+  margin: 0;
+  color: var(--ot-text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 50rem) {
+  .architecture-map {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .architecture-map__mcp {
+    border-left: 0;
+    border-top: 1px solid #c7c8c4;
+    padding: 2rem 0 0;
   }
 }
 
-.layers__name {
-  margin: 0;
-  font-family: var(--ot-font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+@media (max-width: 35rem) {
+  .architecture-node--browser {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.layers__body {
-  margin: 0;
-  color: var(--ot-text-muted);
+  .architecture-branches {
+    gap: 0.75rem;
+  }
+
+  .architecture-branches .architecture-node {
+    padding: 0.8rem;
+  }
+
+  .architecture-node strong {
+    font-size: 1rem;
+  }
+
+  .architecture-layers article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
 }

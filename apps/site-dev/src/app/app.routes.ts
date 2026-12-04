@@ -7,11 +7,11 @@ import { McpPage } from './pages/mcp/mcp-page';
 import { ReleasesPage } from './pages/releases/releases-page';
 
 export const appRoutes: Route[] = [
-  { path: '', pathMatch: 'full', component: HomePage },
-  { path: 'get-started', component: GetStartedPage },
-  { path: 'architecture', component: ArchitecturePage },
-  { path: 'mcp', component: McpPage },
-  { path: 'contribute', component: ContributePage },
-  { path: 'releases', component: ReleasesPage },
+  { path: '', pathMatch: 'full', component: HomePage, title: 'OpenTrading developers — Build the workstation' },
+  { path: 'get-started', component: GetStartedPage, title: 'Get started — OpenTrading developers' },
+  { path: 'architecture', component: ArchitecturePage, title: 'Architecture — OpenTrading developers' },
+  { path: 'mcp', component: McpPage, title: 'MCP — OpenTrading developers' },
+  { path: 'contribute', component: ContributePage, title: 'Contribute — OpenTrading developers' },
+  { path: 'releases', component: ReleasesPage, title: 'Releases — OpenTrading developers' },
   { path: '**', redirectTo: '' },
 ];

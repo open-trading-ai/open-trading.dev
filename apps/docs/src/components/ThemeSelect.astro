@@ -1,0 +1,69 @@
+---
+import Select from '@astrojs/starlight/components/Select.astro';
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<ot-theme-select>
+  <Select
+    label={Astro.locals.t('themeSelect.accessibleLabel')}
+    width="5.5em"
+    options={[
+      { label: Astro.locals.t('themeSelect.dark'), value: 'dark', selected: true },
+      { label: Astro.locals.t('themeSelect.light'), value: 'light', selected: false },
+    ]}
+  >
+    <Fragment slot="icon">
+      <Icon name="moon" class="dark-icon" />
+      <Icon name="sun" class="light-icon" />
+    </Fragment>
+  </Select>
+</ot-theme-select>
+
+<script is:inline>
+  document.querySelectorAll('ot-theme-select select').forEach((select) => {
+    select.value = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  });
+</script>
+
+<script>
+  class OpenTradingThemeSelect extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('select')?.addEventListener('change', (event) => {
+        if (!(event.currentTarget instanceof HTMLSelectElement)) return;
+        const theme = event.currentTarget.value === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        document.querySelectorAll<HTMLSelectElement>('ot-theme-select select').forEach((select) => {
+          select.value = theme;
+        });
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          'content',
+          theme === 'light' ? '#fbfbfc' : '#111316',
+        );
+        try {
+          localStorage.setItem('starlight-theme', theme);
+        } catch (error) {
+          if (
+            !(error instanceof DOMException) ||
+            (error.name !== 'SecurityError' &&
+              error.name !== 'QuotaExceededError')
+          ) {
+            throw error;
+          }
+          console.warn(
+            'Theme changed, but the preference could not be saved.',
+            error,
+          );
+        }
+      });
+    }
+  }
+
+  customElements.define('ot-theme-select', OpenTradingThemeSelect);
+</script>
+
+<style>
+  :global([data-theme='dark']) .light-icon,
+  :global([data-theme='light']) .dark-icon {
+    display: none;
+  }
+</style>

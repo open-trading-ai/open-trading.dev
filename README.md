@@ -17,6 +17,21 @@ Brand kit under `brand/` (OT mark, tokens, voice, motion).
 
 `/`, `/get-started`, `/architecture`, `/mcp`, `/contribute`, `/releases`
 
+The Angular homepage uses local IBM Plex fonts, a keyboard-accessible
+Local stack / Architecture / MCP workbench, and an indexed local setup guide.
+Workbench examples are static: they do not execute commands or call an MCP
+server. Use Left/Right or Home/End to change tabs. The mobile navigation
+supports Escape to close and restore focus to its toggle.
+
+Content sources in the
+[product repository](https://github.com/open-trading-ai/OpenTrading):
+`docs/DEVELOPMENT.md` for Docker setup and persistence,
+`frontend/README.md` and `wasm/README.md` for service boundaries, and
+`backend/crates/mcp/src/tools/markets.rs` and
+`backend/crates/shared/src/markets/ohlc.rs` for the `market_ohlc` request
+and its decoded candle-array result.
+Keep these examples aligned with their contracts; do not present them as live output.
+
 ### docs routes
 
 `/`, `/get-started/`, `/develop/`, `/mcp/`, `/security/`, `/releasing/`

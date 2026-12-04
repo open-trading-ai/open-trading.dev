@@ -1,79 +1,255 @@
-<article class="ot-page ot-page--wide ot-container">
-  <header class="ot-page__header ot-motion-hero">
-    <p class="ot-page__eyebrow">Get started</p>
-    <h1 class="ot-page__title">Boot it, then argue about fonts</h1>
-    <p class="ot-page__lede">
-      Two honest paths: host hybrid for day-to-day UI work, or the all-in-one
-      Docker stack when you want one process to babysit.
-    </p>
+<article class="dev-page">
+  <header class="dev-hero ot-container">
+    <div>
+      <p class="dev-kicker">Get started / Run it yourself</p>
+      <h1>Source.<br />Stack. Screen.</h1>
+      <p class="dev-lede">
+        Start with the complete Docker application. Switch to separate services
+        when you want to work on the code.
+      </p>
+      <div class="dev-actions">
+        <a
+          class="ot-btn ot-btn--primary"
+          routerLink="."
+          fragment="docker"
+          (click)="dockerTitle.focus()"
+        >
+          Run with Docker <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="dev-link"
+          routerLink="."
+          fragment="hybrid"
+          (click)="hybridTitle.focus()"
+        >
+          Develop on the host <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+    <aside class="dev-hero__aside" aria-label="Local setup overview">
+      <p class="dev-kicker">Your first result</p>
+      <p class="start-address">localhost:8080</p>
+      <p>The workstation in your browser, backed by your local services.</p>
+      <dl class="dev-facts">
+        <div>
+          <dt>Prerequisites</dt>
+          <dd>Docker + Compose + GNU Make</dd>
+        </div>
+        <div>
+          <dt>First startup</dt>
+          <dd>Builds the application image</dd>
+        </div>
+        <div>
+          <dt>Configuration</dt>
+          <dd>Development defaults only</dd>
+        </div>
+      </dl>
+    </aside>
   </header>
 
-  <section class="ot-page__section ot-motion-reveal" aria-labelledby="gs-hybrid">
-    <h2 id="gs-hybrid">Host hybrid</h2>
-    <p>
-      SQL and PostgREST in containers; Rust, Nest, and Angular on the host.
-      Faster reload loop. Prefer this while iterating on the workstation.
-    </p>
-    <div class="ot-term">
-      <div class="ot-term__bar">
-        <span class="ot-term__dots" aria-hidden="true"></span>
-        <span class="ot-term__title">repo root</span>
+  <section
+    id="docker"
+    class="dev-section ot-container"
+    aria-labelledby="docker-title"
+  >
+    <div class="dev-section__heading">
+      <p class="dev-kicker">01 / Complete application</p>
+      <a [href]="urls.docsGetStarted">Installation reference ↗</a>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 #dockerTitle id="docker-title" tabindex="-1">
+          One local stack.<br />All the services.
+        </h2>
+        <p>
+          Run these commands from the product repository root. Compose needs
+          both environment files, even when the backend file is empty.
+        </p>
+        <p>
+          Keep the foreground logs open while the image builds and the services
+          start. Then open <code>http://localhost:8080</code>.
+        </p>
+        <div class="dev-note">
+          <h3>Keep it local</h3>
+          <p>
+            Bundled passwords and session secrets are development defaults.
+            Configure credentials and network exposure before making the stack
+            reachable by others.
+          </p>
+          <a [href]="urls.docsDeployment">Deployment considerations ↗</a>
+        </div>
       </div>
-      <pre class="ot-term__body"><span class="ot-term__prompt">$</span> test -f frontend/.env || cp frontend/.env.example frontend/.env
-<span class="ot-term__prompt">$</span> make docker-run
-<span class="ot-term__prompt">$</span> make run
-<span class="ot-term__comment"># then Nest + Angular per frontend/README.md</span></pre>
+      <ol class="start-steps">
+        <li>
+          <h3><span>01</span> Clone the product repository</h3>
+          <div class="dev-code">
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="Clone commands"
+            ><code>{{ clone }}</code></pre>
+          </div>
+        </li>
+        <li>
+          <h3><span>02</span> Prepare the environment and run</h3>
+          <div class="dev-code">
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="Docker setup commands"
+            ><code>{{ start }}</code></pre>
+          </div>
+        </li>
+        <li>
+          <h3><span>03</span> Check both APIs in another terminal</h3>
+          <div class="dev-code">
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="Local health checks"
+            ><code>{{ health }}</code></pre>
+          </div>
+          <p>
+            These endpoints check NestJS and Rust separately. They do not verify
+            every exchange connection or AI provider.
+          </p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="ot-page__section" aria-labelledby="gs-docker">
-    <h2 id="gs-docker">Docker all-in-one</h2>
-    <p>
-      One Compose app for demos and “does the image still boot?” checks. UI on
-      :8080. Keep secrets out of the tree — use the env examples, not committed
-      credentials.
-    </p>
-    <div class="ot-term">
-      <div class="ot-term__bar">
-        <span class="ot-term__dots" aria-hidden="true"></span>
-        <span class="ot-term__title">make docker-run-dev</span>
+  <section class="dev-band" aria-labelledby="data-title">
+    <div class="ot-container dev-split">
+      <div class="dev-prose">
+        <p class="dev-kicker">02 / Stop is not reset</p>
+        <h2 id="data-title">Know what<br />happens to your data.</h2>
+        <p>
+          The complete app uses a named PostgreSQL volume. Stopping containers
+          and deleting that volume are different operations.
+        </p>
+        <a [href]="urls.docsDatabase">Database and persistence guide ↗</a>
       </div>
-      <pre class="ot-term__body"><span class="ot-term__prompt">$</span> make docker-run-dev
-<span class="ot-term__comment"># http://localhost:8080 · /api/health · /trading/health</span></pre>
+      <dl class="dev-facts persistence">
+        <div>
+          <dt><code>make docker-stop-dev</code></dt>
+          <dd>
+            Stops the application containers. Retains the named database volume.
+          </dd>
+        </div>
+        <div>
+          <dt><code>make docker-clean-dev</code></dt>
+          <dd>
+            <strong>Deletes the volume and all its data.</strong> Back up what
+            you need before resetting.
+          </dd>
+        </div>
+        <div>
+          <dt>Updating the schema</dt>
+          <dd>
+            Existing databases are not automatically migrated. A restart does
+            not apply changes to the initialization SQL.
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <section class="ot-page__section" aria-labelledby="gs-ports">
-    <h2 id="gs-ports">Ports worth memorizing</h2>
-    <ul class="ports">
+  <section
+    id="hybrid"
+    class="dev-section ot-container"
+    aria-labelledby="hybrid-title"
+  >
+    <div class="dev-section__heading">
+      <p class="dev-kicker">03 / Local development</p>
+      <a [href]="urls.docsDevelop">Full development guide ↗</a>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 #hybridTitle id="hybrid-title" tabindex="-1">
+          Separate services.<br />A closer feedback loop.
+        </h2>
+        <p>
+          Install Node.js 24, npm, and Rust using
+          <code>backend/rust-toolchain.toml</code>. Keep Docker and Compose for
+          PostgreSQL and PostgREST.
+        </p>
+        <p>
+          Configure the backend's required <code>POSTGRES_*</code> variables
+          before starting Rust. Review the frontend environment example for its
+          service URLs and session configuration.
+        </p>
+        <a [href]="urls.github + '/blob/dev/backend/README.md'"
+          >Backend configuration ↗</a
+        >
+        <div class="dev-note">
+          <h3>The hybrid volume is different</h3>
+          <p>
+            <code>make docker-run</code> recreates the separate SQL container
+            without automatically reattaching its old anonymous volume. Back up
+            or explicitly manage that data before running it again.
+          </p>
+        </div>
+      </div>
+      <div class="dev-stack">
+        <div class="dev-code">
+          <p class="dev-code__label">Repository root / data services + Rust</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Start data services and Rust"
+          ><code>{{ hybrid }}</code></pre>
+        </div>
+        <div class="dev-code">
+          <p class="dev-code__label">Second terminal / NestJS</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Start NestJS"
+          ><code>{{ frontend }}</code></pre>
+        </div>
+        <div class="dev-code">
+          <p class="dev-code__label">Third terminal / Angular</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Start Angular"
+          ><code>{{ browser }}</code></pre>
+        </div>
+        <p class="dev-caption">
+          <code>make run</code> builds MCP and runs Rust in the foreground. Stop
+          the separate data services with <code>make docker-stop</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="ports-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">04 / Find the right service</p>
+      <a [href]="urls.docsTroubleshooting">Troubleshooting ↗</a>
+    </div>
+    <h2 id="ports-title">Default development ports.</h2>
+    <ul class="port-list">
       @for (row of ports; track row.port) {
       <li>
-        <code class="ports__port">{{ row.port }}</code>
-        <span>{{ row.role }}</span>
+        <code>:{{ row.port }}</code>
+        <strong>{{ row.service }}</strong>
+        <span>{{ row.path }}</span>
       </li>
       }
     </ul>
-  </section>
-
-  <section class="ot-page__section" aria-labelledby="gs-next">
-    <h2 id="gs-next">Next</h2>
-    <p>
-      Architecture explains the seams. MCP covers the agent surface. Product
-      docs still own the long form until Astro docs are live.
+    <p class="dev-caption">
+      The Docker development MCP port is bound to loopback. These are defaults,
+      not checks of running services. Review configuration if a port is already
+      in use.
     </p>
-    <div class="ot-page__actions">
-      <a class="ot-btn ot-btn--primary" routerLink="/architecture">Architecture</a>
-      <a
-        class="ot-btn ot-btn--ghost"
-        [href]="urls.docsGetStarted"
-        rel="noopener noreferrer"
-        >Docs: get started</a
-      >
-      <a
-        class="ot-btn ot-btn--ghost"
-        [href]="urls.development"
-        rel="noopener noreferrer"
-        >DEVELOPMENT.md</a
+    <div class="dev-next">
+      <div>
+        <p class="dev-kicker">Next / Understand the stack</p>
+        <h2>Follow a request.</h2>
+      </div>
+      <a class="ot-btn ot-btn--primary" routerLink="/architecture"
+        >Architecture <span aria-hidden="true">↗</span></a
       >
     </div>
   </section>

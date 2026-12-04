@@ -8,21 +8,44 @@ before you install.
 
 ## Tone
 
-- Product-first and concrete: show the real UI, name the ports, admit the license.
-- Witty and adult: dry humor welcome; no cartoon voice, no mascot banter.
-- Calm depth when explaining approach, risk, or architecture — short paragraphs,
-  no hype stack.
+- Technical and concrete: name the command, its prerequisites and its result.
+- Clear rather than combative: no jokes about other tools, documentation or users.
+- Explain service boundaries, persistence and session behavior without hype.
 
 ## Do
 
-- Lead with the brand mark + wordmark, then one headline and one sentence.
-- Prefer verbs tied to actions: try the demo, clone the repo, run the hybrid stack.
-- Be honest about BUSL and what “source-available” means here.
+- Keep the OT mark and the OpenTrading name as the navigation identity.
+- Prefer verbs tied to actions: run locally, inspect the architecture, call a tool.
+- Say “source-available / BUSL-1.1”, not “open source”.
+- Label code as static examples; distinguish requests, response excerpts and real output.
+- Verify commands against the product development guide and tools against the MCP contracts.
 - Keep risk and legal visible without drowning the page.
 
 ## Do not
 
 - Purple AI gradients, crypto-bro slang, or “revolutionary platform” filler.
 - Fake dashboards of stats, floating badge stickers, or inset hero cards.
-- Invent a character/mascot; the mark is the OT key SVG only.
+- Repeat the product site's serif/mascot composition on the developer site.
 - Soften disclaimers or bury hosted-demo limits.
+
+## Developer visual system
+
+IBM Plex Sans (400–700) and IBM Plex Mono (400), served locally with their OFL
+licenses. Use neutral charcoal surfaces, off-white type, neutral rules and a white
+primary action. The homepage pairs a full-width split hero with a docked
+technical workbench, indexed sections and a contrasting paper-colored setup
+guide. No decorative live indicators, colored terminal dots or looping effects.
+
+Secondary pages use large sans-serif openings, indexed sections and concrete
+reference material: setup sequences, a branching architecture map, MCP request
+contracts, contribution checks and release channels. Keep text-led links to the
+reference docs rather than duplicating the full manual.
+
+- Differentiate Docker's named data volume from the hybrid SQL service's
+  anonymous volume. Put deletion warnings next to destructive commands.
+- Describe MCP requirements per tool; not every market tool calls the Rust HTTP
+  API. Show result shapes instead of fabricated market prices.
+- Separate expected release outputs from assets actually published. State
+  mutable-tag, unsigned-installer and database-upgrade limitations plainly.
+- Keep fragment navigation on the current Angular route and move keyboard focus
+  to the destination heading when an in-page action is activated.

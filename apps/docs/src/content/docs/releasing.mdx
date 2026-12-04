@@ -1,36 +1,121 @@
 ---
 title: Releasing
-description: OpenTrading release cadence, images, and desktop assets.
+description: Choose the right release channel and understand version checks, desktop assets, image publication, and mutability.
 ---
 
-## Stable
+import { Aside } from '@astrojs/starlight/components';
 
-1. Set the version (`make version-set VERSION=x.y.z` in the product repo)
-2. Update `docs/CHANGELOG.md` and run the checks in `docs/CONTRIBUTING.md`
-3. Publish a non-prerelease GitHub Release for the matching `release-v…` tag
+<p class="lead">
+  Releases tie source, desktop packages, and container images to a tested
+  commit. Distinguish stable releases from the two rolling development channels.
+</p>
 
-The release workflow builds from that commit, runs CI, attaches desktop assets,
-and publishes Docker images. Releases are currently **mutable**: assets with
-matching names can be replaced on re-run.
+## Choose a channel
 
-## Rolling tip (`pre-release`)
+| Channel                 | Intended use                              | Publication behavior                                                                 |
+| ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| Stable `release-vx.y.z` | Versioned releases                        | Release workflow publishes desktop assets and versioned/`latest` images              |
+| `pre-release`           | Rolling tip image used by the hosted demo | `docker-build-push-dev` on `dev` moves the tag/release and publishes the tip image   |
+| `dev-preview`           | Experimental desktop and image preview    | Release workflow in `preview` mode replaces the rolling preview assets and image tag |
 
-For the hosted demo and day-to-day image pulls, the
-`docker-build-push-dev` workflow on `dev` publishes:
+The preview workflow does **not** publish `latest`. The rolling tip image and
+desktop preview are different workflows, not interchangeable names.
 
-`ghcr.io/open-trading-ai/open-trading:pre-release`
+Find actual available downloads on
+[GitHub Releases](https://github.com/open-trading-ai/OpenTrading/releases).
+Check the selected release's assets rather than assuming that a build matrix
+guarantees an asset exists.
 
-Local equivalents: `make docker-build-dev` then `make docker-push-dev-ghcr-ot`.
+## Prepare a stable release
 
-## Desktop assets
+This section is for maintainers with publishing access. From the product
+repository root, inspect version consistency first:
 
-Stable and preview workflows can produce Electron and Tauri packages for Linux,
-Windows, and macOS. Windows and macOS installers may be **unsigned**; systems
-can warn. Verify downloads with the published `SHA256SUMS` when present.
+```sh title="Terminal · inspect versions"
+make version-show
+make metadata-check
+```
 
-## Follow along
+The canonical version is `[workspace.package].version` in
+`backend/Cargo.toml`. Set the intended version with
+`make version-set VERSION=x.y.z`, substituting the actual release version.
+This updates project manifests and resolves the three Cargo lockfiles; it can
+need network access.
 
-- Product changelog: repository `docs/CHANGELOG.md`
-- Full releasing notes: repository `docs/RELEASING.md`
-- Narrative: [open-trading.dev/releases](https://open-trading.dev/releases)
-- Demo: [demo.open-trading.ai](https://demo.open-trading.ai/)
+1. Review all changed manifests and lockfiles.
+2. Update `docs/CHANGELOG.md` and run the checks in [Contributing](/contributing/).
+3. Prepare a `release-vx.y.z` tag pointing to the tested commit. It must match
+   the canonical version and checked product version sources.
+4. Publish a non-prerelease GitHub Release for that existing tag. Publication
+   triggers the release workflow.
+5. Verify all jobs, desktop assets, checksums, and registry destinations.
+
+Alternatively, dispatch the release workflow with `stable` while selecting
+that tag; the published GitHub Release must already exist. Packaging validates
+committed versions rather than rewriting version files on the runner.
+
+## Publishing credentials
+
+Stable/multi-registry release publication requires Actions configuration:
+
+| Name              | Kind     | Purpose                                                |
+| ----------------- | -------- | ------------------------------------------------------ |
+| `DOCKER_USERNAME` | Secret   | Docker Hub account and image namespace                 |
+| `DOCKER_PASSWORD` | Secret   | Docker Hub token                                       |
+| `GHCR_USERNAME`   | Variable | GHCR authentication account                            |
+| `GHCR_TOKEN`      | Secret   | Package-write access to the workflow's GHCR namespaces |
+
+Each registry/organization must grant the required package permissions and
+meet any SSO requirements. Never put tokens into source files or release notes.
+The rolling tip's organization GHCR push uses `GITHUB_TOKEN` and does not
+require Docker Hub secrets.
+
+## Rolling development builds
+
+For the tip image, dispatch `docker-build-push-dev` on `dev`. It publishes:
+
+```text title="Rolling tip image · mutable"
+ghcr.io/open-trading-ai/open-trading:pre-release
+```
+
+The local equivalents are `make docker-build-dev` and
+`make docker-push-dev-ghcr-ot`. The push requires registry authentication and
+publishes an artifact; it is not just a local validation step.
+
+For desktop plus image previews, dispatch the Release workflow on `dev` with
+`preview`. After CI and builds pass, it moves `dev-preview` to that commit and
+replaces its assets. The packages retain the product version from the selected
+commit; release notes identify that commit.
+
+## Verify what was published
+
+- **Desktop:** current runners are Linux x64, Windows x64 and macOS ARM64.
+  Package formats and checksum verification are in [Desktop](/desktop/).
+- **Images:** currently `linux/amd64`, because the Dockerfile bundles x64
+  PostgREST. Stable publishes `x.y.z` and `latest`; preview publishes `dev-preview`.
+- **Checksums:** the workflow attaches `SHA256SUMS`. Check the files you
+  downloaded, not just the existence of the checksum file.
+- **Attestations:** desktop build-provenance attestations are produced when
+  the repository is public. They do not make an unsigned installer code-signed.
+
+<Aside
+  type="caution"
+  title="Releases are mutable and publication is not atomic"
+>
+  Rerunning a release can replace assets with matching names. Preview tag
+  movement and asset replacement are not atomic, and multi-registry pushes can
+  leave destinations at different states if a push fails.
+</Aside>
+
+Inspect a failed publication before consuming it. After correcting a
+permission/service failure, rerun for the same commit. A source change needs a
+new tested commit and, for stable releases, an appropriate version. Stable
+release notes are not overwritten by the workflow.
+
+For self-hosted upgrades, back up and review database compatibility first:
+[Database & persistence](/database/).
+
+Sources:
+[release guide](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/RELEASING.md),
+[changelog](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/CHANGELOG.md),
+[release workflow](https://github.com/open-trading-ai/OpenTrading/blob/dev/.github/workflows/release.yml).

@@ -23,4 +23,10 @@ export const siteUrls = {
   docsSecurity: 'https://docs.open-trading.dev/security/',
   docsReleasing: 'https://docs.open-trading.dev/releasing/',
   docsMcp: 'https://docs.open-trading.dev/mcp/',
+  docsArchitecture: 'https://docs.open-trading.dev/architecture/',
+  docsDeployment: 'https://docs.open-trading.dev/deployment/',
+  docsDatabase: 'https://docs.open-trading.dev/database/',
+  docsTroubleshooting: 'https://docs.open-trading.dev/troubleshooting/',
+  docsContributing: 'https://docs.open-trading.dev/contributing/',
+  githubReleases: 'https://github.com/open-trading-ai/OpenTrading/releases',
 } as const;

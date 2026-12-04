@@ -1,34 +1,30 @@
 <header class="header">
-  <div class="header__inner ot-container">
-    <a class="header__brand" routerLink="/" aria-label="OpenTrading developers home">
-      <img
-        class="header__mark"
-        src="/brand/app-icon-ot.svg"
-        alt=""
-        decoding="async"
-      />
+  <div class="header__inner">
+    <a class="header__brand" routerLink="/" aria-label="OpenTrading developers home" (click)="closeMenu()">
+      <img class="header__mark" src="/brand/app-icon-ot.svg" alt="" width="32" height="32" />
       <span class="header__wordmark">OpenTrading</span>
-      <span class="header__badge">dev</span>
+      <span class="header__division">/ developers</span>
     </a>
-    <nav class="header__nav" aria-label="Primary">
-      <a
-        routerLink="/"
-        routerLinkActive="is-active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        >Home</a
-      >
-      <a routerLink="/get-started" routerLinkActive="is-active">Get started</a>
-      <a routerLink="/architecture" routerLinkActive="is-active">Architecture</a>
-      <a routerLink="/mcp" routerLinkActive="is-active">MCP</a>
-      <a routerLink="/contribute" routerLinkActive="is-active">Contribute</a>
-      <a routerLink="/releases" routerLinkActive="is-active">Releases</a>
-    </nav>
-    <a
-      class="ot-btn ot-btn--primary header__cta"
-      [href]="urls.github"
-      rel="noopener noreferrer"
+    <button
+      #menuButton
+      class="header__toggle"
+      type="button"
+      aria-controls="primary-navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
     >
-      GitHub
-    </a>
+      {{ menuOpen() ? 'Close' : 'Menu' }}
+      <span aria-hidden="true">{{ menuOpen() ? '−' : '+' }}</span>
+    </button>
+    <nav id="primary-navigation" class="header__nav" [class.is-open]="menuOpen()" aria-label="Primary">
+      <a [href]="urls.docs" (click)="closeMenu()">Docs <span aria-hidden="true">↗</span></a>
+      <a routerLink="/architecture" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Architecture</a>
+      <a routerLink="/mcp" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">MCP</a>
+      <a routerLink="/contribute" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Contribute</a>
+      <a routerLink="/releases" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">Releases</a>
+      <a class="ot-btn ot-btn--primary header__cta" routerLink="/get-started" (click)="closeMenu()">
+        Start locally <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
   </div>
 </header>

@@ -1,0 +1,92 @@
+---
+import Hero from '@astrojs/starlight/components/Hero.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+// Starlight normalizes the root index slug to an empty string.
+const isOverview = Astro.locals.starlightRoute.id === '';
+---
+
+{isOverview ? (
+  <header class="docs-welcome">
+    <p class="docs-eyebrow">Documentation / OpenTrading</p>
+    <h1 id="_top" data-page-title>Welcome to OpenTrading.</h1>
+    <p class="intro">
+      Run the workstation locally, work on its services, and connect your own tools.
+      Start with the task in front of you.
+    </p>
+    <div class="welcome-actions">
+      <a class="install-link" href="/get-started/">
+        Start locally <Icon name="right-arrow" size="1rem" />
+      </a>
+      <a class="source-link" href="https://github.com/open-trading-ai/OpenTrading">
+        Explore the source <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+) : <Hero />}
+
+<style>
+  .docs-welcome {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  h1 {
+    margin-top: 0.75rem;
+    color: var(--sl-color-white);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .intro {
+    max-width: 65ch;
+    margin-top: 0.875rem;
+    color: var(--sl-color-gray-2);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .install-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.75rem;
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--sl-color-white);
+    border-radius: 0.25rem;
+    background: var(--sl-color-white);
+    color: var(--sl-color-text-invert);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .install-link:hover {
+    background: var(--sl-color-gray-1);
+  }
+
+  .source-link {
+    padding-block: 0.65rem;
+    color: var(--sl-color-gray-2);
+    text-decoration-color: var(--sl-color-gray-4);
+  }
+
+  .source-link:hover {
+    color: var(--sl-color-white);
+  }
+
+  .source-link span {
+    margin-inline-start: 0.25rem;
+  }
+</style>

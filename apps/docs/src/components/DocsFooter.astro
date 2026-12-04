@@ -1,0 +1,53 @@
+---
+import Footer from '@astrojs/starlight/components/Footer.astro';
+
+const isOverview = Astro.locals.starlightRoute.id === '';
+---
+
+{!isOverview && <Footer />}
+<footer class="docs-footer" aria-label="OpenTrading links">
+  <nav aria-label="Related sites">
+    <a href="https://open-trading.ai/">Product</a>
+    <a href="https://open-trading.dev/">Developers</a>
+    <a href="https://github.com/open-trading-ai/OpenTrading">Source</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/LICENSE">BUSL-1.1</a>
+  </nav>
+  <p>
+    Source-available.
+    <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/RISK_DISCLAIMER.md">
+      Trading involves risk.
+    </a>
+    Outputs are not financial advice.
+  </p>
+</footer>
+
+<style>
+  .docs-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: 0.75rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  a {
+    color: var(--sl-color-gray-2);
+    text-decoration-color: var(--sl-color-gray-4);
+  }
+
+  a:hover {
+    color: var(--sl-color-white);
+  }
+
+  p {
+    margin-top: 1rem;
+    color: var(--ot-muted);
+    line-height: 1.75;
+  }
+</style>

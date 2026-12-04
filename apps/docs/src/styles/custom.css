@@ -1,34 +1,298 @@
-/* OpenTrading Starlight palette.
-   Dark tokens must NOT sit alone on :root — they would win over light
-   when specificity ties. Scope by data-theme; default dark matches product. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/plex-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --sl-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sl-sidebar-width: 15.5rem;
+  --sl-content-width: 44rem;
+  --sl-content-pad-x: 1.5rem;
+  --sl-text-h1: 2.5rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.125rem;
+  --sl-line-height: 1.75;
+}
+
+/* Set the semantic surfaces in both themes, not just the base palette. */
 :root,
 :root[data-theme='dark'] {
-  --sl-color-accent-low: #1a2744;
-  --sl-color-accent: #2962ff;
-  --sl-color-accent-high: #8ab4ff;
-  --sl-color-white: #d1d4dc;
-  --sl-color-gray-1: #c5c8d1;
-  --sl-color-gray-2: #a0a3ad;
-  --sl-color-gray-3: #787b86;
-  --sl-color-gray-4: #4a4e59;
-  --sl-color-gray-5: #2a2e39;
-  --sl-color-gray-6: #1e222d;
-  --sl-color-black: #131722;
   color-scheme: dark;
+  --sl-color-white: #f5f6f8;
+  --sl-color-gray-1: #e5e7ec;
+  --sl-color-gray-2: #b9bec9;
+  --sl-color-gray-3: #989fad;
+  --sl-color-gray-4: #636b7a;
+  --sl-color-gray-5: #363d4b;
+  --sl-color-gray-6: #1e222d;
+  --sl-color-gray-7: #181a1f;
+  --sl-color-black: #111316;
+  --sl-color-accent-low: #2a2e39;
+  --sl-color-accent: #e5e7ec;
+  --sl-color-accent-high: #ffffff;
+  --sl-color-text: #c7cbd4;
+  --sl-color-text-accent: #f5f6f8;
+  --sl-color-text-invert: #111316;
+  --sl-color-bg: #111316;
+  --sl-color-bg-nav: #111316;
+  --sl-color-bg-sidebar: #111316;
+  --sl-color-bg-inline-code: #2a2e39;
+  --sl-color-bg-accent: #f5f6f8;
+  --sl-color-hairline: #2a2e39;
+  --sl-color-hairline-light: #363d4b;
+  --sl-color-hairline-shade: #2a2e39;
+  --ot-panel: #1e222d;
+  --ot-panel-hover: #252a36;
+  --ot-line: #363d4b;
+  --ot-muted: #a7aebb;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #d6e2ff;
-  --sl-color-accent: #2962ff;
-  --sl-color-accent-high: #1e53e5;
-  --sl-color-white: #131722;
-  --sl-color-gray-1: #1e222d;
-  --sl-color-gray-2: #2a2e39;
-  --sl-color-gray-3: #4a4e59;
-  --sl-color-gray-4: #787b86;
-  --sl-color-gray-5: #c5c8d1;
-  --sl-color-gray-6: #e8eaef;
-  --sl-color-black: #f5f6f8;
   color-scheme: light;
+  --sl-color-white: #171b24;
+  --sl-color-gray-1: #252b37;
+  --sl-color-gray-2: #424b5b;
+  --sl-color-gray-3: #586274;
+  --sl-color-gray-4: #778194;
+  --sl-color-gray-5: #cbd0d9;
+  --sl-color-gray-6: #eef0f3;
+  --sl-color-gray-7: #f5f6f8;
+  --sl-color-black: #fbfbfc;
+  --sl-color-accent-low: #e6e8ed;
+  --sl-color-accent: #252b37;
+  --sl-color-accent-high: #171b24;
+  --sl-color-text: #424b5b;
+  --sl-color-text-accent: #171b24;
+  --sl-color-text-invert: #fbfbfc;
+  --sl-color-bg: #fbfbfc;
+  --sl-color-bg-nav: #fbfbfc;
+  --sl-color-bg-sidebar: #fbfbfc;
+  --sl-color-bg-inline-code: #eef0f3;
+  --sl-color-bg-accent: #171b24;
+  --sl-color-hairline: #e1e4e9;
+  --sl-color-hairline-light: #cbd0d9;
+  --sl-color-hairline-shade: #e1e4e9;
+  --ot-panel: #f3f4f6;
+  --ot-panel-hover: #eaecef;
+  --ot-line: #cbd0d9;
+  --ot-muted: #586274;
+}
+
+::selection {
+  color: var(--sl-color-text-invert);
+  background: var(--sl-color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-white);
+  outline-offset: 4px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+code,
+kbd,
+pre {
+  font-synthesis: none;
+}
+
+.site-title {
+  gap: 0.65rem;
+  font-size: 1rem;
+  letter-spacing: -0.025em;
+}
+
+.site-title img {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+.sidebar-content {
+  padding-top: 1.75rem;
+}
+
+.sidebar-content .top-level > li + li {
+  margin-top: 1.65rem;
+}
+
+.sidebar-content summary {
+  margin-bottom: 0.55rem;
+}
+
+.sidebar-content summary .large {
+  color: var(--ot-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar-content ul ul li {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.sidebar-content a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.sidebar-content a[aria-current='page'] {
+  color: var(--sl-color-white);
+  background: var(--ot-panel);
+  box-shadow: inset 2px 0 var(--sl-color-white);
+  font-weight: 500;
+}
+
+.sidebar-content a:hover {
+  background: var(--ot-panel);
+}
+
+button[data-open-modal] {
+  border-radius: 0.3rem;
+}
+
+button[data-open-modal] kbd {
+  font-family: var(--sl-font-mono);
+  font-weight: 400;
+}
+
+ot-theme-select {
+  display: block;
+}
+
+.content-panel {
+  padding-block: 2rem;
+}
+
+.content-panel:first-child {
+  padding-top: 3rem;
+  padding-bottom: 0;
+}
+
+.content-panel + .content-panel {
+  border-top: 0;
+}
+
+h1,
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  letter-spacing: -0.035em;
+}
+
+.sl-markdown-content > .lead {
+  margin-top: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.sl-markdown-content > h2,
+.sl-markdown-content > .sl-heading-wrapper.level-h2 {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  margin-top: 2.5rem;
+}
+
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  border-radius: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content .starlight-aside {
+  --sl-color-asides-text-accent: var(--sl-color-white);
+  --sl-color-asides-border: var(--sl-color-gray-3);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ot-line);
+  border-inline-start: 3px solid var(--sl-color-gray-3);
+  border-radius: 0.25rem;
+  background: var(--ot-panel);
+}
+
+.starlight-aside__title {
+  font-size: 0.9375rem;
+}
+
+.starlight-aside__content {
+  font-size: 0.9375rem;
+}
+
+.right-sidebar-panel {
+  padding-top: 3rem;
+}
+
+starlight-toc a {
+  font-size: 0.8125rem;
+}
+
+.pagination-links a {
+  border-radius: 0.375rem;
+  box-shadow: none;
+}
+
+/* The overview keeps the same navigation but uses a wider editorial canvas. */
+:root[data-has-hero] {
+  --sl-content-width: 60rem;
+}
+
+[data-has-hero] .content-panel {
+  padding-block: 4rem 3rem;
+}
+
+.docs-eyebrow {
+  color: var(--ot-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: 2.5rem;
+  }
+}
+
+@media (max-width: 49.99rem) {
+  :root {
+    --sl-content-pad-x: 1.25rem;
+    --sl-text-h1: 2rem;
+  }
+
+  .content-panel:first-child,
+  [data-has-hero] .content-panel {
+    padding-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
 }

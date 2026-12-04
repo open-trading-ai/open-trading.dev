@@ -1,40 +1,78 @@
 ---
 title: Get started
-description: Boot OpenTrading with Docker all-in-one for a local evaluation.
+description: Build the local Docker stack, open OpenTrading, and verify that its services are running.
 ---
 
-For a local evaluation, install Docker with the Compose plugin and GNU Make.
-From the **OpenTrading** product repository root:
+import { Aside } from '@astrojs/starlight/components';
 
-```sh
+<p class="lead">
+  Run the complete workstation on your machine with Docker. This guide takes you
+  from a local checkout to a running application and two service health checks.
+</p>
+
+## Before you start
+
+You need **Docker with the Compose plugin**, **GNU Make**, and a local checkout of
+the [OpenTrading product repository](https://github.com/open-trading-ai/OpenTrading).
+Run the following commands from that repository's root, not the documentation repository.
+
+<Aside title="For local evaluation">
+  The bundled credentials and session secrets are development defaults. Review
+  [deployment safety](/security/) before exposing the stack to an untrusted
+  network. Never commit credentials.
+</Aside>
+
+## 1. Start the stack
+
+```sh title="Terminal · product repository"
 test -f frontend/.env || cp frontend/.env.example frontend/.env
 test -f backend/.env || touch backend/.env
 make docker-run-dev
 ```
 
-Open `http://localhost:8080`. In another terminal:
+Compose needs both environment files, even when empty. The first run builds the
+image locally and can take some time. Keep this terminal open to see the service logs.
 
-```sh
-curl http://localhost:8080/api/health
-curl http://localhost:8080/trading/health
+## 2. Check the application
+
+Open [localhost:8080](http://localhost:8080). In a second terminal, check the
+NestJS and Rust services:
+
+```sh title="Terminal · health checks"
+curl --fail --show-error http://localhost:8080/api/health
+curl --fail --show-error http://localhost:8080/trading/health
 ```
 
-Stop with `make docker-stop-dev` (named volume kept).
-`make docker-clean-dev` **deletes** the volume and its data.
+The workstation should load in your browser and both health endpoints should
+respond successfully. Some exchange and AI features require external services
+or credentials; starting the stack does not configure those providers.
 
-## Defaults are for development only
+## 3. Stop without losing data
 
-Change credentials and review configuration before exposing the stack to an
-untrusted network. Compose needs both env files even when empty — do not commit
-secrets.
+Press `Ctrl+C` in the first terminal, then stop the stack:
 
-Optional knobs:
+```sh title="Terminal · stop the stack"
+make docker-stop-dev
+```
 
-- `APP_PORT` — host UI port (default `8080`)
-- `MCP_HTTP_PORT` — loopback MCP HTTP port (default `8181`)
+The named PostgreSQL volume is retained for the next start.
 
-## Prefer host hybrid while coding?
+<Aside type="caution" title="Cleanup deletes your data">
+  `make docker-clean-dev` removes the volume and all its data. It is not the
+  normal stop command. Back up anything you need before using it.
+</Aside>
 
-Day-to-day UI work is faster with SQL in containers and apps on the host. See
-[Develop](/develop/). Narrative overview:
-[open-trading.dev/get-started](https://open-trading.dev/get-started).
+## Next steps
+
+- **Change local ports:** `APP_PORT` changes the UI port (default `8080`).
+  `MCP_HTTP_PORT` changes the loopback MCP port (default `8181`).
+- **Work on the code:** follow [local development](/develop/) to run services separately.
+- **Connect an AI client:** read [MCP tools](/mcp/) for the transports and service requirements.
+- **Keep the stack running:** follow [Deployment](/deployment/) for background
+  operation and [Database & persistence](/database/) for data safety.
+- **Prefer a native shell:** compare the [desktop options](/desktop/).
+
+For background mode and startup troubleshooting, see the
+[deployment guide](/deployment/) and [troubleshooting checklist](/troubleshooting/).
+
+Source: the [product development guide](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/DEVELOPMENT.md).
