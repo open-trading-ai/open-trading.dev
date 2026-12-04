@@ -25,7 +25,8 @@ before you install.
 
 - Purple AI gradients, crypto-bro slang, or “revolutionary platform” filler.
 - Fake dashboards of stats, floating badge stickers, or inset hero cards.
-- Repeat the product site's serif/mascot composition on the developer site.
+- Repeat the product site's serif composition on the developer site.
+- Use the toucan in a hero or overlay it on a chart.
 - Soften disclaimers or bury hosted-demo limits.
 
 ## Developer visual system
@@ -35,6 +36,11 @@ licenses. Use neutral charcoal surfaces, off-white type, neutral rules and a whi
 primary action. The homepage pairs a full-width split hero with a docked
 technical workbench, indexed sections and a contrasting paper-colored setup
 guide. No decorative live indicators, colored terminal dots or looping effects.
+
+Keep the colorful toucan as a small footer accent, separate from the OT logo.
+The developer footer uses an optimized export of the supplied
+`OpenTrading Toucan Brand Identity Sheet (7).png`; the documentation footer uses
+`OpenTrading Toucan Brand Identity Sheet (9).png`. Originals are unchanged.
 
 Secondary pages use large sans-serif openings, indexed sections and concrete
 reference material: setup sequences, a branching architecture map, MCP request

@@ -13,13 +13,23 @@ const isOverview = Astro.locals.starlightRoute.id === '';
     <a href="/security/">Security</a>
     <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/LICENSE">BUSL-1.1</a>
   </nav>
-  <p>
-    Source-available.
-    <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/RISK_DISCLAIMER.md">
-      Trading involves risk.
-    </a>
-    Outputs are not financial advice.
-  </p>
+  <div class="docs-footer__signature">
+    <img
+      src="/brand/footer-toucan.webp"
+      alt=""
+      width="56"
+      height="56"
+      loading="lazy"
+      decoding="async"
+    />
+    <p>
+      Source-available.{' '}
+      <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/RISK_DISCLAIMER.md">
+        Trading involves risk.
+      </a>{' '}
+      Outputs are not financial advice.
+    </p>
+  </div>
 </footer>
 
 <style>
@@ -45,8 +55,23 @@ const isOverview = Astro.locals.starlightRoute.id === '';
     color: var(--sl-color-white);
   }
 
-  p {
+  .docs-footer__signature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 1rem;
+  }
+
+  img {
+    display: block;
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: contain;
+  }
+
+  p {
+    margin: 0;
     color: var(--ot-muted);
     line-height: 1.75;
   }
