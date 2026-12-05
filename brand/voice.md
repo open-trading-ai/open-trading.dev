@@ -14,7 +14,7 @@ before you install.
 
 ## Do
 
-- Keep the OT mark and the OpenTrading name as the navigation identity.
+- Use the colorful toucan and the OpenTrading name as the navigation identity.
 - Prefer verbs tied to actions: run locally, inspect the architecture, call a tool.
 - Say “source-available / BUSL-1.1”, not “open source”.
 - Label code as static examples; distinguish requests, response excerpts and real output.
@@ -37,8 +37,10 @@ primary action. The homepage pairs a full-width split hero with a docked
 technical workbench, indexed sections and a contrasting paper-colored setup
 guide. No decorative live indicators, colored terminal dots or looping effects.
 
-Keep the colorful toucan as a small footer accent, separate from the OT logo.
-The developer footer uses an optimized export of the supplied
+Use the colorful toucan in the developer header and main footer identity. Keep
+the symbolic OT mark by the footer copyright and as the favicon. The header
+uses an optimized export of the supplied
+`OpenTrading Toucan Brand Identity Sheet (3).png`. The developer footer uses
 `OpenTrading Toucan Brand Identity Sheet (7).png`; the documentation footer uses
 `OpenTrading Toucan Brand Identity Sheet (9).png`. Originals are unchanged.
 
