@@ -48,15 +48,18 @@ Secondary pages use large sans-serif openings, indexed sections and concrete
 reference material: setup sequences, a branching architecture map, MCP request
 contracts, contribution checks and release channels. Keep site recipes
 **runnable** (clone, real `npm run` lines, separate terminals). Put the Make
-encyclopedia and long walkthroughs in the docs. Show the same local-stack ASCII
-figure on the developer home Local tab, get-started, docs home, get-started, and
-develop pages.
+encyclopedia and long walkthroughs in the docs.
+
+Local stacks are a **visual HTML diagram** (two panels: Hybrid flow vs Complete
+Docker), shared by site-dev (`ot-stack-figure`) and docs (`StackDiagram.astro`).
+Never dump box-drawing ASCII or markdown fences as the stack “schema” on the
+website. Copy buttons belong on shell/config only — not on diagrams.
 
 - Two stacks only: Hybrid (`:4200`) and Complete Docker (`:8080`). Call the
   later-session path “Hybrid shortcut (sometimes called apps only)” — same UI
   port. Never present apps-only as a third stack.
 - `make docker-run` is Hybrid data; `make docker-run-dev` is Complete Docker.
-- Every command block on the Angular site uses the shared copy button component.
+- Every shell/config block on the Angular site uses the shared copy button.
 - Differentiate Docker's named data volume from the hybrid SQL service's
   anonymous volume. Put deletion warnings next to destructive commands.
 - Describe MCP requirements per tool; not every market tool calls the Rust HTTP

@@ -1,34 +1,5 @@
 ---
-const stackFigure = `  Two local stacks — pick one. Do not mix.
-
-  ┌─ Hybrid (develop) ─────────────────────────────────────────┐
-  │  Browser ──► localhost:4200  Angular (host)                │
-  │                 │                                          │
-  │                 ▼                                          │
-  │            Nest :3000 (host)                               │
-  │                 │                                          │
-  │                 ▼                                          │
-  │            Rust :2000 (host)                               │
-  │                 │                                          │
-  │                 ▼                                          │
-  │   Docker data:  Postgres :5433   PostgREST :2345           │
-  │                                                            │
-  │  First time / cold data:  make docker-run                  │
-  │    (or: docker-build-sql → docker-run-sql → docker-run-rest)│
-  │  Host apps (3 terminals): make run · start:api · start:www │
-  │  Later session, data still up: start only the 3 host apps  │
-  │    (“apps only” shortcut — still this stack, still :4200)  │
-  └────────────────────────────────────────────────────────────┘
-
-  ┌─ Complete Docker (evaluate) ───────────────────────────────┐
-  │  Browser ──► localhost:8080  nginx + Nest + Rust + DB      │
-  │                 (one container: open-trading)              │
-  │  MCP HTTP loopback: 127.0.0.1:8181                         │
-  │  Command: make docker-run-dev                              │
-  └────────────────────────────────────────────────────────────┘
-
-  MCP (hybrid): client → bash .cursor/scripts/open-trading-mcp.sh
-                → tools call Nest :3000 and/or Rust :2000`;
+import StackDiagram from './StackDiagram.astro';
 
 const paths = [
   {
@@ -36,7 +7,7 @@ const paths = [
     title: 'Install',
     summary: 'Clone and pick a stack.',
     description:
-      'Hybrid on :4200 for coding, or Complete Docker on :8080 to evaluate. Same figure as the product guide.',
+      'Hybrid on :4200 for coding, or Complete Docker on :8080 to evaluate.',
     label: 'Get started',
     href: '/get-started/',
   },
@@ -62,7 +33,8 @@ const paths = [
     number: '04',
     title: 'Operate',
     summary: 'Know what you are running.',
-    description: 'Configure your stack, manage persistent data, and diagnose problems without losing your work.',
+    description:
+      'Configure your stack, manage persistent data, and diagnose problems without losing your work.',
     label: 'Deployment & operations',
     href: '/deployment/',
   },
@@ -75,12 +47,7 @@ const paths = [
       <h2 id="local-stacks">Local stacks</h2>
       <span class="docs-eyebrow" aria-hidden="true">Pick one · do not mix</span>
     </div>
-    <p class="stack-caption">
-      Hybrid = fast reload on <code>:4200</code>. Complete Docker = one container on
-      <code>:8080</code>. “Apps only” is the Hybrid shortcut when data is already
-      up — still <code>:4200</code>.
-    </p>
-    <pre class="stack-figure" tabindex="0"><code>{stackFigure}</code></pre>
+    <StackDiagram />
     <p class="stack-links">
       <a href="/get-started/">Get started</a>
       <span aria-hidden="true">·</span>
@@ -131,32 +98,6 @@ const paths = [
 
   .stack-overview {
     margin-bottom: 2.5rem;
-  }
-
-  .stack-caption {
-    max-width: 62ch;
-    margin: 0 0 1rem;
-    color: var(--sl-color-gray-2);
-    font-size: 0.875rem;
-    line-height: 1.7;
-  }
-
-  .stack-figure {
-    margin: 0;
-    padding: 1rem 1.25rem;
-    overflow-x: auto;
-    border: 1px solid var(--ot-line);
-    border-radius: 0.375rem;
-    background: var(--ot-panel);
-    color: var(--sl-color-gray-1);
-    font-family: var(--sl-font-mono);
-    font-size: 0.6875rem;
-    line-height: 1.55;
-  }
-
-  .stack-figure code {
-    font: inherit;
-    white-space: pre;
   }
 
   .stack-links {

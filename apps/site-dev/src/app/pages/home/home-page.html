@@ -62,51 +62,9 @@
     >
       <div class="workbench__intro">
         <p class="code-label">01 / Two stacks</p>
-        <h2>Hybrid · Complete Docker.</h2>
-        <p>
-          Code on <code>:4200</code>, or evaluate in one container on
-          <code>:8080</code>. One stack at a time.
-        </p>
+        <h2>How you run it.</h2>
       </div>
       <ot-stack-figure />
-      <div class="code-sample">
-        <div class="code-sample__label">
-          <span>shell</span><span>Hybrid data · not the UI</span>
-        </div>
-        <ot-code-block
-          [code]="hybridData"
-          label="Hybrid data services"
-          meta="make docker-run"
-        />
-      </div>
-      <div class="code-sample">
-        <div class="code-sample__label">
-          <span>shell</span><span>Complete Docker · :8080</span>
-        </div>
-        <ot-code-block
-          [code]="dockerCommands"
-          label="Complete Docker start"
-          meta="make docker-run-dev"
-        />
-      </div>
-      <dl class="service-addresses">
-        <div>
-          <dt>Hybrid UI</dt>
-          <dd>localhost:4200</dd>
-        </div>
-        <div>
-          <dt>Complete Docker UI</dt>
-          <dd>localhost:8080</dd>
-        </div>
-        <div>
-          <dt>Hybrid data</dt>
-          <dd>5433 · 2345</dd>
-        </div>
-      </dl>
-      <p class="workbench__note">
-        Data containers start when you run them — not on boot.
-        <code>make docker-run</code> ≠ <code>make docker-run-dev</code>.
-      </p>
       <a class="workbench__link" routerLink="/get-started"
         >Full local setup <span aria-hidden="true">↗</span></a
       >
@@ -252,9 +210,10 @@
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">01</span>
-            <h3>Clone the product repository</h3>
+            <h3>Clone</h3>
           </div>
           <ot-code-block
+            tone="paper"
             [code]="cloneCommands"
             label="Clone the OpenTrading repository"
             meta="git"
@@ -263,9 +222,10 @@
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">02</span>
-            <h3>Hybrid data (Postgres + PostgREST)</h3>
+            <h3>Hybrid data</h3>
           </div>
           <ot-code-block
+            tone="paper"
             [code]="hybridData"
             label="Start Hybrid data services"
             meta="make docker-run"
@@ -274,55 +234,42 @@
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">03</span>
-            <h3>Three host terminals</h3>
+            <h3>Host apps · open :4200</h3>
           </div>
           <ot-code-block
+            tone="paper"
             [code]="hybridRust"
             label="Rust API terminal"
-            meta=":2000"
+            meta="terminal 1 · :2000"
           />
           <ot-code-block
+            tone="paper"
             [code]="hybridApi"
             label="NestJS terminal"
-            meta=":3000"
+            meta="terminal 2 · :3000"
           />
           <ot-code-block
+            tone="paper"
             [code]="hybridWww"
             label="Angular terminal"
-            meta=":4200"
-          />
-        </li>
-        <li>
-          <div class="setup-steps__title">
-            <span aria-hidden="true">04</span>
-            <h3>Open localhost:4200</h3>
-          </div>
-          <p>Check Nest and Rust (not :8080):</p>
-          <ot-code-block
-            [code]="hybridHealth"
-            label="Hybrid health checks"
-            meta="curl"
+            meta="terminal 3 · :4200"
           />
         </li>
       </ol>
     </div>
     <div class="local-start__caution">
-      <span class="eyebrow">Complete Docker path</span>
-      <p>
-        Env files, then <code>make docker-run-dev</code>, then open
-        <code>localhost:8080</code> and curl
-        <code>/api/health</code> plus <code>/trading/health</code> on that port.
-        <code>make docker-stop-dev</code> retains data;
-        <strong
-          ><code>make docker-clean-dev</code> deletes the database
-          volume.</strong
-        >
-      </p>
-      <ot-code-block
-        [code]="dockerHealth"
-        label="Complete Docker health checks"
-        meta=":8080"
-      />
+      <span class="eyebrow">Complete Docker</span>
+      <div class="local-start__caution-body">
+        <p>
+          <code>make docker-run-dev</code> → open
+          <code>localhost:8080</code>. Stop with
+          <code>make docker-stop-dev</code>.
+          <strong
+            ><code>make docker-clean-dev</code> deletes the database
+            volume.</strong
+          >
+        </p>
+      </div>
     </div>
   </div>
 </section>

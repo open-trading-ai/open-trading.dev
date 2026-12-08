@@ -212,8 +212,7 @@
   margin-bottom: 0.35rem;
 }
 
-.setup-steps ot-code-block + ot-code-block,
-.local-start__caution ot-code-block {
+.setup-steps ot-code-block + ot-code-block {
   display: block;
   margin-top: 0.65rem;
 }
@@ -257,6 +256,12 @@
 .service-addresses dd {
   margin: 0;
   font-family: var(--ot-font-mono);
+}
+
+#panel-local ot-stack-figure {
+  display: block;
+  margin: 0.35rem 0 1rem;
+  min-width: 0;
 }
 
 .workbench__note {
@@ -562,8 +567,15 @@
   display: grid;
   grid-template-columns: minmax(8rem, 0.3fr) minmax(0, 1fr);
   gap: 1rem 2rem;
+  align-items: start;
   padding-top: 1.5rem;
   border-top: 1px solid #c7c8c4;
+}
+
+.local-start__caution-body {
+  min-width: 0;
+  display: grid;
+  gap: 0.85rem;
 }
 
 .local-start__caution p {

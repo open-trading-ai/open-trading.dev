@@ -1,13 +1,76 @@
-<figure class="stack-figure">
-  <figcaption class="stack-figure__caption">
-    Hybrid = code with fast reload; UI <code>:4200</code>. Complete Docker =
-    one-command evaluation; UI <code>:8080</code>. Hybrid shortcut (sometimes
-    called apps only) = data already up; UI still <code>:4200</code>.
-    <code>make docker-run</code> ≠ <code>make docker-run-dev</code>.
-  </figcaption>
-  <ot-code-block
-    [code]="figure"
-    label="Local stack architecture"
-    meta="ascii · stacks"
-  />
+<figure class="stacks" aria-label="Two local stacks. Pick one. Do not mix.">
+  <div class="stacks__grid">
+    <section class="stack" aria-labelledby="stack-hybrid-title">
+      <header class="stack__head">
+        <div>
+          <p class="stack__kind">Develop</p>
+          <h3 id="stack-hybrid-title">Hybrid</h3>
+        </div>
+        <p class="stack__badge">:4200</p>
+      </header>
+
+      <ol class="stack__flow">
+        <li>
+          <div>
+            <strong>Angular</strong>
+            <span>Browser · host</span>
+          </div>
+          <code>:4200</code>
+        </li>
+        <li>
+          <div>
+            <strong>NestJS</strong>
+            <span>App API · host</span>
+          </div>
+          <code>:3000</code>
+        </li>
+        <li>
+          <div>
+            <strong>Rust API</strong>
+            <span>Markets · host</span>
+          </div>
+          <code>:2000</code>
+        </li>
+        <li class="is-data">
+          <div>
+            <strong>Postgres · PostgREST</strong>
+            <span>Data · Docker</span>
+          </div>
+          <code>:5433 · :2345</code>
+        </li>
+      </ol>
+
+      <p class="stack__foot">
+        <code>make docker-run</code>
+        <span aria-hidden="true">→</span>
+        three host terminals
+      </p>
+      <p class="stack__note">
+        Data already up? Start host apps only — still <code>:4200</code>.
+      </p>
+    </section>
+
+    <section class="stack" aria-labelledby="stack-docker-title">
+      <header class="stack__head">
+        <div>
+          <p class="stack__kind">Evaluate</p>
+          <h3 id="stack-docker-title">Complete Docker</h3>
+        </div>
+        <p class="stack__badge">:8080</p>
+      </header>
+
+      <div class="stack__box">
+        <p class="stack__box-label">One container</p>
+        <p class="stack__box-title">nginx · Nest · Rust · DB</p>
+        <p class="stack__box-meta">MCP HTTP · <code>127.0.0.1:8181</code></p>
+      </div>
+
+      <p class="stack__foot">
+        <code>make docker-run-dev</code>
+      </p>
+      <p class="stack__note">
+        Not <code>make docker-run</code> — that is Hybrid data only.
+      </p>
+    </section>
+  </div>
 </figure>

@@ -4,6 +4,9 @@ import { Component, input, signal } from '@angular/core';
   selector: 'ot-code-block',
   templateUrl: './code-block.html',
   styleUrl: './code-block.scss',
+  host: {
+    '[attr.data-tone]': 'tone()',
+  },
 })
 export class CodeBlock {
   /** Source text shown in the pre/code region. */
@@ -12,6 +15,8 @@ export class CodeBlock {
   readonly label = input('Code sample');
   /** Optional short language / context chip. */
   readonly meta = input('');
+  /** Visual tone: dark panels vs paper (local-start). */
+  readonly tone = input<'dark' | 'paper'>('dark');
 
   protected readonly copied = signal(false);
   private copyTimer: ReturnType<typeof setTimeout> | undefined;
