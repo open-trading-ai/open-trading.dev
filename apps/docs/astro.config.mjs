@@ -8,7 +8,7 @@ export default defineConfig({
       title: 'OpenTrading Docs',
       description:
         'Install OpenTrading, develop the workstation, connect MCP tools, and run your own stack.',
-      favicon: '/brand/app-icon-ot.svg',
+      favicon: '/favicon.svg',
       logo: {
         src: './public/brand/app-icon-ot.svg',
         alt: 'OpenTrading',
