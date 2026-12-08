@@ -1,0 +1,126 @@
+.contribution-process {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contribution-process li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--ot-border);
+  font-size: 1.0625rem;
+}
+
+.contribution-process span {
+  font-family: var(--ot-font-mono);
+  font-size: 0.6875rem;
+  color: var(--ot-text-muted);
+}
+
+.contribution-areas {
+  margin-top: 3rem;
+}
+
+.contribution-areas article {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.5fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--ot-border);
+}
+
+.contribution-path {
+  font-size: 0.875rem;
+}
+
+.contribution-areas h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.contribution-areas p {
+  margin: 0.7rem 0 0;
+  color: var(--ot-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.contribution-check {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.contribution-check code {
+  font-size: 0.6875rem;
+  overflow-wrap: anywhere;
+}
+
+.tool-checklist {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.tool-checklist li {
+  padding: 0 0 1.5rem 0.75rem;
+}
+
+.tool-checklist li::marker {
+  color: var(--ot-text-muted);
+  font-family: var(--ot-font-mono);
+  font-size: 0.75rem;
+}
+
+.tool-checklist strong {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.tool-checklist p {
+  color: var(--ot-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.tool-checklist code {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.contribution-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+@media (max-width: 60rem) {
+  .contribution-areas article {
+    grid-template-columns: minmax(5rem, 0.5fr) minmax(0, 1.5fr);
+    gap: 1.25rem;
+  }
+
+  .contribution-check {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 48rem) {
+  .contribution-review {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .contribution-areas article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contribution-check {
+    grid-column: auto;
+  }
+}

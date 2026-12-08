@@ -1,0 +1,118 @@
+---
+title: Deployment
+description: Operate the existing Docker stack, inspect its health, and understand what public hosting still requires.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="lead">
+  Start and stop the supplied Docker stack deliberately. Then review
+  credentials, network exposure, and persistence before considering a shared
+  deployment.
+</p>
+
+<Aside type="caution" title="A running stack is not a hardened deployment">
+  These commands build the existing application stack. They do not configure
+  TLS, access control, backups, or production-safe credentials for you. The
+  default UI port binding is not restricted to loopback.
+</Aside>
+
+## Before you start
+
+You need Docker with Compose, GNU Make, and a checkout of the product repository.
+Commands below run from its root. The current application image targets
+**linux/amd64**; it bundles an x64 PostgREST binary. Do not assume a native
+ARM image is available.
+
+Follow [Get started](/get-started/) once in the foreground before switching to
+background operation. Review [Configuration](/configuration/) and
+[Database & persistence](/database/) for the files and data involved.
+
+## 1. Validate the configuration
+
+Create the required environment files without overwriting existing ones:
+
+```sh title="Terminal · product repository"
+test -f frontend/.env || cp frontend/.env.example frontend/.env
+test -f backend/.env || touch backend/.env
+docker compose -f docker/docker-compose.app.yml --project-directory . config --quiet
+```
+
+The validation command should exit successfully. It checks Compose configuration,
+not credential strength or service readiness. Avoid publishing unredacted
+`docker compose config` output: it can contain resolved secrets.
+
+## 2. Run in the background
+
+```sh title="Terminal · build and start"
+make docker-run-dev-detached
+```
+
+This builds locally and recreates app containers. The named PostgreSQL volume
+is retained. To choose different host ports, pass them to the same command:
+
+```sh title="Terminal · alternative local ports"
+APP_PORT=8090 MCP_HTTP_PORT=8182 make docker-run-dev-detached
+```
+
+Use **one** of these startup commands, not both. With the alternative ports,
+the UI is at `localhost:8090` and MCP at `127.0.0.1:8182`.
+
+## 3. Verify the running services
+
+For the default ports:
+
+```sh title="Terminal · status and health"
+docker compose -f docker/docker-compose.app.yml --project-directory . ps
+curl --fail --show-error http://localhost:8080/api/health
+curl --fail --show-error http://localhost:8080/trading/health
+```
+
+Expect a running app container and successful responses from both health
+endpoints. Open the workstation in your browser as well: health checks do not
+prove that exchange connectivity, model credentials, or complete user workflows
+work.
+
+If a check fails:
+
+```sh title="Terminal · recent logs"
+docker compose -f docker/docker-compose.app.yml --project-directory . logs --tail=100
+```
+
+Use [Troubleshooting](/troubleshooting/) to narrow the failure before resetting
+anything. Redact credentials and session tokens before sharing logs.
+
+## 4. Stop or update
+
+```sh title="Terminal · stop, retaining data"
+make docker-stop-dev
+```
+
+To update, back up the database, review the new version's schema and release
+notes, then rebuild from the intended source revision with the startup command
+above. Retaining the volume also retains its schema: startup does **not**
+automatically migrate it.
+
+<Aside type="caution" title="Do not use cleanup as an update procedure">
+  `make docker-clean-dev` deletes the named volume and its data. Stopping,
+  rebuilding, and restarting are not backups. See the [database
+  guide](/database/) before replacing any volume.
+</Aside>
+
+## Before exposing the application
+
+- Replace development database passwords, PostgREST JWT secret, and session
+  secret. Review Compose's environment precedence in [Configuration](/configuration/).
+- Restrict the UI binding or firewall it appropriately. Place any public
+  service behind deployment-specific HTTPS and access controls.
+- Keep MCP private. Its existing Docker host mapping is loopback-only;
+  `MCP_HTTP_ENABLED=false` disables the HTTP listener if it is not needed.
+- Configure secure cookies for hosted HTTPS and review the privacy notices.
+- Test backup and recovery on an isolated database before relying on them.
+
+`make docker-run-prod` selects ports `80` and `81` and runs in the background.
+Its name does not imply that it replaces these deployment decisions.
+
+For published image channels, see [Releasing](/releasing/). The source of this
+stack is
+[`docker/docker-compose.app.yml`](https://github.com/open-trading-ai/OpenTrading/blob/dev/docker/docker-compose.app.yml).

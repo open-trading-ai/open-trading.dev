@@ -1,0 +1,101 @@
+---
+title: Get started
+description: Choose Docker, hybrid, or apps-only and start OpenTrading on your machine.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="lead">
+  Three local modes. Pick one. Do not run the complete Docker app and the hybrid
+  host apps at the same time.
+</p>
+
+## Choose a mode
+
+Work from a checkout of the
+[OpenTrading product repository](https://github.com/open-trading-ai/OpenTrading)
+root — not this documentation repository.
+
+| Mode | When | UI | Needs |
+| --- | --- | --- | --- |
+| **Docker** | Try the full app | [localhost:8080](http://localhost:8080) | Docker + Compose + Make |
+| **Hybrid** | Develop Angular, NestJS, or Rust | [localhost:4200](http://localhost:4200) | Docker + Node 24 + Rust + Make |
+| **Apps only** | SQL and PostgREST already running | [localhost:4200](http://localhost:4200) | Node 24 + Rust |
+
+SQL and PostgREST start only when you run them. They do **not** restart on
+machine boot.
+
+<Aside title="For local evaluation">
+  Bundled credentials and session secrets are development defaults. Review
+  [deployment safety](/security/) before exposing the stack to an untrusted
+  network. Never commit credentials.
+</Aside>
+
+## Mode: Docker
+
+```sh title="Terminal · product repository"
+test -f frontend/.env || cp frontend/.env.example frontend/.env
+test -f backend/.env || touch backend/.env
+make docker-run-dev
+```
+
+Compose needs both environment files, even when empty. The first run builds the
+image locally. Keep this terminal open for logs.
+
+Open [localhost:8080](http://localhost:8080). In a second terminal:
+
+```sh title="Terminal · health checks"
+curl --fail --show-error http://localhost:8080/api/health
+curl --fail --show-error http://localhost:8080/trading/health
+```
+
+Stop with `Ctrl+C`, then:
+
+```sh title="Terminal · stop the stack"
+make docker-stop-dev
+```
+
+The named PostgreSQL volume is retained. Background mode:
+`make docker-run-dev-detached`.
+
+<Aside type="caution" title="Cleanup deletes your data">
+  `make docker-clean-dev` removes the volume and all its data. It is not the
+  normal stop command.
+</Aside>
+
+## Mode: Hybrid
+
+Data in Docker; Rust, NestJS, and Angular on the host. Full steps:
+[local development](/develop/).
+
+```sh title="Terminal · data services"
+make docker-run
+```
+
+```sh title="Three host terminals"
+make run                          # Rust API :2000
+cd frontend && npm run start:api  # NestJS :3000
+cd frontend && npm run start:www  # Angular :4200
+```
+
+Open [localhost:4200](http://localhost:4200). Stop data services with
+`make docker-stop`.
+
+## Mode: Apps only
+
+If PostgreSQL and PostgREST are already up, skip Docker and start only the three
+host commands above. To start data pieces alone: `make docker-run-sql`, then
+`make docker-run-rest`.
+
+## Next steps
+
+- **Change local ports:** `APP_PORT` (Docker UI, default `8080`),
+  `MCP_HTTP_PORT` (loopback MCP, default `8181`).
+- **Service layout:** [Architecture](/architecture/).
+- **AI clients:** [MCP tools](/mcp/).
+- **Background / ops:** [Deployment](/deployment/), [Database](/database/),
+  [Troubleshooting](/troubleshooting/).
+- **Native shells:** [Desktop](/desktop/).
+
+Source: the
+[product development guide](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/DEVELOPMENT.md).

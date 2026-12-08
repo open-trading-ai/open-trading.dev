@@ -1,0 +1,82 @@
+<footer class="footer">
+  <div class="ot-container">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a
+          routerLink="/"
+          class="footer__wordmark"
+          aria-label="OpenTrading developers home"
+        >
+          <img
+            class="footer__toucan"
+            src="/brand/footer-toucan.webp"
+            alt=""
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <span
+            >OpenTrading<span class="footer__division">/ developers</span></span
+          >
+        </a>
+        <p>A trading workstation.<br />A stack you can build on.</p>
+        <a class="footer__license" [href]="urls.license"
+          >Source-available · BUSL-1.1 <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div>
+          <h2>Develop</h2>
+          <ul>
+            <li><a routerLink="/get-started">Start locally</a></li>
+            <li><a routerLink="/architecture">Architecture</a></li>
+            <li><a routerLink="/mcp">MCP tools</a></li>
+            <li><a routerLink="/contribute">Contribute</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Reference</h2>
+          <ul>
+            <li><a [href]="urls.docs">Documentation</a></li>
+            <li><a [href]="urls.github">Source on GitHub</a></li>
+            <li><a routerLink="/releases">Releases</a></li>
+            <li><a [href]="urls.docsSecurity">Security</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a [href]="urls.product">The product</a></li>
+            <li><a [href]="urls.demo">Try the demo</a></li>
+            <li><a [href]="urls.discussions">GitHub Discussions</a></li>
+            <li><a [href]="urls.communityGuidelines">Guidelines</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__signature">
+        <img
+          src="/brand/app-icon-ot.svg"
+          alt=""
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <p>© {{ year }} OpenTrading</p>
+      </div>
+      <p class="footer__risk">
+        Trading involves risk of loss. This software does not provide investment
+        advice.
+      </p>
+      <div class="footer__support">
+        <span>Support the project</span>
+        <a [href]="urls.buyMeACoffee">Coffee</a>
+        <a [href]="urls.paypal">PayPal</a>
+        <a [href]="urls.revolut">Revolut</a>
+      </div>
+    </div>
+  </div>
+</footer>

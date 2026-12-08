@@ -1,0 +1,93 @@
+---
+title: Security
+description: Report vulnerabilities privately and review credentials, network boundaries, sessions, and data handling.
+---
+
+<p class="lead">
+  Keep sensitive reports private. Before sharing a deployment, review the
+  credentials, services, and external providers it exposes.
+</p>
+
+## Report a vulnerability
+
+Contact the maintainers privately at
+[contact@interchouette.net](mailto:contact@interchouette.net).
+Include:
+
+- The affected version or source revision.
+- Your runtime and relevant platform information.
+- Minimal reproduction steps.
+- The expected impact and any safe, redacted evidence.
+
+Do **not** publish detailed vulnerability reports in public issues. Do not
+include production secrets, session tokens, or private user data, even in the
+initial private report. Use a synthetic or disposable example where possible.
+
+Ordinary non-sensitive bugs can be reported through
+[GitHub issues](https://github.com/open-trading-ai/OpenTrading/issues).
+The project does not document a guaranteed response time here.
+
+## Replace development credentials
+
+The supplied environment examples and Compose defaults are for development.
+Before a shared or public deployment, replace the database passwords,
+PostgREST JWT secret, and application session secret.
+
+Check [Configuration](/configuration/) for which process consumes each setting.
+In particular, the explicit Compose `environment` block overrides matching
+container `env_file` values. Changing a value in the wrong file may leave the
+runtime using its default.
+
+Do not commit credentials or include resolved Compose configuration in a public
+report. Review logs and screenshots before sharing them.
+
+## Restrict network exposure
+
+The complete app publishes its UI port without a loopback-only host binding.
+Restrict it according to your deployment's network and access policy, and
+configure HTTPS where appropriate.
+
+Docker's MCP HTTP mapping is loopback-only by default. Keep it private unless
+you have deliberately designed the necessary access controls. Use
+`MCP_HTTP_ENABLED=false` if no HTTP MCP listener is needed.
+
+The hybrid SQL/PostgREST setup is a development environment, not a hardened
+public database service. Do not expose its default credentials and ports to
+untrusted networks. A successful health check is not a security assessment.
+
+See [Deployment](/deployment/#before-exposing-the-application) for the operational
+checklist.
+
+## Treat sessions and AI clients as trust boundaries
+
+Sharing `OT_NEST_SESSION` gives an MCP client access to that Nest session's
+data. Tools include write and delete operations on alerts and watchlists.
+Review the client, tool approvals, and selected session before connecting it.
+
+External AI providers or exchange services may receive requests or inputs as
+part of the features you use. Understand the provider configuration and avoid
+putting private data into prompts or screenshots unnecessarily.
+
+Generated plans, pattern recognition, and other outputs require verification.
+OpenTrading is software, not a broker or investment adviser; trading involves
+the risk of loss.
+
+## Desktop packages and notices
+
+Windows and macOS installers are currently unsigned. Preview packages are not
+code-signed, and Tauri does not have signed automatic updates configured.
+Check the actual assets and published checksums using [Desktop](/desktop/).
+
+The source of truth for notices is the product's
+[legal directory](https://github.com/open-trading-ai/OpenTrading/tree/dev/legal):
+
+- [Trading risk disclaimer](https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/RISK_DISCLAIMER.md)
+- [Hosted privacy notice](https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/PRIVACY_HOSTED.md)
+- [Desktop privacy notice](https://github.com/open-trading-ai/OpenTrading/blob/dev/legal/PRIVACY_DESKTOP.md)
+
+OpenTrading is source-available under
+[BUSL-1.1](https://github.com/open-trading-ai/OpenTrading/blob/dev/LICENSE).
+Review the Additional Use Grant and change date rather than assuming an OSI
+open-source license.
+
+Source: the product [security policy](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/SECURITY.md).

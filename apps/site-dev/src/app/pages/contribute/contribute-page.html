@@ -1,0 +1,207 @@
+<article class="dev-page">
+  <header class="dev-hero ot-container">
+    <div>
+      <p class="dev-kicker">Contribute / Work on the details</p>
+      <h1>Make the next<br />part better.</h1>
+      <p class="dev-lede">
+        Improve a chart interaction, an exchange integration, a tool contract or
+        a guide. Start with one reproducible problem and the code that owns it.
+      </p>
+      <div class="dev-actions">
+        <a class="ot-btn ot-btn--primary" [href]="urls.docsContributing">
+          Contribution guide <span aria-hidden="true">↗</span>
+        </a>
+        <a class="dev-link" [href]="urls.github">Browse the repository ↗</a>
+      </div>
+    </div>
+    <aside class="dev-hero__aside" aria-label="Contribution workflow">
+      <p class="dev-kicker">A useful change starts here</p>
+      <ol class="contribution-process">
+        <li><span>01</span> Reproduce the behavior.</li>
+        <li><span>02</span> Change the owning layer.</li>
+        <li><span>03</span> Verify the affected path.</li>
+        <li><span>04</span> Explain the result.</li>
+      </ol>
+      <p>
+        Read the BUSL-1.1 license and risk disclaimer before contributing.
+        OpenTrading is source-available, not OSI open source.
+      </p>
+    </aside>
+  </header>
+
+  <section class="dev-section ot-container" aria-labelledby="areas-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">01 / Find the owning layer</p>
+      <a routerLink="/architecture">Architecture map ↗</a>
+    </div>
+    <h2 id="areas-title">Pick a focused entry point.</h2>
+    <div class="contribution-areas">
+      @for (area of areas; track area.path) {
+      <article>
+        <a
+          class="contribution-path"
+          [href]="urls.github + '/tree/dev/' + area.path"
+          ><code>{{ area.path }}</code> ↗</a
+        >
+        <div>
+          <h3>{{ area.name }}</h3>
+          <p>{{ area.detail }}</p>
+        </div>
+        <div class="contribution-check">
+          <span class="dev-kicker">Focused check</span
+          ><code>{{ area.check }}</code>
+        </div>
+      </article>
+      }
+    </div>
+    <p class="dev-caption">
+      Run Make targets from the product repository root. These are starting
+      points, not substitutes for the full contribution checklist or integration
+      tests.
+    </p>
+  </section>
+
+  <section class="dev-band" aria-labelledby="checks-title">
+    <div class="ot-container">
+      <div class="dev-section__heading">
+        <p class="dev-kicker">02 / Make the change verifiable</p>
+        <a [href]="urls.contributing">Canonical checklist ↗</a>
+      </div>
+      <div class="dev-split">
+        <div class="dev-prose">
+          <h2 id="checks-title">Use the project's<br />check paths.</h2>
+          <p>
+            Install the prerequisites for the part you touch. Backend, WASM and
+            Tauri are separate Rust projects with separate manifests and
+            lockfiles; there is no root Cargo workspace.
+          </p>
+          <p>
+            Frontend checks need the npm dependencies installed. Tauri requires
+            platform libraries. Advisory checks additionally need
+            <code>cargo-audit</code> and <code>cargo-deny</code>; metadata
+            checks need <code>jq</code>.
+          </p>
+          <p>
+            Add a regression test for a behavior fix and describe what you
+            exercised. Host WASM tests alone do not verify browser execution,
+            and container health checks are not complete user-workflow tests.
+          </p>
+        </div>
+        <div class="dev-stack">
+          <div class="dev-code">
+            <p class="dev-code__label">Frontend / install, lint, test</p>
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="Frontend contribution checks"
+            ><code>{{ frontendSetup }}</code></pre>
+          </div>
+          <div class="dev-code">
+            <p class="dev-code__label">Repository metadata and documentation</p>
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="Metadata and documentation checks"
+            ><code>{{ metadataChecks }}</code></pre>
+          </div>
+          <p class="dev-caption">
+            Full Rust, desktop and advisory checks are documented in the
+            contribution guide. Do not report checks as passing if their
+            prerequisites were unavailable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="tool-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">03 / Extend the protocol</p>
+      <a routerLink="/mcp">MCP overview ↗</a>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 id="tool-title">A tool is more<br />than a handler.</h2>
+        <p>
+          MCP tools have typed parameters, a public catalog and both routed and
+          in-process dispatch. Keep those contracts in sync when adding a
+          capability.
+        </p>
+        <a [href]="urls.github + '/blob/dev/backend/crates/mcp/README.md'"
+          >Add-a-tool recipe ↗</a
+        >
+      </div>
+      <ol class="tool-checklist">
+        <li>
+          <strong>Implement the domain</strong>
+          <p>
+            Add parameters and behavior under <code>src/tools/</code>. Reuse
+            <code>NestClient</code> and <code>RustApiClient</code> for service
+            calls.
+          </p>
+        </li>
+        <li>
+          <strong>Register the contract</strong>
+          <p>
+            Keep names and descriptions aligned across
+            <code>tool_catalog.rs</code>, <code>handler.rs</code> and
+            <code>in_process.rs</code>.
+          </p>
+        </li>
+        <li>
+          <strong>Exercise both discovery and behavior</strong>
+          <p>
+            Rebuild, run the relevant checks and use the documented MCP smoke
+            script with a local development stack.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="review-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">04 / Before sharing your work</p>
+    </div>
+    <div class="contribution-review">
+      <div class="dev-prose">
+        <h2 id="review-title">Give the review<br />useful context.</h2>
+        <p>
+          Describe the original behavior, the change and how you tested it.
+          Include setup requirements or a small reproduction when needed. Update
+          the guide if a command, configuration option or service boundary
+          changes.
+        </p>
+      </div>
+      <div class="dev-stack">
+        <div class="dev-note">
+          <h3>License and notices</h3>
+          <p>
+            Review BUSL-1.1, its Additional Use Grant and change date. Preserve
+            applicable third-party licenses and notices.
+          </p>
+          <a [href]="urls.license">Read the license ↗</a>
+        </div>
+        <div class="dev-note">
+          <h3>Credentials and security reports</h3>
+          <p>
+            Keep environment secrets, session tokens and private data out of
+            patches, screenshots and logs. Use the documented reporting process
+            for security issues.
+          </p>
+          <a [href]="urls.docsSecurity">Security reporting ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="dev-next">
+      <div>
+        <p class="dev-kicker">Questions / Discuss the approach</p>
+        <h2>Join the conversation.</h2>
+        <a [href]="urls.communityGuidelines">Community guidelines ↗</a>
+      </div>
+      <a class="ot-btn ot-btn--primary" [href]="urls.discussions"
+        >GitHub Discussions <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+</article>

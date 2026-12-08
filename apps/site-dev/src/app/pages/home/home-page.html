@@ -1,0 +1,402 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="eyebrow">
+      <span class="section-index">00 /</span> The developer workstation
+    </p>
+    <h1 id="hero-title">
+      Build the<br />workstation.<br /><span>Connect your<br />tools.</span>
+    </h1>
+    <p class="hero__lede">
+      A source-available trading stack. Run it locally, build on the APIs, and
+      connect your AI tools through MCP.
+    </p>
+    <div class="hero__actions">
+      <a class="ot-btn ot-btn--primary" routerLink="/get-started"
+        >Start locally <span aria-hidden="true">↗</span></a
+      >
+      <a class="hero__source" [href]="urls.github"
+        >Explore the source <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <div class="hero__footnote">
+      <span>Built for self-hosting.</span>
+      <a [href]="urls.license">Source-available / BUSL-1.1</a>
+    </div>
+  </div>
+
+  <div class="workbench">
+    <div class="workbench__heading">
+      <span class="workbench__cross" aria-hidden="true">+</span>
+      <span>Inside the stack</span>
+      <span class="workbench__caption">Static examples</span>
+    </div>
+    <div
+      class="workbench__tabs"
+      role="tablist"
+      aria-label="Explore the OpenTrading stack"
+    >
+      @for (tab of tabs; track tab.id; let index = $index) {
+      <button
+        #workbenchTab
+        type="button"
+        role="tab"
+        [id]="'tab-' + tab.id"
+        [attr.aria-controls]="'panel-' + tab.id"
+        [attr.aria-selected]="activeTab() === index"
+        [tabIndex]="activeTab() === index ? 0 : -1"
+        (click)="activeTab.set(index)"
+        (keydown)="onTabKeydown($event, index)"
+      >
+        {{ tab.label }}
+      </button>
+      }
+    </div>
+
+    <div
+      id="panel-local"
+      class="workbench__panel"
+      role="tabpanel"
+      aria-labelledby="tab-local"
+      tabindex="0"
+      [hidden]="activeTab() !== 0"
+    >
+      <div class="workbench__intro">
+        <p class="code-label">01 / Choose a mode</p>
+        <h2>Docker · Hybrid · Apps.</h2>
+        <p>
+          Evaluation on <code>:8080</code>, or host apps on
+          <code>:4200</code> with SQL in Docker. One mode at a time.
+        </p>
+      </div>
+      <div class="code-sample">
+        <div class="code-sample__label">
+          <span>shell</span><span>Docker · :8080</span>
+        </div>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Docker complete-stack commands"
+        ><code>{{ localCommands }}</code></pre>
+      </div>
+      <div class="code-sample">
+        <div class="code-sample__label">
+          <span>shell</span><span>Hybrid · :4200</span>
+        </div>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Hybrid development commands"
+        ><code>{{ hybridCommands }}</code></pre>
+      </div>
+      <dl class="service-addresses">
+        <div>
+          <dt>Docker UI</dt>
+          <dd>localhost:8080</dd>
+        </div>
+        <div>
+          <dt>Hybrid UI</dt>
+          <dd>localhost:4200</dd>
+        </div>
+        <div>
+          <dt>Data ports</dt>
+          <dd>5433 · 2345</dd>
+        </div>
+      </dl>
+      <p class="workbench__note">
+        Development defaults. Data containers start when you run them — not on
+        boot.
+      </p>
+      <a class="workbench__link" routerLink="/get-started"
+        >Full local setup <span aria-hidden="true">↗</span></a
+      >
+    </div>
+
+    <div
+      id="panel-architecture"
+      class="workbench__panel"
+      role="tabpanel"
+      aria-labelledby="tab-architecture"
+      tabindex="0"
+      [hidden]="activeTab() !== 1"
+    >
+      <div class="workbench__intro">
+        <p class="code-label">02 / Application flow</p>
+        <h2>A stack with<br />clear boundaries.</h2>
+        <p>The web application, its services, and the data they share.</p>
+      </div>
+      <div
+        class="stack-map"
+        aria-label="Angular uses NestJS; NestJS connects to Rust and PostgREST. WASM runs in the browser."
+      >
+        <div class="stack-map__browser">
+          <strong>Angular <small>Workstation UI</small></strong>
+          <span class="stack-map__wasm">WASM <small>Indicators</small></span>
+        </div>
+        <div class="stack-map__connector">
+          <span aria-hidden="true">↓</span> /api
+        </div>
+        <div class="stack-map__nest">
+          <strong>NestJS</strong><span>Sessions · application API</span>
+        </div>
+        <div class="stack-map__branches">
+          <div>
+            <span class="stack-map__arrow" aria-hidden="true">↓</span
+            ><strong>Rust API</strong><small>Markets · LLM</small>
+          </div>
+          <div>
+            <span class="stack-map__arrow" aria-hidden="true">↓</span
+            ><strong>PostgREST</strong><small>↓ PostgreSQL</small>
+          </div>
+        </div>
+      </div>
+      <p class="workbench__note">
+        MCP is a separate entry point. Its tools use Rust, NestJS or shared
+        market code, depending on the operation.
+      </p>
+      <a class="workbench__link" routerLink="/architecture"
+        >Explore the architecture <span aria-hidden="true">↗</span></a
+      >
+    </div>
+
+    <div
+      id="panel-mcp"
+      class="workbench__panel"
+      role="tabpanel"
+      aria-labelledby="tab-mcp"
+      tabindex="0"
+      [hidden]="activeTab() !== 2"
+    >
+      <div class="workbench__intro workbench__intro--compact">
+        <p class="code-label">03 / Model Context Protocol</p>
+        <h2>Call a real tool.</h2>
+        <p>Example JSON-RPC request after MCP initialization.</p>
+      </div>
+      <div class="code-sample">
+        <div class="code-sample__label">
+          <span>tools/call</span><span>JSON-RPC</span>
+        </div>
+        <pre
+          class="code-sample__json"
+          tabindex="0"
+          role="region"
+          aria-label="MCP candle data request"
+        ><code>{{ mcpRequest }}</code></pre>
+      </div>
+      <div class="mcp-result">
+        <span>Expected result</span>
+        <span
+          >Up to 20 hourly OHLCV candles, encoded as JSON in an MCP text content
+          block.</span
+        >
+      </div>
+      <p class="workbench__note">
+        Uses shared Rust market code and exchange data. Call
+        <code>list_exchanges</code> first for valid IDs and intervals. No
+        request is sent from this page.
+      </p>
+      <a class="workbench__link" [href]="urls.docsMcp"
+        >Read the MCP guide <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </div>
+</section>
+
+<div class="stack-strip" aria-label="Technology stack">
+  <span class="stack-strip__label">From interface to infrastructure</span>
+  <ul>
+    <li>Angular</li>
+    <li>NestJS</li>
+    <li>Rust</li>
+    <li>PostgreSQL</li>
+    <li>WASM</li>
+    <li>MCP</li>
+  </ul>
+</div>
+
+<section class="local-start" aria-labelledby="local-title">
+  <div class="ot-container">
+    <div class="section-heading">
+      <p class="eyebrow"><span class="section-index">01 /</span> First run</p>
+      <p class="section-heading__aside">A local application. Not a mockup.</p>
+    </div>
+    <div class="local-start__layout">
+      <div class="local-start__copy">
+        <h2 id="local-title" class="editorial-title">
+          From source<br />to screen.
+        </h2>
+        <p>
+          Start with Docker for a complete evaluation, or hybrid when you edit
+          the code. Open the matching UI port, then check the APIs behind it.
+        </p>
+        <p class="local-start__requirements">
+          Docker mode needs Docker, Compose and GNU Make. Hybrid also needs
+          Node.js 24 and Rust. The first Docker run builds the image locally.
+        </p>
+        <a class="text-link" routerLink="/get-started"
+          >Mode chooser and recipes <span aria-hidden="true">↗</span></a
+        >
+        <aside class="hybrid-note">
+          <p class="eyebrow">Editing the application?</p>
+          <p>
+            Hybrid: <code>make docker-run</code>, then
+            <code>make run</code>, <code>start:api</code>,
+            <code>start:www</code> → <code>localhost:4200</code>.
+          </p>
+          <a [href]="urls.docsDevelop"
+            >Set up local development <span aria-hidden="true">↗</span></a
+          >
+        </aside>
+      </div>
+      <ol class="setup-steps">
+        <li>
+          <div class="setup-steps__title">
+            <span aria-hidden="true">01</span>
+            <h3>Get the source</h3>
+          </div>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Clone the OpenTrading repository"
+          ><code>{{ cloneCommands }}</code></pre>
+        </li>
+        <li>
+          <div class="setup-steps__title">
+            <span aria-hidden="true">02</span>
+            <h3>Configure and start</h3>
+          </div>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Configure environment files and start Docker"
+          ><code>{{ localCommands }}</code></pre>
+        </li>
+        <li>
+          <div class="setup-steps__title">
+            <span aria-hidden="true">03</span>
+            <h3>Open localhost:8080</h3>
+          </div>
+          <p>In another terminal, check the two services:</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Check Nest and Rust health endpoints"
+          ><code>{{ healthCommands }}</code></pre>
+        </li>
+      </ol>
+    </div>
+    <div class="local-start__caution">
+      <span class="eyebrow">Before you run</span>
+      <p>
+        Defaults are for local development. Review credentials before exposing
+        any service. <code>make docker-stop-dev</code> retains data;
+        <strong
+          ><code>make docker-clean-dev</code> deletes the database
+          volume.</strong
+        >
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="integration ot-container" aria-labelledby="integration-title">
+  <div class="section-heading">
+    <p class="eyebrow">
+      <span class="section-index">02 /</span> Beyond the interface
+    </p>
+    <a class="text-link" routerLink="/architecture"
+      >Architecture <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <div class="integration__layout">
+    <div>
+      <h2 id="integration-title" class="editorial-title">
+        The workstation<br />is a starting point.
+      </h2>
+      <p class="integration__lede">
+        Work on the browser. Extend a service. Connect an agent. Follow the same
+        market and application domains through the stack.
+      </p>
+      <a class="ot-btn ot-btn--ghost" routerLink="/mcp"
+        >Explore MCP <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <div class="integration__details">
+      <article>
+        <span class="integration__number" aria-hidden="true">A</span>
+        <div>
+          <h3>Calculations, close to the chart.</h3>
+          <p>
+            WASM bindings expose indicator calculations in the browser. The
+            Angular app consumes the committed package; rebuild it when you
+            change the Rust bindings.
+          </p>
+          <a [href]="urls.github + '/tree/dev/wasm'"
+            >Browser bindings <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </article>
+      <article>
+        <span class="integration__number" aria-hidden="true">B</span>
+        <div>
+          <h3>Typed tools, outside the browser.</h3>
+          <p>
+            MCP exposes market data, alerts and watchlists over stdio or HTTP.
+            Feed and LLM tools need the Rust API; alert and watchlist tools need
+            NestJS.
+          </p>
+          <a [href]="urls.github + '/blob/dev/backend/crates/mcp/README.md'"
+            >Tool contracts <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </article>
+      <div class="session-note">
+        <span class="eyebrow">Know the session boundary</span>
+        <p>
+          MCP creates its own anonymous NestJS session by default. To share
+          browser alerts and watchlists, explicitly configure
+          <code>OT_NEST_SESSION</code>. Keep session credentials private.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contribute ot-container" aria-labelledby="contribute-title">
+  <div class="section-heading">
+    <p class="eyebrow">
+      <span class="section-index">03 /</span> Find your entry point
+    </p>
+    <a class="text-link" [href]="urls.contributing"
+      >Contribution guide <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <h2 id="contribute-title" class="editorial-title">Build where you belong.</h2>
+  <div class="contribute__list">
+    @for (item of contributions; track item.path) {
+    <a class="contribute__row" [href]="item.href">
+      <span class="contribute__number" aria-hidden="true"
+        >{{ item.number }}</span
+      >
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+      <code>{{ item.path }}</code>
+      <span class="contribute__arrow" aria-hidden="true">↗</span>
+    </a>
+    }
+  </div>
+</section>
+
+<section class="next-step ot-container" aria-labelledby="next-title">
+  <div>
+    <p class="eyebrow"><span class="section-index">04 /</span> Keep building</p>
+    <h2 id="next-title">The next step is in the docs.</h2>
+  </div>
+  <div class="next-step__links">
+    <a class="ot-btn ot-btn--primary" [href]="urls.docs"
+      >Read the docs <span aria-hidden="true">↗</span></a
+    >
+    <a class="text-link" routerLink="/releases"
+      >Releases &amp; changes <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</section>

@@ -1,0 +1,9 @@
+services:
+  ot-site-docs:
+    image: ${OT_SITE_DOCS_IMAGE:-ghcr.io/open-trading-ai/site-docs:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile.docs
+    restart: unless-stopped
+    ports:
+      - '${OT_SITE_DOCS_PORT:-8090}:8080'

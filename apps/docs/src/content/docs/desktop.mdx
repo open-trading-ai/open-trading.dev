@@ -1,0 +1,104 @@
+---
+title: Desktop
+description: Choose a published desktop package or develop the Electron and Tauri shells locally.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="lead">
+  Electron and Tauri are two desktop shells for the workstation. Choose a
+  published package to run it, or a source workflow to work on the shell.
+</p>
+
+## Use a published package
+
+Open the project's
+[GitHub Releases](https://github.com/open-trading-ai/OpenTrading/releases).
+Check the release channel and download an asset that actually exists for your
+operating system and architecture.
+
+| Platform | Current release runner | Package types produced                |
+| -------- | ---------------------- | ------------------------------------- |
+| Linux    | x64                    | Electron and Tauri AppImage, deb, rpm |
+| Windows  | x64                    | Electron NSIS; Tauri NSIS and MSI     |
+| macOS    | ARM64                  | Electron dmg/zip; Tauri dmg           |
+
+This is the build matrix, not a promise that every historical release contains
+every package. Check the assets attached to the release you choose.
+
+<Aside type="caution" title="Signing and update limitations">
+  Windows and macOS installers are currently unsigned and can trigger operating
+  system warnings. Preview packages are not code-signed. Tauri's updater is not
+  configured for signed automatic updates. Review the source and release before
+  deciding whether to install; do not disable system protections
+  indiscriminately.
+</Aside>
+
+Download `SHA256SUMS` alongside the selected package. On a system with GNU
+coreutils, from the download directory:
+
+```sh title="Terminal · verify downloaded assets"
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+Confirm that **your selected package** is listed as `OK`. The option skips
+assets you did not download; it is not a code signature or a guarantee of
+publisher identity. Read [Releasing](/releasing/) for mutable assets and channels.
+
+## Develop a desktop shell
+
+Install Node.js 24, npm, Rust, Docker and Compose. Complete the
+[host configuration](/configuration/#host-service-addresses) first.
+Tauri also needs the
+[OS prerequisites](https://v2.tauri.app/start/prerequisites/), including its
+WebKit/GTK development libraries on Linux.
+
+<Aside title="Check existing development data first">
+  `make docker-run` recreates the separate SQL container. Its previous anonymous
+  volume is not automatically reattached. Back up or explicitly manage that data
+  before running the command again.
+</Aside>
+
+From the product repository root, start the data services:
+
+```sh title="Terminal · desktop development data services"
+make docker-run
+```
+
+Then choose **one** shell:
+
+```sh title="Terminal · Electron"
+make desktop-dev
+```
+
+```sh title="Terminal · Tauri"
+make tauri-dev
+```
+
+The target builds the needed application assets and starts the shell with local
+services. Expect a desktop window after the builds and sidecars are ready.
+If startup fails, check the terminal output and [Troubleshooting](/troubleshooting/).
+Close the shell and use `make docker-stop` to stop the development data services.
+
+## Package from source
+
+Use `make desktop-electron` or `make desktop-tauri` on the appropriate host
+platform after installing the packaging prerequisites. These are builds, not
+downloads of a prebuilt release.
+
+Electron stages Rust/MCP, NestJS, PostgreSQL and PostgREST with the app.
+Tauri also stages a copy of the build machine's Node binary. End users of
+packaged Tauri do not need to install Node separately.
+
+Electron output goes under `desktop/electron/release/`. See each shell's
+source guide for its current staging and packaging details:
+[Electron](https://github.com/open-trading-ai/OpenTrading/blob/dev/desktop/electron/README.md)
+and [Tauri](https://github.com/open-trading-ai/OpenTrading/blob/dev/desktop/tauri/README.md).
+
+## Preserve your data
+
+The packaged desktop database is separate from Docker and lives in the
+application's user-data directory. Reinstalling is not a database backup.
+`make desktop-clean` removes staged desktop binaries and release outputs,
+not the user's PostgreSQL data. See [Database & persistence](/database/) before
+moving between runtimes or changing versions.

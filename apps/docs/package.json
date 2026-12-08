@@ -1,0 +1,17 @@
+{
+  "name": "@open-trading.dev/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test:build": "node --test test/*.test.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.2.10"
+  },
+  "packageManager": "npm@11.17.0"
+}

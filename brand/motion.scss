@@ -1,0 +1,48 @@
+@keyframes ot-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ot-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ot-motion-hero {
+  animation: ot-hero-enter 0.7s ease-out both;
+}
+
+.ot-motion-hero-delay {
+  animation: ot-hero-enter 0.7s ease-out 0.12s both;
+}
+
+.ot-motion-hero-delay-2 {
+  animation: ot-hero-enter 0.7s ease-out 0.24s both;
+}
+
+.ot-motion-reveal {
+  animation: ot-reveal 0.65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-motion-hero,
+  .ot-motion-hero-delay,
+  .ot-motion-hero-delay-2,
+  .ot-motion-reveal {
+    animation: none;
+  }
+}

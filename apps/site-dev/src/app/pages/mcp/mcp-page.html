@@ -1,0 +1,242 @@
+<article class="dev-page">
+  <header class="dev-hero ot-container">
+    <div>
+      <p class="dev-kicker">MCP / Model Context Protocol</p>
+      <h1>Your tools.<br />Meet the stack.</h1>
+      <p class="dev-lede">
+        Connect an AI client to OpenTrading's market data, analysis tools,
+        alerts and watchlists through typed tool calls.
+      </p>
+      <div class="dev-actions">
+        <a
+          class="ot-btn ot-btn--primary"
+          routerLink="."
+          fragment="connect"
+          (click)="connectTitle.focus()"
+        >
+          Connect a client <span aria-hidden="true">↓</span>
+        </a>
+        <a class="dev-link" [href]="urls.docsMcp">MCP reference ↗</a>
+      </div>
+    </div>
+    <aside class="dev-hero__aside" aria-label="MCP transport options">
+      <p class="dev-kicker">Choose a transport</p>
+      <dl class="dev-facts">
+        <div>
+          <dt>stdio</dt>
+          <dd>Your client starts the built MCP binary.</dd>
+        </div>
+        <div>
+          <dt>Streamable HTTP</dt>
+          <dd>Connect to a running local MCP server.</dd>
+        </div>
+        <div>
+          <dt>Backend access</dt>
+          <dd>Depends on the tool, not the transport.</dd>
+        </div>
+      </dl>
+      <p>
+        These examples target your local stack. They do not connect to the
+        hosted product demo.
+      </p>
+    </aside>
+  </header>
+
+  <section
+    id="connect"
+    class="dev-section ot-container"
+    aria-labelledby="connect-title"
+  >
+    <div class="dev-section__heading">
+      <p class="dev-kicker">01 / Client configuration</p>
+      <a [href]="urls.github + '/blob/dev/backend/README.md'"
+        >Backend guide ↗</a
+      >
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 #connectTitle id="connect-title" tabindex="-1">
+          Start with stdio.
+        </h2>
+        <p>
+          Build the MCP binary from the repository root, then add an entry to
+          your client's MCP configuration. Cursor and Claude Desktop can launch
+          the binary directly.
+        </p>
+        <div class="dev-code">
+          <p class="dev-code__label">Shell / build the binary</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Build MCP server"
+          ><code>{{ build }}</code></pre>
+        </div>
+        <p>
+          Replace the example absolute path with your checkout location. Add
+          <code>.exe</code> on Windows. Rebuild and restart the MCP client after
+          changing tools.
+        </p>
+        <a routerLink="/get-started">Set up the backend services first ↗</a>
+      </div>
+      <div class="dev-code">
+        <p class="dev-code__label">Client configuration / example path</p>
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="MCP client JSON configuration"
+        ><code>{{ clientConfig }}</code></pre>
+      </div>
+    </div>
+    <div class="mcp-http">
+      <div>
+        <p class="dev-kicker">Prefer an inspector?</p>
+        <h3>Use Streamable HTTP.</h3>
+      </div>
+      <div class="dev-prose">
+        <p>
+          Run <code>make run-mcp-http</code> from the repository root and
+          connect an MCP client to <code>http://localhost:8181</code>. The
+          Docker development stack exposes MCP at
+          <code>http://127.0.0.1:8181</code>.
+        </p>
+        <p>
+          Let the client perform initialization and maintain the MCP session.
+          Independent curl calls can lose the session connection. A hosted
+          Inspector also needs the documented
+          <code>MCP_CORS_ENABLED=true</code> setting.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-band" aria-labelledby="call-title">
+    <div class="ot-container">
+      <div class="dev-section__heading">
+        <p class="dev-kicker">02 / A real tool contract</p>
+        <span class="dev-caption">Static example · no request is sent</span>
+      </div>
+      <div class="mcp-example-intro dev-prose">
+        <h2 id="call-title">Ask for candles.<br />Get structured data.</h2>
+        <p>
+          Call <code>list_exchanges</code> first to discover exchange IDs,
+          market types and supported intervals. This example requests up to 20
+          hourly spot candles for BTCUSDT on exchange 1.
+        </p>
+      </div>
+      <div class="dev-split mcp-example">
+        <div class="dev-code">
+          <p class="dev-code__label">Request / after MCP initialization</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="market_ohlc tool request"
+          ><code>{{ request }}</code></pre>
+        </div>
+        <div>
+          <div class="dev-code">
+            <p class="dev-code__label">
+              Decoded result shape / not sample prices
+            </p>
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="OHLC result type"
+            ><code>{{ resultShape }}</code></pre>
+          </div>
+          <p class="dev-caption">
+            The tool returns JSON inside an MCP text content block. Market data
+            comes from the exchange; unsupported parameters and exchange
+            failures can return errors.
+          </p>
+          <a
+            [href]="urls.github + '/blob/dev/backend/crates/mcp/src/tools/markets.rs'"
+            >Read the tool implementation ↗</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="tools-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">03 / Capabilities and dependencies</p>
+      <a
+        [href]="urls.github + '/blob/dev/backend/crates/mcp/src/tool_catalog.rs'"
+        >Canonical tool catalog ↗</a
+      >
+    </div>
+    <h2 id="tools-title">Know what each tool needs.</h2>
+    <div class="mcp-domains">
+      @for (domain of domains; track domain.name) {
+      <article>
+        <h3>{{ domain.name }}</h3>
+        <code>{{ domain.tools }}</code>
+        <p>{{ domain.dependency }}</p>
+      </article>
+      }
+    </div>
+    <div class="dev-note">
+      <h3>Two plan tools, different responsibilities</h3>
+      <p>
+        <code>compute_plan_levels</code> is a fixed-percentage levels helper.
+        <code>generate_trading_plan</code> calls the Rust finance and chat model
+        workflow used by the application. Neither tool persists a plan to
+        NestJS. Model output is not investment advice.
+      </p>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="session-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">04 / Sessions and verification</p>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 id="session-title">Same APIs.<br />A separate session.</h2>
+        <p>
+          By default, MCP calls <code>POST /api/session/ensure</code> and keeps
+          its own anonymous NestJS session. Browser and MCP alert or watchlist
+          stores will therefore differ.
+        </p>
+        <p>
+          To intentionally share them, set <code>OT_NEST_SESSION</code> to the
+          browser's <code>ot_session</code> cookie or bare JWT in your private
+          client configuration. Treat it as a credential; never commit or
+          publish it.
+        </p>
+      </div>
+      <div class="dev-prose">
+        <h3>Verify against your running stack</h3>
+        <p>
+          With the hybrid services configured and running, use the repository's
+          smoke script. It builds the binary, checks the catalog and calls the
+          product domains, including session-backed tools.
+        </p>
+        <div class="dev-code">
+          <p class="dev-code__label">Repository root / integration smoke</p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="MCP smoke test command"
+          ><code>{{ smoke }}</code></pre>
+        </div>
+        <p class="dev-caption">
+          Use development data: the script exercises alerts and watchlists, not
+          only read-only market calls.
+        </p>
+        <a [href]="urls.docsTroubleshooting"
+          >Troubleshoot service and session errors ↗</a
+        >
+      </div>
+    </div>
+    <div class="dev-next">
+      <div>
+        <p class="dev-kicker">Next / Extend a capability</p>
+        <h2>Add a tool with its contract.</h2>
+      </div>
+      <a class="ot-btn ot-btn--primary" routerLink="/contribute"
+        >Contribute <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+</article>

@@ -1,0 +1,198 @@
+<article class="dev-page">
+  <header class="dev-hero ot-container">
+    <div>
+      <p class="dev-kicker">Releases / Follow what ships</p>
+      <h1>Choose a channel.<br />Check the artifact.</h1>
+      <p class="dev-lede">
+        Desktop packages and container images come from the product release
+        workflows. Use the published release record for available files and the
+        commit they were built from.
+      </p>
+      <div class="dev-actions">
+        <a class="ot-btn ot-btn--primary" [href]="urls.githubReleases">
+          View GitHub releases <span aria-hidden="true">↗</span>
+        </a>
+        <a class="dev-link" [href]="urls.changelog">Read the changelog ↗</a>
+      </div>
+    </div>
+    <aside class="dev-hero__aside" aria-label="Release information sources">
+      <p class="dev-kicker">Use the source of record</p>
+      <dl class="dev-facts">
+        <div>
+          <dt>Available files</dt>
+          <dd>GitHub Release assets</dd>
+        </div>
+        <div>
+          <dt>Human-readable changes</dt>
+          <dd>docs/CHANGELOG.md</dd>
+        </div>
+        <div>
+          <dt>Publishing and platforms</dt>
+          <dd>docs/RELEASING.md</dd>
+        </div>
+      </dl>
+      <p>
+        This page explains the channels. It does not report a live release
+        status or guarantee that a particular package has been published.
+      </p>
+    </aside>
+  </header>
+
+  <section class="dev-section ot-container" aria-labelledby="channels-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">01 / Release channels</p>
+      <a [href]="urls.docsReleasing">Release reference ↗</a>
+    </div>
+    <h2 id="channels-title">Different paths to the same product.</h2>
+    <div class="release-channels">
+      @for (channel of channels; track channel.tag) {
+      <article>
+        <div>
+          <p class="release-tag">{{ channel.tag }}</p>
+          <h3>{{ channel.name }}</h3>
+        </div>
+        <p>{{ channel.body }}</p>
+        <span>{{ channel.output }}</span>
+      </article>
+      }
+    </div>
+    <div class="dev-note">
+      <h3>Tags and assets are currently mutable</h3>
+      <p>
+        Release assets can be replaced. Rolling tags move to newer commits, and
+        a partially failed publication can leave assets or registries out of
+        sync. Inspect the release and completed workflow jobs rather than
+        treating a tag name alone as proof of a complete build.
+      </p>
+    </div>
+  </section>
+
+  <section class="dev-band" aria-labelledby="packages-title">
+    <div class="ot-container">
+      <div class="dev-section__heading">
+        <p class="dev-kicker">02 / Desktop packaging</p>
+        <span class="dev-caption"
+          >Expected workflow outputs · not download availability</span
+        >
+      </div>
+      <h2 id="packages-title">Know your platform.</h2>
+      <div class="release-platforms">
+        @for (platform of platforms; track platform.name) {
+        <article>
+          <p class="dev-kicker">{{ platform.arch }}</p>
+          <h3>{{ platform.name }}</h3>
+          <dl>
+            <div>
+              <dt>Electron</dt>
+              <dd>{{ platform.electron }}</dd>
+            </div>
+            <div>
+              <dt>Tauri</dt>
+              <dd>{{ platform.tauri }}</dd>
+            </div>
+          </dl>
+        </article>
+        }
+      </div>
+      <div class="release-signing">
+        <h3>Read before installing</h3>
+        <p>
+          Windows and macOS installers are currently unsigned, so the operating
+          system may warn. Tauri's updater is not configured for signed
+          automatic updates. Review the release notes and the provenance of a
+          download before running it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="verify-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">03 / Verify before you run</p>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 id="verify-title">Match the files<br />to the release.</h2>
+        <p>
+          Download the required package and its release's
+          <code>SHA256SUMS</code> file. From the download directory, verify the
+          checksums for the files you intend to use.
+        </p>
+        <div class="dev-code">
+          <p class="dev-code__label">
+            Downloaded release files / checksum verification
+          </p>
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="Verify release checksums"
+          ><code>{{ verify }}</code></pre>
+        </div>
+        <p class="dev-caption">
+          If the manifest lists assets you did not download, the command also
+          reports those missing files. A checksum checks file integrity, not
+          publisher identity or code signing.
+        </p>
+      </div>
+      <div class="dev-prose">
+        <h3>Container images</h3>
+        <p>
+          The documented images currently target <code>linux/amd64</code>.
+          Stable publishing produces versioned and <code>latest</code> tags;
+          preview publishing produces <code>dev-preview</code>.
+        </p>
+        <p>
+          The separate rolling tip image is
+          <code class="release-image"
+            >ghcr.io/open-trading-ai/open-trading:pre-release</code
+          >. Registry permissions and visibility are controlled by their owners.
+        </p>
+        <a [href]="urls.releasing">Image namespaces and release procedure ↗</a>
+        <div class="dev-note">
+          <h3>A new image does not migrate your data</h3>
+          <p>
+            Back up retained databases and review schema differences before
+            updating. Existing volumes are not automatically upgraded.
+          </p>
+          <a [href]="urls.docsDatabase">Database upgrade considerations ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="maintainers-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">04 / For release maintainers</p>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 id="maintainers-title">Publish a tested commit.</h2>
+        <p>
+          Set the intended version with
+          <code>make version-set VERSION=x.y.z</code>, review changed manifests
+          and lockfiles, update the changelog and run the contribution checks.
+          The release tag must match the canonical product version.
+        </p>
+        <a [href]="urls.releasing">Follow the complete release checklist ↗</a>
+      </div>
+      <div class="dev-note">
+        <h3>Publishing is not atomic</h3>
+        <p>
+          CI and desktop builds must pass before publishing begins, but assets
+          and registry pushes can still fail independently. Inspect every
+          destination after publication. Keep credentials in the configured
+          Actions secrets, never in source or release notes.
+        </p>
+      </div>
+    </div>
+    <div class="dev-next">
+      <div>
+        <p class="dev-kicker">Prefer to build from source?</p>
+        <h2>Start with a local stack.</h2>
+      </div>
+      <a class="ot-btn ot-btn--primary" routerLink="/get-started"
+        >Get started <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+</article>

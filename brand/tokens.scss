@@ -1,0 +1,20 @@
+:root {
+  --ot-body-bg: #111316;
+  --ot-surface: #1c1f24;
+  --ot-surface-elevated: #292c31;
+  --ot-border: #303339;
+  --ot-text: #f5f5f2;
+  --ot-text-muted: #a7a9af;
+  --ot-primary: #f5f5f2;
+  --ot-primary-hover: #dededb;
+  --ot-on-primary: #111316;
+  --ot-paper: #eeeee8;
+  --ot-paper-muted: #55575e;
+  --ot-up: #26a69a;
+  --ot-down: #ff5252;
+  --ot-ask: #ff9800;
+  --ot-font-display: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --ot-font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --ot-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ot-gutter: clamp(1.25rem, 3.5vw, 4rem);
+}

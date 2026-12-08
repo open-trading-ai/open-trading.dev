@@ -1,0 +1,181 @@
+<article class="dev-page">
+  <header class="dev-hero ot-container">
+    <div>
+      <p class="dev-kicker">Architecture / Follow the request</p>
+      <h1>One workstation.<br />Clear boundaries.</h1>
+      <p class="dev-lede">
+        A browser interface, application APIs and shared Rust capabilities.
+        Understand which process owns the work before you change it.
+      </p>
+      <div class="dev-actions">
+        <a class="ot-btn ot-btn--primary" [href]="urls.docsArchitecture">
+          Architecture reference <span aria-hidden="true">↗</span>
+        </a>
+        <a class="dev-link" [href]="urls.github">Browse the source ↗</a>
+      </div>
+    </div>
+    <aside class="dev-hero__aside" aria-label="Architecture entry points">
+      <p class="dev-kicker">Two ways into the system</p>
+      <div class="entry-point">
+        <span>01</span>
+        <p>Browser<small>Angular → NestJS</small></p>
+      </div>
+      <div class="entry-point">
+        <span>02</span>
+        <p>AI client<small>MCP → tool implementation</small></p>
+      </div>
+      <p>
+        Shared domains do not imply shared sessions. MCP and the browser have
+        separate anonymous NestJS sessions unless explicitly configured.
+      </p>
+    </aside>
+  </header>
+
+  <section class="dev-band" aria-labelledby="flow-title">
+    <div class="ot-container">
+      <div class="dev-section__heading">
+        <p class="dev-kicker">01 / Application flow</p>
+        <span class="dev-caption"
+          >Conceptual map · not a deployment monitor</span
+        >
+      </div>
+      <h2 id="flow-title">The path through the stack.</h2>
+      <figure class="architecture-map">
+        <div class="architecture-map__application">
+          <div class="architecture-node architecture-node--browser">
+            <div>
+              <span class="dev-kicker">Browser</span
+              ><strong>Angular workstation</strong>
+            </div>
+            <div class="architecture-wasm">
+              <strong>WASM</strong><span>Indicator calculations</span>
+            </div>
+          </div>
+          <div class="architecture-edge">
+            <span aria-hidden="true">↓</span><code>/api</code>
+          </div>
+          <div class="architecture-node architecture-node--nest">
+            <span class="dev-kicker">Application layer</span>
+            <strong>NestJS</strong>
+            <span>Sessions · alerts · watchlists</span>
+          </div>
+          <div class="architecture-branches">
+            <div>
+              <div class="architecture-edge" aria-hidden="true">↓</div>
+              <div class="architecture-node">
+                <strong>Rust API</strong
+                ><span>Market feeds · LLM workflows</span>
+              </div>
+            </div>
+            <div>
+              <div class="architecture-edge" aria-hidden="true">↓</div>
+              <div class="architecture-node">
+                <strong>PostgREST</strong
+                ><span>Database-backed operations</span>
+              </div>
+              <div class="architecture-edge" aria-hidden="true">↓</div>
+              <div class="architecture-node">
+                <strong>PostgreSQL</strong
+                ><span>Persistent application data</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="architecture-map__mcp">
+          <p class="dev-kicker">Separate entry point</p>
+          <h3>MCP client</h3>
+          <p class="architecture-transport">stdio / Streamable HTTP</p>
+          <span class="architecture-mcp-arrow" aria-hidden="true">↓</span>
+          <h3>Tool router</h3>
+          <dl>
+            <div>
+              <dt>Markets &amp; calculations</dt>
+              <dd>Shared Rust code</dd>
+            </div>
+            <div>
+              <dt>Live feeds &amp; model workflows</dt>
+              <dd>Rust HTTP API</dd>
+            </div>
+            <div>
+              <dt>Alerts &amp; watchlists</dt>
+              <dd>NestJS HTTP API</dd>
+            </div>
+          </dl>
+        </div>
+        <figcaption>
+          NestJS uses Rust for market and LLM operations, and PostgREST for
+          database-backed operations. Rust also requires its own configured
+          PostgreSQL connection. WASM calculations run inside the browser.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="ownership-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">02 / Code ownership</p>
+      <a [href]="urls.docsDevelop">Development guide ↗</a>
+    </div>
+    <h2 id="ownership-title">Start in the right directory.</h2>
+    <div class="architecture-layers">
+      @for (layer of layers; track layer.path) {
+      <article>
+        <div>
+          <h3>{{ layer.name }}</h3>
+          <a [href]="urls.github + '/tree/dev/' + layer.path"
+            ><code>{{ layer.path }}</code> ↗</a
+          >
+        </div>
+        <p>{{ layer.body }}</p>
+      </article>
+      }
+    </div>
+  </section>
+
+  <section class="dev-section ot-container" aria-labelledby="boundaries-title">
+    <div class="dev-section__heading">
+      <p class="dev-kicker">03 / Boundaries worth keeping</p>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 id="boundaries-title">Shared code.<br />Explicit state.</h2>
+        <p>
+          The indicator crate serves Rust and WASM consumers. It does not move
+          browser state into the backend, and MCP does not inherit a browser's
+          session automatically.
+        </p>
+        <a routerLink="/mcp">Understand the MCP session model ↗</a>
+      </div>
+      <div class="dev-stack">
+        <div class="dev-note">
+          <h3>Database initialization is not migration</h3>
+          <p>
+            <code>docker/init.sql</code> creates a new database schema. Existing
+            volumes are not automatically upgraded when that file changes.
+          </p>
+          <a [href]="urls.docsDatabase">Persistence and schema changes ↗</a>
+        </div>
+        <div class="dev-note">
+          <h3>WASM has its own build</h3>
+          <p>
+            Ordinary frontend work uses the committed package. After changing
+            bindings or calculations, run <code>make pack</code> with the WASM
+            prerequisites installed, then verify the frontend.
+          </p>
+          <a [href]="urls.github + '/blob/dev/wasm/README.md'"
+            >WASM build guide ↗</a
+          >
+        </div>
+      </div>
+    </div>
+    <div class="dev-next">
+      <div>
+        <p class="dev-kicker">Next / From map to application</p>
+        <h2>Run the stack locally.</h2>
+      </div>
+      <a class="ot-btn ot-btn--primary" routerLink="/get-started"
+        >Get started <span aria-hidden="true">↗</span></a
+      >
+    </div>
+  </section>
+</article>
