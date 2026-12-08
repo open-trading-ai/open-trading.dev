@@ -61,50 +61,51 @@
       [hidden]="activeTab() !== 0"
     >
       <div class="workbench__intro">
-        <p class="code-label">01 / Choose a mode</p>
-        <h2>Docker · Hybrid · Apps.</h2>
+        <p class="code-label">01 / Two stacks</p>
+        <h2>Hybrid · Complete Docker.</h2>
         <p>
-          Evaluation on <code>:8080</code>, or host apps on
-          <code>:4200</code> with SQL in Docker. One mode at a time.
+          Code on <code>:4200</code>, or evaluate in one container on
+          <code>:8080</code>. One stack at a time.
         </p>
       </div>
+      <ot-stack-figure />
       <div class="code-sample">
         <div class="code-sample__label">
-          <span>shell</span><span>Docker · :8080</span>
+          <span>shell</span><span>Hybrid data · not the UI</span>
         </div>
-        <pre
-          tabindex="0"
-          role="region"
-          aria-label="Docker complete-stack commands"
-        ><code>{{ localCommands }}</code></pre>
+        <ot-code-block
+          [code]="hybridData"
+          label="Hybrid data services"
+          meta="make docker-run"
+        />
       </div>
       <div class="code-sample">
         <div class="code-sample__label">
-          <span>shell</span><span>Hybrid · :4200</span>
+          <span>shell</span><span>Complete Docker · :8080</span>
         </div>
-        <pre
-          tabindex="0"
-          role="region"
-          aria-label="Hybrid development commands"
-        ><code>{{ hybridCommands }}</code></pre>
+        <ot-code-block
+          [code]="dockerCommands"
+          label="Complete Docker start"
+          meta="make docker-run-dev"
+        />
       </div>
       <dl class="service-addresses">
-        <div>
-          <dt>Docker UI</dt>
-          <dd>localhost:8080</dd>
-        </div>
         <div>
           <dt>Hybrid UI</dt>
           <dd>localhost:4200</dd>
         </div>
         <div>
-          <dt>Data ports</dt>
+          <dt>Complete Docker UI</dt>
+          <dd>localhost:8080</dd>
+        </div>
+        <div>
+          <dt>Hybrid data</dt>
           <dd>5433 · 2345</dd>
         </div>
       </dl>
       <p class="workbench__note">
-        Development defaults. Data containers start when you run them — not on
-        boot.
+        Data containers start when you run them — not on boot.
+        <code>make docker-run</code> ≠ <code>make docker-run-dev</code>.
       </p>
       <a class="workbench__link" routerLink="/get-started"
         >Full local setup <span aria-hidden="true">↗</span></a
@@ -175,12 +176,11 @@
         <div class="code-sample__label">
           <span>tools/call</span><span>JSON-RPC</span>
         </div>
-        <pre
-          class="code-sample__json"
-          tabindex="0"
-          role="region"
-          aria-label="MCP candle data request"
-        ><code>{{ mcpRequest }}</code></pre>
+        <ot-code-block
+          [code]="mcpRequest"
+          label="MCP candle data request"
+          meta="tools/call"
+        />
       </div>
       <div class="mcp-result">
         <span>Expected result</span>
@@ -217,7 +217,7 @@
   <div class="ot-container">
     <div class="section-heading">
       <p class="eyebrow"><span class="section-index">01 /</span> First run</p>
-      <p class="section-heading__aside">A local application. Not a mockup.</p>
+      <p class="section-heading__aside">Hybrid for code. Docker to evaluate.</p>
     </div>
     <div class="local-start__layout">
       <div class="local-start__copy">
@@ -225,25 +225,26 @@
           From source<br />to screen.
         </h2>
         <p>
-          Start with Docker for a complete evaluation, or hybrid when you edit
-          the code. Open the matching UI port, then check the APIs behind it.
+          Day-to-day coding uses Hybrid: data in Docker, apps on the host, UI on
+          <code>localhost:4200</code>. Complete Docker is a one-container
+          evaluation on <code>:8080</code>.
         </p>
         <p class="local-start__requirements">
-          Docker mode needs Docker, Compose and GNU Make. Hybrid also needs
-          Node.js 24 and Rust. The first Docker run builds the image locally.
+          Hybrid needs Docker, Compose, Make, Node.js 24, and Rust. Product
+          repository access is required to clone.
         </p>
         <a class="text-link" routerLink="/get-started"
-          >Mode chooser and recipes <span aria-hidden="true">↗</span></a
+          >Full recipes and ports <span aria-hidden="true">↗</span></a
         >
         <aside class="hybrid-note">
-          <p class="eyebrow">Editing the application?</p>
+          <p class="eyebrow">Evaluate without host apps?</p>
           <p>
-            Hybrid: <code>make docker-run</code>, then
-            <code>make run</code>, <code>start:api</code>,
-            <code>start:www</code> → <code>localhost:4200</code>.
+            Complete Docker: <code>make docker-run-dev</code> →
+            <code>localhost:8080</code>. Not the same as
+            <code>make docker-run</code>.
           </p>
-          <a [href]="urls.docsDevelop"
-            >Set up local development <span aria-hidden="true">↗</span></a
+          <a [href]="urls.docsGetStarted"
+            >Get started in the docs <span aria-hidden="true">↗</span></a
           >
         </aside>
       </div>
@@ -251,49 +252,77 @@
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">01</span>
-            <h3>Get the source</h3>
+            <h3>Clone the product repository</h3>
           </div>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Clone the OpenTrading repository"
-          ><code>{{ cloneCommands }}</code></pre>
+          <ot-code-block
+            [code]="cloneCommands"
+            label="Clone the OpenTrading repository"
+            meta="git"
+          />
         </li>
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">02</span>
-            <h3>Configure and start</h3>
+            <h3>Hybrid data (Postgres + PostgREST)</h3>
           </div>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Configure environment files and start Docker"
-          ><code>{{ localCommands }}</code></pre>
+          <ot-code-block
+            [code]="hybridData"
+            label="Start Hybrid data services"
+            meta="make docker-run"
+          />
         </li>
         <li>
           <div class="setup-steps__title">
             <span aria-hidden="true">03</span>
-            <h3>Open localhost:8080</h3>
+            <h3>Three host terminals</h3>
           </div>
-          <p>In another terminal, check the two services:</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Check Nest and Rust health endpoints"
-          ><code>{{ healthCommands }}</code></pre>
+          <ot-code-block
+            [code]="hybridRust"
+            label="Rust API terminal"
+            meta=":2000"
+          />
+          <ot-code-block
+            [code]="hybridApi"
+            label="NestJS terminal"
+            meta=":3000"
+          />
+          <ot-code-block
+            [code]="hybridWww"
+            label="Angular terminal"
+            meta=":4200"
+          />
+        </li>
+        <li>
+          <div class="setup-steps__title">
+            <span aria-hidden="true">04</span>
+            <h3>Open localhost:4200</h3>
+          </div>
+          <p>Check Nest and Rust (not :8080):</p>
+          <ot-code-block
+            [code]="hybridHealth"
+            label="Hybrid health checks"
+            meta="curl"
+          />
         </li>
       </ol>
     </div>
     <div class="local-start__caution">
-      <span class="eyebrow">Before you run</span>
+      <span class="eyebrow">Complete Docker path</span>
       <p>
-        Defaults are for local development. Review credentials before exposing
-        any service. <code>make docker-stop-dev</code> retains data;
+        Env files, then <code>make docker-run-dev</code>, then open
+        <code>localhost:8080</code> and curl
+        <code>/api/health</code> plus <code>/trading/health</code> on that port.
+        <code>make docker-stop-dev</code> retains data;
         <strong
           ><code>make docker-clean-dev</code> deletes the database
           volume.</strong
         >
       </p>
+      <ot-code-block
+        [code]="dockerHealth"
+        label="Complete Docker health checks"
+        meta=":8080"
+      />
     </div>
   </div>
 </section>
@@ -341,8 +370,8 @@
           <h3>Typed tools, outside the browser.</h3>
           <p>
             MCP exposes market data, alerts and watchlists over stdio or HTTP.
-            Feed and LLM tools need the Rust API; alert and watchlist tools need
-            NestJS.
+            Prefer the repo wrapper script. Feed and LLM tools need the Rust
+            API; alert and watchlist tools need NestJS.
           </p>
           <a [href]="urls.github + '/blob/dev/backend/crates/mcp/README.md'"
             >Tool contracts <span aria-hidden="true">↗</span></a

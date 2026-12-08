@@ -24,7 +24,7 @@
       <dl class="dev-facts">
         <div>
           <dt>stdio</dt>
-          <dd>Your client starts the built MCP binary.</dd>
+          <dd>Client runs the repo wrapper script (builds the binary).</dd>
         </div>
         <div>
           <dt>Streamable HTTP</dt>
@@ -59,33 +59,24 @@
           Start with stdio.
         </h2>
         <p>
-          Build the MCP binary from the repository root, then add an entry to
-          your client's MCP configuration. Cursor and Claude Desktop can launch
-          the binary directly.
+          Prefer the product repo wrapper. Configure the client with
+          <strong>cwd = product repository root</strong>, or pass an absolute
+          path to <code>.cursor/scripts/open-trading-mcp.sh</code>. Hybrid env
+          defaults talk to Nest <code>:3000</code> and Rust
+          <code>:2000</code>.
         </p>
-        <div class="dev-code">
-          <p class="dev-code__label">Shell / build the binary</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Build MCP server"
-          ><code>{{ build }}</code></pre>
-        </div>
         <p>
-          Replace the example absolute path with your checkout location. Add
-          <code>.exe</code> on Windows. Rebuild and restart the MCP client after
-          changing tools.
+          Complete Docker users must point <code>OT_NEST_URL</code> /
+          <code>OT_RUST_URL</code> at the proxied APIs on <code>:8080</code>
+          instead. Reload the MCP server after changing the config.
         </p>
-        <a routerLink="/get-started">Set up the backend services first ↗</a>
+        <a routerLink="/get-started">Set up Hybrid or Complete Docker first ↗</a>
       </div>
-      <div class="dev-code">
-        <p class="dev-code__label">Client configuration / example path</p>
-        <pre
-          tabindex="0"
-          role="region"
-          aria-label="MCP client JSON configuration"
-        ><code>{{ clientConfig }}</code></pre>
-      </div>
+      <ot-code-block
+        [code]="clientConfig"
+        label="MCP client JSON configuration"
+        meta="stdio · wrapper"
+      />
     </div>
     <div class="mcp-http">
       <div>
@@ -124,25 +115,17 @@
         </p>
       </div>
       <div class="dev-split mcp-example">
-        <div class="dev-code">
-          <p class="dev-code__label">Request / after MCP initialization</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="market_ohlc tool request"
-          ><code>{{ request }}</code></pre>
-        </div>
+        <ot-code-block
+          [code]="request"
+          label="market_ohlc tool request"
+          meta="request"
+        />
         <div>
-          <div class="dev-code">
-            <p class="dev-code__label">
-              Decoded result shape / not sample prices
-            </p>
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="OHLC result type"
-            ><code>{{ resultShape }}</code></pre>
-          </div>
+          <ot-code-block
+            [code]="resultShape"
+            label="OHLC result type"
+            meta="result shape"
+          />
           <p class="dev-caption">
             The tool returns JSON inside an MCP text content block. Market data
             comes from the exchange; unsupported parameters and exchange
@@ -212,14 +195,11 @@
           smoke script. It builds the binary, checks the catalog and calls the
           product domains, including session-backed tools.
         </p>
-        <div class="dev-code">
-          <p class="dev-code__label">Repository root / integration smoke</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="MCP smoke test command"
-          ><code>{{ smoke }}</code></pre>
-        </div>
+        <ot-code-block
+          [code]="smoke"
+          label="MCP smoke test command"
+          meta="smoke"
+        />
         <p class="dev-caption">
           Use development data: the script exercises alerts and watchlists, not
           only read-only market calls.

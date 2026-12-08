@@ -1,26 +1,81 @@
 ---
 title: Get started
-description: Choose Docker, hybrid, or apps-only and start OpenTrading on your machine.
+description: Clone the product repo, pick Hybrid or Complete Docker, and open the workstation.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
 <p class="lead">
-  Three local modes. Pick one. Do not run the complete Docker app and the hybrid
-  host apps at the same time.
+  Two local stacks. Pick one. Do not run Complete Docker and Hybrid host apps at
+  the same time.
 </p>
 
-## Choose a mode
+## Clone the product repository
 
 Work from a checkout of the
 [OpenTrading product repository](https://github.com/open-trading-ai/OpenTrading)
-root — not this documentation repository.
+— not this documentation repository. Access to the product repository is
+required.
 
-| Mode | When | UI | Needs |
+```sh title="Terminal · clone"
+git clone https://github.com/open-trading-ai/OpenTrading.git
+cd OpenTrading
+```
+
+## Two stacks — pick one
+
+| Stack | When | UI | What you run |
 | --- | --- | --- | --- |
-| **Docker** | Try the full app | [localhost:8080](http://localhost:8080) | Docker + Compose + Make |
-| **Hybrid** | Develop Angular, NestJS, or Rust | [localhost:4200](http://localhost:4200) | Docker + Node 24 + Rust + Make |
-| **Apps only** | SQL and PostgREST already running | [localhost:4200](http://localhost:4200) | Node 24 + Rust |
+| **Hybrid** | Day-to-day coding | [localhost:4200](http://localhost:4200) | Data in Docker + three host apps |
+| **Hybrid shortcut** | Data already healthy | [localhost:4200](http://localhost:4200) | Three host apps only (same Hybrid stack) |
+| **Complete Docker** | Try the full app | [localhost:8080](http://localhost:8080) | `make docker-run-dev` |
+
+**Hybrid shortcut** (sometimes called apps only) is not a third stack. Postgres
+`:5433` and PostgREST `:2345` stay up from an earlier Hybrid session; you only
+restart Nest, Rust, and Angular. UI remains **`:4200`**.
+
+- **`:4200`** — Angular on the host (Hybrid / shortcut).
+- **`:8080`** — Complete Docker UI only.
+
+```text title="Local stacks"
+  Two local stacks — pick one. Do not mix.
+
+  ┌─ Hybrid (develop) ─────────────────────────────────────────┐
+  │  Browser ──► localhost:4200  Angular (host)                │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Nest :3000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Rust :2000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │   Docker data:  Postgres :5433   PostgREST :2345           │
+  │                                                            │
+  │  First time / cold data:  make docker-run                  │
+  │    (or: docker-build-sql → docker-run-sql → docker-run-rest)│
+  │  Host apps (3 terminals): make run · start:api · start:www │
+  │  Later session, data still up: start only the 3 host apps  │
+  │    (“apps only” shortcut — still this stack, still :4200)  │
+  └────────────────────────────────────────────────────────────┘
+
+  ┌─ Complete Docker (evaluate) ───────────────────────────────┐
+  │  Browser ──► localhost:8080  nginx + Nest + Rust + DB      │
+  │                 (one container: open-trading)              │
+  │  MCP HTTP loopback: 127.0.0.1:8181                         │
+  │  Command: make docker-run-dev                              │
+  └────────────────────────────────────────────────────────────┘
+
+  MCP (hybrid): client → bash .cursor/scripts/open-trading-mcp.sh
+                → tools call Nest :3000 and/or Rust :2000
+```
+
+- Hybrid = code with fast reload; UI **:4200**
+- Complete Docker = one-command evaluation; UI **:8080**
+- Hybrid shortcut = Hybrid without restarting data; UI still **:4200**
+
+`make docker-run` starts Hybrid **data only**. `make docker-run-dev` starts
+**Complete Docker**. They are not interchangeable.
 
 SQL and PostgREST start only when you run them. They do **not** restart on
 machine boot.
@@ -31,31 +86,89 @@ machine boot.
   network. Never commit credentials.
 </Aside>
 
-## Mode: Docker
+## Hybrid (recommended for code)
 
-```sh title="Terminal · product repository"
+Needs Docker + Node 24 + Rust + Make. Full walkthrough:
+[local development](/develop/).
+
+### Environment
+
+```sh title="Terminal · env files"
+test -f frontend/.env || cp frontend/.env.example frontend/.env
+test -f backend/.env || touch backend/.env
+```
+
+Put Hybrid database settings in `backend/.env`:
+
+```dotenv title="backend/.env · Hybrid defaults"
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5433
+POSTGRES_NAME=open_trading
+POSTGRES_USER_API=rust_api
+POSTGRES_PASSWORD_API=dev-secret-rust-api
+POSTGRES_SSLMODE=disable
+```
+
+### Data services
+
+```sh title="Terminal · Hybrid data"
+make docker-run
+```
+
+Starts PostgreSQL (`:5433`) and PostgREST (`:2345`) only — not the workstation.
+Piecewise alternative: `make docker-build-sql`, then `make docker-run-sql`, then
+`make docker-run-rest`.
+
+### Host apps (three terminals)
+
+```sh title="Terminal 1 · Rust API :2000"
+make run
+```
+
+```sh title="Terminal 2 · NestJS :3000"
+cd frontend
+npm ci
+npm run start:api
+```
+
+```sh title="Terminal 3 · Angular :4200"
+cd frontend
+npm run start:www
+```
+
+Open [localhost:4200](http://localhost:4200).
+
+```sh title="Terminal · Hybrid health"
+curl --fail --show-error http://localhost:3000/api/health
+curl --fail --show-error http://localhost:2000/health
+```
+
+Stop data with `make docker-stop`.
+
+## Hybrid shortcut (data already up)
+
+If Postgres and PostgREST are already healthy, skip `make docker-run` and start
+only the three host terminals above. Browser is still
+[localhost:4200](http://localhost:4200).
+
+## Complete Docker (evaluate)
+
+Needs Docker + Compose + Make.
+
+```sh title="Terminal · Complete Docker"
 test -f frontend/.env || cp frontend/.env.example frontend/.env
 test -f backend/.env || touch backend/.env
 make docker-run-dev
 ```
 
-Compose needs both environment files, even when empty. The first run builds the
-image locally. Keep this terminal open for logs.
+Open [localhost:8080](http://localhost:8080).
 
-Open [localhost:8080](http://localhost:8080). In a second terminal:
-
-```sh title="Terminal · health checks"
+```sh title="Terminal · Complete Docker health"
 curl --fail --show-error http://localhost:8080/api/health
 curl --fail --show-error http://localhost:8080/trading/health
 ```
 
-Stop with `Ctrl+C`, then:
-
-```sh title="Terminal · stop the stack"
-make docker-stop-dev
-```
-
-The named PostgreSQL volume is retained. Background mode:
+Stop with `Ctrl+C`, then `make docker-stop-dev`. Background mode:
 `make docker-run-dev-detached`.
 
 <Aside type="caution" title="Cleanup deletes your data">
@@ -63,38 +176,13 @@ The named PostgreSQL volume is retained. Background mode:
   normal stop command.
 </Aside>
 
-## Mode: Hybrid
-
-Data in Docker; Rust, NestJS, and Angular on the host. Full steps:
-[local development](/develop/).
-
-```sh title="Terminal · data services"
-make docker-run
-```
-
-```sh title="Three host terminals"
-make run                          # Rust API :2000
-cd frontend && npm run start:api  # NestJS :3000
-cd frontend && npm run start:www  # Angular :4200
-```
-
-Open [localhost:4200](http://localhost:4200). Stop data services with
-`make docker-stop`.
-
-## Mode: Apps only
-
-If PostgreSQL and PostgREST are already up, skip Docker and start only the three
-host commands above. To start data pieces alone: `make docker-run-sql`, then
-`make docker-run-rest`.
-
 ## Next steps
 
-- **Change local ports:** `APP_PORT` (Docker UI, default `8080`),
-  `MCP_HTTP_PORT` (loopback MCP, default `8181`).
-- **Service layout:** [Architecture](/architecture/).
+- **Full Hybrid detail:** [Local development](/develop/).
+- **Make targets and ports:** [Make commands](/make/).
+- **Change local ports:** [Configuration](/configuration/).
 - **AI clients:** [MCP tools](/mcp/).
-- **Background / ops:** [Deployment](/deployment/), [Database](/database/),
-  [Troubleshooting](/troubleshooting/).
+- **Service layout:** [Architecture](/architecture/).
 - **Native shells:** [Desktop](/desktop/).
 
 Source: the

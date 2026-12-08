@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CodeBlock } from '../../shared/code-block/code-block';
 import { siteUrls } from '../../site-urls';
 
 @Component({
   selector: 'ot-contribute-page',
-  imports: [RouterLink],
+  imports: [RouterLink, CodeBlock],
   templateUrl: './contribute-page.html',
   styleUrl: './contribute-page.scss',
 })

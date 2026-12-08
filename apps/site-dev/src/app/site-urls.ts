@@ -20,6 +20,7 @@ export const siteUrls = {
   docs: 'https://docs.open-trading.dev/',
   docsGetStarted: 'https://docs.open-trading.dev/get-started/',
   docsDevelop: 'https://docs.open-trading.dev/develop/',
+  docsMake: 'https://docs.open-trading.dev/make/',
   docsSecurity: 'https://docs.open-trading.dev/security/',
   docsReleasing: 'https://docs.open-trading.dev/releasing/',
   docsMcp: 'https://docs.open-trading.dev/mcp/',

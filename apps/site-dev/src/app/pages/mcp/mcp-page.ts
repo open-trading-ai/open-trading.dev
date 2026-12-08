@@ -1,21 +1,21 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CodeBlock } from '../../shared/code-block/code-block';
 import { siteUrls } from '../../site-urls';
 
 @Component({
   selector: 'ot-mcp-page',
-  imports: [RouterLink],
+  imports: [RouterLink, CodeBlock],
   templateUrl: './mcp-page.html',
   styleUrl: './mcp-page.scss',
 })
 export class McpPage {
   protected readonly urls = siteUrls;
-  protected readonly build = `cd backend
-cargo build --locked --bin open-trading-mcp`;
   protected readonly clientConfig = `{
   "mcpServers": {
     "open-trading-mcp": {
-      "command": "/absolute/path/to/OpenTrading/backend/target/debug/open-trading-mcp",
+      "command": "bash",
+      "args": [".cursor/scripts/open-trading-mcp.sh"],
       "env": {
         "OT_RUST_URL": "http://localhost:2000",
         "OT_NEST_URL": "http://localhost:3000"

@@ -1,6 +1,6 @@
 ---
 title: Local development
-description: Hybrid mode — Angular, NestJS and Rust on the host; PostgreSQL and PostgREST in Docker.
+description: Hybrid stack — Angular, NestJS and Rust on the host; PostgreSQL and PostgREST in Docker. UI on localhost:4200.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -8,8 +8,50 @@ import { Aside } from '@astrojs/starlight/components';
 <p class="lead">
   Hybrid mode for day-to-day coding. Rebuild one service and read its logs
   without rebuilding the complete container. For a one-command evaluation, use
-  [Docker mode](/get-started/#mode-docker) instead.
+  [Complete Docker](/get-started/#complete-docker-evaluate) instead.
 </p>
+
+## Stack picture
+
+```text title="Local stacks"
+  Two local stacks — pick one. Do not mix.
+
+  ┌─ Hybrid (develop) ─────────────────────────────────────────┐
+  │  Browser ──► localhost:4200  Angular (host)                │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Nest :3000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Rust :2000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │   Docker data:  Postgres :5433   PostgREST :2345           │
+  │                                                            │
+  │  First time / cold data:  make docker-run                  │
+  │    (or: docker-build-sql → docker-run-sql → docker-run-rest)│
+  │  Host apps (3 terminals): make run · start:api · start:www │
+  │  Later session, data still up: start only the 3 host apps  │
+  │    (“apps only” shortcut — still this stack, still :4200)  │
+  └────────────────────────────────────────────────────────────┘
+
+  ┌─ Complete Docker (evaluate) ───────────────────────────────┐
+  │  Browser ──► localhost:8080  nginx + Nest + Rust + DB      │
+  │                 (one container: open-trading)              │
+  │  MCP HTTP loopback: 127.0.0.1:8181                         │
+  │  Command: make docker-run-dev                              │
+  └────────────────────────────────────────────────────────────┘
+
+  MCP (hybrid): client → bash .cursor/scripts/open-trading-mcp.sh
+                → tools call Nest :3000 and/or Rust :2000
+```
+
+- Hybrid = code with fast reload; UI **:4200**
+- Complete Docker = one-command evaluation; UI **:8080**
+- Hybrid shortcut = Hybrid without restarting data; UI still **:4200**
+
+`make docker-run` ≠ `make docker-run-dev`. Mode overview:
+[Get started](/get-started/). Target glossary: [Make commands](/make/).
 
 ## Before you start
 
@@ -18,13 +60,28 @@ Install **Node.js 24 and npm**, **Rust via rustup**, **Docker with Compose**, an
 The supplied PostgREST configuration uses host networking; check Docker's
 support on your operating system.
 
-Work from a local checkout of the
-[product repository](https://github.com/open-trading-ai/OpenTrading).
-Prepare the environment files and required `POSTGRES_*` values in
-[Configuration](/configuration/#host-service-addresses). The Rust API will not
-start without a configured database.
+```sh title="Terminal · clone"
+git clone https://github.com/open-trading-ai/OpenTrading.git
+cd OpenTrading
+```
 
-Mode overview (Docker / Hybrid / Apps only): [Get started](/get-started/).
+Access to the product repository is required. Prepare environment files and
+`POSTGRES_*` values below (also in [Configuration](/configuration/#host-service-addresses)).
+The Rust API will not start without a configured database.
+
+```sh title="Terminal · env files"
+test -f frontend/.env || cp frontend/.env.example frontend/.env
+test -f backend/.env || touch backend/.env
+```
+
+```dotenv title="backend/.env · Hybrid defaults"
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5433
+POSTGRES_NAME=open_trading
+POSTGRES_USER_API=rust_api
+POSTGRES_PASSWORD_API=dev-secret-rust-api
+POSTGRES_SSLMODE=disable
+```
 
 ## 1. Start the data services
 
@@ -34,13 +91,29 @@ Mode overview (Docker / Hybrid / Apps only): [Get started](/get-started/).
   before running it again. This differs from the complete app's named volume.
 </Aside>
 
-```sh title="Terminal · product repository"
+**One-shot (recommended):**
+
+```sh title="Terminal · Hybrid data"
 make docker-run
 ```
 
 This starts PostgreSQL and PostgREST, **not** the workstation. Expect PostgreSQL
-on `5433` and PostgREST on `2345`. Containers do not auto-start on machine boot;
-run this when you work.
+on `5433` and PostgREST on `2345`. Containers do not auto-start on machine boot.
+
+**Piecewise (same outcome):** when the SQL image changed, or you prefer separate
+foreground processes:
+
+```sh title="Terminal · build SQL image"
+make docker-build-sql
+```
+
+```sh title="Terminal · Postgres :5433"
+make docker-run-sql
+```
+
+```sh title="Terminal · PostgREST :2345"
+make docker-run-rest
+```
 
 If SQL is already healthy and you only need PostgREST:
 
@@ -49,8 +122,6 @@ make docker-run-rest
 ```
 
 ## 2. Start the Rust API
-
-With the backend environment configured, run from the product repository root:
 
 ```sh title="Terminal 1 · Rust API"
 make run
@@ -77,7 +148,7 @@ proxy forwards `/api` to NestJS.
 
 ## 4. Verify your workspace
 
-```sh title="Terminal · service checks"
+```sh title="Terminal · Hybrid health"
 curl --fail --show-error http://localhost:3000/api/health
 curl --fail --show-error http://localhost:2000/health
 ```
@@ -96,10 +167,11 @@ Both requests should succeed. Open [localhost:4200](http://localhost:4200).
 Stop host processes with `Ctrl+C`. Stop the data services with
 `make docker-stop`. Do not substitute a volume-cleanup target.
 
-## Apps only
+## Hybrid shortcut (data already up)
 
 When `open-trading-sql` and PostgREST are already running, skip step 1 and start
-only terminals 1–3.
+only terminals 1–3. Browser remains [localhost:4200](http://localhost:4200).
+This is still the Hybrid stack.
 
 ## Work on indicators or WASM
 
@@ -125,7 +197,8 @@ make ci-backend
 make lint-frontend test-frontend
 ```
 
-See [Contributing](/contributing/) for the full check matrix,
+See [Make commands](/make/) for every common target,
+[Contributing](/contributing/) for the full check matrix,
 [Architecture](/architecture/) for source boundaries, or
 [Desktop](/desktop/) for Electron/Tauri workflows.
 

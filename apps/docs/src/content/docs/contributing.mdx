@@ -81,8 +81,12 @@ from test failures. The three Rust lockfiles are audited separately.
 - Tauri packaging and behavior depend on the host platform.
 
 `make format` modifies backend files; `make format-check` only checks them.
-`make doc` generates ignored Rust API docs under `docs/api-rust/`.
-Do not replace authored documentation with generated output.
+`make doc` builds generated API docs under `docs/api-rust/` (Rust),
+`docs/api-nest/` (NestJS), and `docs/api-wasm/` (WASM TypeScript). Open
+`docs/index.html` locally, or the hosted Pages site at
+[open-trading-ai.github.io/OpenTrading](https://open-trading-ai.github.io/OpenTrading/)
+once Pages is enabled on the product repository. Do not replace authored
+documentation with generated output.
 
 ## Prepare the contribution
 

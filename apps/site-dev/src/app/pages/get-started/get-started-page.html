@@ -2,19 +2,20 @@
   <header class="dev-hero ot-container">
     <div>
       <p class="dev-kicker">Get started / Run it yourself</p>
-      <h1>Pick a mode.<br />Start the stack.</h1>
+      <h1>Pick a stack.<br />Open the right port.</h1>
       <p class="dev-lede">
-        Docker for a full evaluation. Hybrid for day-to-day coding. Apps only
-        when the database containers are already up.
+        Hybrid for day-to-day coding on <code>:4200</code>. Complete Docker to
+        evaluate on <code>:8080</code>. The Hybrid shortcut (data already up)
+        is still Hybrid — still <code>:4200</code>.
       </p>
       <div class="dev-actions">
         <a
           class="ot-btn ot-btn--primary"
           routerLink="."
-          fragment="modes"
-          (click)="modesTitle.focus()"
+          fragment="hybrid"
+          (click)="hybridTitle.focus()"
         >
-          Choose a mode <span aria-hidden="true">↓</span>
+          Hybrid recipe <span aria-hidden="true">↓</span>
         </a>
         <a
           class="dev-link"
@@ -22,19 +23,19 @@
           fragment="docker"
           (click)="dockerTitle.focus()"
         >
-          Docker recipe <span aria-hidden="true">↓</span>
+          Complete Docker <span aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
     <aside class="dev-hero__aside" aria-label="Local setup overview">
-      <p class="dev-kicker">Two entry points</p>
-      <p class="start-address">:8080 · Docker</p>
+      <p class="dev-kicker">Two stacks</p>
       <p class="start-address">:4200 · Hybrid</p>
-      <p>One mode at a time. Do not run both stacks together.</p>
+      <p class="start-address">:8080 · Complete Docker</p>
+      <p>One stack at a time. Do not run both together.</p>
       <dl class="dev-facts">
         <div>
           <dt>Prerequisites</dt>
-          <dd>Docker + Compose + Make (all modes)</dd>
+          <dd>Docker + Compose + Make</dd>
         </div>
         <div>
           <dt>Hybrid also needs</dt>
@@ -54,20 +55,14 @@
     aria-labelledby="modes-title"
   >
     <div class="dev-section__heading">
-      <p class="dev-kicker">00 / Modes</p>
+      <p class="dev-kicker">00 / Stacks</p>
       <a [href]="urls.docsGetStarted">Docs reference ↗</a>
     </div>
     <h2 #modesTitle id="modes-title" tabindex="-1">
-      Three ways to run locally.
+      Two ways to run locally.
     </h2>
+    <ot-stack-figure />
     <dl class="dev-facts persistence">
-      <div>
-        <dt>Docker · complete stack</dt>
-        <dd>
-          Everything in Compose. UI on <code>localhost:8080</code>. Fastest
-          evaluation path.
-        </dd>
-      </div>
       <div>
         <dt>Hybrid · develop on the host</dt>
         <dd>
@@ -76,14 +71,121 @@
         </dd>
       </div>
       <div>
-        <dt>Apps only</dt>
+        <dt>Hybrid shortcut · data already up</dt>
         <dd>
-          Data containers already running. Start only
-          <code>make run</code>, <code>start:api</code>, and
-          <code>start:www</code>.
+          Same Hybrid stack. Skip data startup; run only
+          <code>make run</code>, <code>npm run start:api</code>, and
+          <code>npm run start:www</code>. UI still <code>:4200</code>
+          (sometimes called apps only).
+        </dd>
+      </div>
+      <div>
+        <dt>Complete Docker · evaluate</dt>
+        <dd>
+          Everything in one Compose app container. UI on
+          <code>localhost:8080</code>.
         </dd>
       </div>
     </dl>
+  </section>
+
+  <section
+    id="hybrid"
+    class="dev-section ot-container"
+    aria-labelledby="hybrid-title"
+  >
+    <div class="dev-section__heading">
+      <p class="dev-kicker">01 / Hybrid</p>
+      <a [href]="urls.docsDevelop">Full development guide ↗</a>
+    </div>
+    <div class="dev-split">
+      <div class="dev-prose">
+        <h2 #hybridTitle id="hybrid-title" tabindex="-1">
+          Data in Docker.<br />Apps on the host.
+        </h2>
+        <p>
+          Install Node.js 24, npm, and Rust using
+          <code>backend/rust-toolchain.toml</code>. Keep Docker and Compose for
+          PostgreSQL and PostgREST. Product repository access is required.
+        </p>
+        <p>
+          <code>make docker-run</code> starts Hybrid data only — not the
+          workstation. <code>make docker-run-dev</code> is Complete Docker.
+        </p>
+        <a [href]="urls.docsMake">Make command guide ↗</a>
+        <div class="dev-note">
+          <h3>The hybrid volume is different</h3>
+          <p>
+            <code>make docker-run</code> recreates the separate SQL container
+            without automatically reattaching its old anonymous volume. Back up
+            or explicitly manage that data before running it again.
+          </p>
+        </div>
+      </div>
+      <ol class="start-steps">
+        <li>
+          <h3><span>01</span> Clone</h3>
+          <ot-code-block [code]="clone" label="Clone commands" meta="git" />
+        </li>
+        <li>
+          <h3><span>02</span> Environment</h3>
+          <ot-code-block
+            [code]="envFiles"
+            label="Create environment files"
+            meta="env"
+          />
+          <ot-code-block
+            [code]="backendEnv"
+            label="backend/.env Hybrid defaults"
+            meta="POSTGRES_*"
+          />
+        </li>
+        <li>
+          <h3><span>03</span> Data services</h3>
+          <ot-code-block
+            [code]="hybridData"
+            label="Hybrid data one-shot"
+            meta="make docker-run"
+          />
+          <p>
+            Piecewise (same outcome): build/run SQL, then PostgREST in another
+            terminal after Postgres is ready.
+          </p>
+          <ot-code-block
+            [code]="hybridPiecewise"
+            label="Piecewise SQL"
+            meta="sql"
+          />
+          <ot-code-block
+            [code]="hybridRest"
+            label="Piecewise PostgREST"
+            meta="rest"
+          />
+        </li>
+        <li>
+          <h3><span>04</span> Three host terminals</h3>
+          <ot-code-block
+            [code]="hybridRust"
+            label="Rust API"
+            meta=":2000"
+          />
+          <ot-code-block [code]="hybridApi" label="NestJS" meta=":3000" />
+          <ot-code-block [code]="hybridWww" label="Angular" meta=":4200" />
+        </li>
+        <li>
+          <h3><span>05</span> Open localhost:4200</h3>
+          <ot-code-block
+            [code]="hybridHealth"
+            label="Hybrid health checks"
+            meta="curl"
+          />
+          <p>
+            Stop data with <code>make docker-stop</code>. If data is already up,
+            skip step 03 (Hybrid shortcut — still <code>:4200</code>).
+          </p>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <section
@@ -92,21 +194,17 @@
     aria-labelledby="docker-title"
   >
     <div class="dev-section__heading">
-      <p class="dev-kicker">01 / Docker</p>
+      <p class="dev-kicker">02 / Complete Docker</p>
       <a [href]="urls.docsGetStarted">Installation reference ↗</a>
     </div>
     <div class="dev-split">
       <div class="dev-prose">
         <h2 #dockerTitle id="docker-title" tabindex="-1">
-          One local stack.<br />All the services.
+          One container.<br />UI on :8080.
         </h2>
         <p>
-          Run these commands from the product repository root. Compose needs
-          both environment files, even when the backend file is empty.
-        </p>
-        <p>
-          Keep the foreground logs open while the image builds and the services
-          start. Then open <code>http://localhost:8080</code>.
+          Run from the product repository root. Compose needs both environment
+          files, even when the backend file is empty.
         </p>
         <div class="dev-note">
           <h3>Keep it local</h3>
@@ -120,38 +218,24 @@
       </div>
       <ol class="start-steps">
         <li>
-          <h3><span>01</span> Clone the product repository</h3>
-          <div class="dev-code">
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="Clone commands"
-            ><code>{{ clone }}</code></pre>
-          </div>
+          <h3><span>01</span> Clone</h3>
+          <ot-code-block [code]="clone" label="Clone commands" meta="git" />
         </li>
         <li>
-          <h3><span>02</span> Prepare the environment and run</h3>
-          <div class="dev-code">
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="Docker setup commands"
-            ><code>{{ start }}</code></pre>
-          </div>
+          <h3><span>02</span> Configure and start</h3>
+          <ot-code-block
+            [code]="dockerStart"
+            label="Complete Docker start"
+            meta="make docker-run-dev"
+          />
         </li>
         <li>
-          <h3><span>03</span> Check both APIs in another terminal</h3>
-          <div class="dev-code">
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="Local health checks"
-            ><code>{{ health }}</code></pre>
-          </div>
-          <p>
-            These endpoints check NestJS and Rust separately. They do not verify
-            every exchange connection or AI provider.
-          </p>
+          <h3><span>03</span> Open localhost:8080</h3>
+          <ot-code-block
+            [code]="dockerHealth"
+            label="Complete Docker health"
+            meta=":8080"
+          />
         </li>
       </ol>
     </div>
@@ -160,11 +244,11 @@
   <section class="dev-band" aria-labelledby="data-title">
     <div class="ot-container dev-split">
       <div class="dev-prose">
-        <p class="dev-kicker">02 / Stop is not reset</p>
+        <p class="dev-kicker">03 / Stop is not reset</p>
         <h2 id="data-title">Know what<br />happens to your data.</h2>
         <p>
-          The complete app uses a named PostgreSQL volume. Stopping containers
-          and deleting that volume are different operations.
+          Complete Docker uses a named PostgreSQL volume. Hybrid SQL uses an
+          anonymous volume. Stopping and deleting are different operations.
         </p>
         <a [href]="urls.docsDatabase">Database and persistence guide ↗</a>
       </div>
@@ -172,105 +256,43 @@
         <div>
           <dt><code>make docker-stop-dev</code></dt>
           <dd>
-            Stops the application containers. Retains the named database volume.
+            Stops Complete Docker containers. Retains the named database volume.
           </dd>
         </div>
         <div>
           <dt><code>make docker-clean-dev</code></dt>
           <dd>
-            <strong>Deletes the volume and all its data.</strong> Back up what
-            you need before resetting.
+            <strong>Deletes the Complete Docker volume and all its data.</strong>
+            Back up what you need before resetting.
           </dd>
         </div>
         <div>
-          <dt>Updating the schema</dt>
-          <dd>
-            Existing databases are not automatically migrated. A restart does
-            not apply changes to the initialization SQL.
-          </dd>
+          <dt><code>make docker-stop</code></dt>
+          <dd>Stops Hybrid SQL + PostgREST without a volume cleanup target.</dd>
         </div>
       </dl>
     </div>
   </section>
 
-  <section
-    id="hybrid"
-    class="dev-section ot-container"
-    aria-labelledby="hybrid-title"
-  >
-    <div class="dev-section__heading">
-      <p class="dev-kicker">03 / Hybrid</p>
-      <a [href]="urls.docsDevelop">Full development guide ↗</a>
-    </div>
-    <div class="dev-split">
-      <div class="dev-prose">
-        <h2 #hybridTitle id="hybrid-title" tabindex="-1">
-          Separate services.<br />A closer feedback loop.
-        </h2>
-        <p>
-          Install Node.js 24, npm, and Rust using
-          <code>backend/rust-toolchain.toml</code>. Keep Docker and Compose for
-          PostgreSQL and PostgREST.
-        </p>
-        <p>
-          Configure the backend's required <code>POSTGRES_*</code> variables
-          before starting Rust. Review the frontend environment example for its
-          service URLs and session configuration.
-        </p>
-        <a [href]="urls.github + '/blob/dev/backend/README.md'"
-          >Backend configuration ↗</a
-        >
-        <div class="dev-note">
-          <h3>The hybrid volume is different</h3>
-          <p>
-            <code>make docker-run</code> recreates the separate SQL container
-            without automatically reattaching its old anonymous volume. Back up
-            or explicitly manage that data before running it again.
-          </p>
-        </div>
-      </div>
-      <div class="dev-stack">
-        <div class="dev-code">
-          <p class="dev-code__label">Repository root / data services + Rust</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Start data services and Rust"
-          ><code>{{ hybrid }}</code></pre>
-        </div>
-        <div class="dev-code">
-          <p class="dev-code__label">Second terminal / NestJS</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Start NestJS"
-          ><code>{{ frontend }}</code></pre>
-        </div>
-        <div class="dev-code">
-          <p class="dev-code__label">Third terminal / Angular</p>
-          <pre
-            tabindex="0"
-            role="region"
-            aria-label="Start Angular"
-          ><code>{{ browser }}</code></pre>
-        </div>
-        <p class="dev-caption">
-          <code>make run</code> builds MCP and runs Rust in the foreground. Stop
-          the separate data services with <code>make docker-stop</code>. If data
-          is already up, skip <code>make docker-run</code> (apps-only mode).
-        </p>
-      </div>
-    </div>
-  </section>
-
   <section class="dev-section ot-container" aria-labelledby="ports-title">
     <div class="dev-section__heading">
-      <p class="dev-kicker">04 / Find the right service</p>
+      <p class="dev-kicker">04 / Ports by stack</p>
       <a [href]="urls.docsTroubleshooting">Troubleshooting ↗</a>
     </div>
     <h2 id="ports-title">Default development ports.</h2>
+    <h3 class="port-group-title">Hybrid · UI :4200</h3>
     <ul class="port-list">
-      @for (row of ports; track row.port) {
+      @for (row of hybridPorts; track row.port) {
+      <li>
+        <code>:{{ row.port }}</code>
+        <strong>{{ row.service }}</strong>
+        <span>{{ row.path }}</span>
+      </li>
+      }
+    </ul>
+    <h3 class="port-group-title">Complete Docker · UI :8080</h3>
+    <ul class="port-list">
+      @for (row of dockerPorts; track row.port) {
       <li>
         <code>:{{ row.port }}</code>
         <strong>{{ row.service }}</strong>
@@ -279,9 +301,9 @@
       }
     </ul>
     <p class="dev-caption">
-      The Docker development MCP port is bound to loopback. These are defaults,
-      not checks of running services. Review configuration if a port is already
-      in use.
+      Defaults, not live checks. Review configuration if a port is already in
+      use. See <a [href]="urls.docsMake">Make commands</a> for target → port
+      mapping.
     </p>
     <div class="dev-next">
       <div>

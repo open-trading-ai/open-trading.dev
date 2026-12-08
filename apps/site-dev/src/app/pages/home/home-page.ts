@@ -1,10 +1,12 @@
 import { Component, ElementRef, signal, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CodeBlock } from '../../shared/code-block/code-block';
+import { StackFigure } from '../../shared/stack-figure/stack-figure';
 import { siteUrls } from '../../site-urls';
 
 @Component({
   selector: 'ot-home-page',
-  imports: [RouterLink],
+  imports: [RouterLink, CodeBlock, StackFigure],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -19,21 +21,31 @@ export class HomePage {
   private readonly tabButtons =
     viewChildren<ElementRef<HTMLButtonElement>>('workbenchTab');
 
-  protected readonly localCommands = `test -f frontend/.env || \\
+  protected readonly cloneCommands = `git clone https://github.com/open-trading-ai/OpenTrading.git
+cd OpenTrading`;
+
+  protected readonly hybridData = `make docker-run`;
+
+  protected readonly hybridRust = `make run`;
+
+  protected readonly hybridApi = `cd frontend
+npm ci
+npm run start:api`;
+
+  protected readonly hybridWww = `cd frontend
+npm run start:www`;
+
+  protected readonly hybridHealth = `curl --fail --show-error http://localhost:3000/api/health
+curl --fail --show-error http://localhost:2000/health`;
+
+  protected readonly dockerCommands = `test -f frontend/.env || \\
   cp frontend/.env.example frontend/.env
 test -f backend/.env || touch backend/.env
 
 make docker-run-dev`;
 
-  protected readonly hybridCommands = `make docker-run
-make run
-# other terminals: start:api · start:www`;
-
-  protected readonly cloneCommands = `git clone https://github.com/open-trading-ai/OpenTrading.git
-cd OpenTrading`;
-
-  protected readonly healthCommands = `curl http://localhost:8080/api/health
-curl http://localhost:8080/trading/health`;
+  protected readonly dockerHealth = `curl --fail --show-error http://localhost:8080/api/health
+curl --fail --show-error http://localhost:8080/trading/health`;
 
   protected readonly mcpRequest = `{
   "jsonrpc": "2.0",

@@ -88,22 +88,16 @@
           </p>
         </div>
         <div class="dev-stack">
-          <div class="dev-code">
-            <p class="dev-code__label">Frontend / install, lint, test</p>
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="Frontend contribution checks"
-            ><code>{{ frontendSetup }}</code></pre>
-          </div>
-          <div class="dev-code">
-            <p class="dev-code__label">Repository metadata and documentation</p>
-            <pre
-              tabindex="0"
-              role="region"
-              aria-label="Metadata and documentation checks"
-            ><code>{{ metadataChecks }}</code></pre>
-          </div>
+          <ot-code-block
+            [code]="frontendSetup"
+            label="Frontend contribution checks"
+            meta="frontend"
+          />
+          <ot-code-block
+            [code]="metadataChecks"
+            label="Metadata and documentation checks"
+            meta="metadata"
+          />
           <p class="dev-caption">
             Full Rust, desktop and advisory checks are documented in the
             contribution guide. Do not report checks as passing if their

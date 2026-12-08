@@ -46,9 +46,17 @@ uses an optimized export of the supplied
 
 Secondary pages use large sans-serif openings, indexed sections and concrete
 reference material: setup sequences, a branching architecture map, MCP request
-contracts, contribution checks and release channels. Keep text-led links to the
-reference docs rather than duplicating the full manual.
+contracts, contribution checks and release channels. Keep site recipes
+**runnable** (clone, real `npm run` lines, separate terminals). Put the Make
+encyclopedia and long walkthroughs in the docs. Show the same local-stack ASCII
+figure on the developer home Local tab, get-started, docs home, get-started, and
+develop pages.
 
+- Two stacks only: Hybrid (`:4200`) and Complete Docker (`:8080`). Call the
+  later-session path “Hybrid shortcut (sometimes called apps only)” — same UI
+  port. Never present apps-only as a third stack.
+- `make docker-run` is Hybrid data; `make docker-run-dev` is Complete Docker.
+- Every command block on the Angular site uses the shared copy button component.
 - Differentiate Docker's named data volume from the hybrid SQL service's
   anonymous volume. Put deletion warnings next to destructive commands.
 - Describe MCP requirements per tool; not every market tool calls the Rust HTTP

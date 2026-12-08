@@ -10,9 +10,12 @@ description: Diagnose startup, database, MCP, and provider problems before reset
 
 ## Establish a baseline
 
-For the complete Docker stack, run from the product repository root:
+Pick the stack you started. Hybrid UI is **:4200**; Complete Docker UI is
+**:8080**. Do not mix the two stacks.
 
-```sh title="Terminal · non-destructive diagnostics"
+For **Complete Docker**, run from the product repository root:
+
+```sh title="Terminal · Complete Docker diagnostics"
 docker compose -f docker/docker-compose.app.yml --project-directory . ps
 docker compose -f docker/docker-compose.app.yml --project-directory . logs --tail=100
 curl --fail --show-error http://localhost:8080/api/health
@@ -23,9 +26,15 @@ Use your configured UI port if it is not `8080`. Successful health responses
 help establish which services are reachable; they do not guarantee that every
 exchange, AI provider or user workflow is working.
 
-For a host hybrid stack, check `http://localhost:3000/api/health` and
-`http://localhost:2000/health` directly. Read the Angular, NestJS and Rust
-terminal output separately.
+For **Hybrid** (or the Hybrid shortcut when data is already up), open
+[localhost:4200](http://localhost:4200) and check Nest / Rust directly:
+
+```sh title="Terminal · Hybrid health"
+curl --fail --show-error http://localhost:3000/api/health
+curl --fail --show-error http://localhost:2000/health
+```
+
+Read the Angular, NestJS and Rust terminal output separately.
 
 ## The application does not start
 

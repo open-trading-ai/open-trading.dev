@@ -201,6 +201,23 @@
   border: 1px solid #393c42;
 }
 
+.code-sample:has(ot-code-block) {
+  border: 0;
+  background: transparent;
+}
+
+.code-sample:has(ot-code-block) .code-sample__label {
+  padding-inline: 0;
+  border-bottom: 0;
+  margin-bottom: 0.35rem;
+}
+
+.setup-steps ot-code-block + ot-code-block,
+.local-start__caution ot-code-block {
+  display: block;
+  margin-top: 0.65rem;
+}
+
 .code-sample__label {
   display: flex;
   justify-content: space-between;

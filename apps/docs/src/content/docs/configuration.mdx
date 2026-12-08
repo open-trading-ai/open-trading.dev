@@ -59,6 +59,9 @@ To disable HTTP MCP for a local run:
 MCP_HTTP_ENABLED=false make docker-run-dev
 ```
 
+`make docker-run-dev` is **Complete Docker** (UI `:8080`). Hybrid data uses
+`make docker-run` instead — see [Get started](/get-started/).
+
 The app's in-process/subprocess MCP use is separate from exposing HTTP MCP.
 Do not assume disabling the HTTP listener disables AI features.
 

@@ -1,0 +1,71 @@
+---
+title: Make commands
+description: What each common Make target starts, which ports it uses, and how Hybrid differs from Complete Docker.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<p class="lead">
+  Run these from the product repository root. Local stacks and the ASCII figure
+  live in [Get started](/get-started/) and [Local development](/develop/).
+</p>
+
+<Aside title="Name collision">
+  `make docker-run` starts Hybrid **data only** (Postgres + PostgREST).
+  `make docker-run-dev` starts the **Complete Docker** app on `:8080`. They are
+  not interchangeable.
+</Aside>
+
+## Hybrid data (SQL + PostgREST)
+
+| Command | Effect | Ports / notes |
+| --- | --- | --- |
+| `make docker-build-sql` | Build the Hybrid Postgres image | Image only; after SQL Dockerfile / `init.sql` changes |
+| `make docker-run-sql` | Start Postgres (foreground) | **:5433** |
+| `make docker-stop-sql` | Stop the SQL Compose project | — |
+| `make docker-clean-sql` | Stop SQL and **delete** its volume | Destructive |
+| `make docker-run-rest` | Start PostgREST (foreground; needs SQL) | **:2345** |
+| `make docker-stop-rest` | Stop PostgREST | — |
+| `make docker-run` | Recreate SQL + PostgREST detached | **:5433** + **:2345**; not the UI |
+| `make docker-stop` | Stop REST then SQL | Keeps volumes |
+
+## Complete Docker (all-in-one)
+
+| Command | Effect | Ports / notes |
+| --- | --- | --- |
+| `make docker-run-dev` | Complete app container (foreground) | UI **:8080**; MCP `127.0.0.1:8181` |
+| `make docker-run-dev-detached` | Same stack in the background | Same ports |
+| `make docker-stop-dev` | Stop app containers; keep named volume | — |
+| `make docker-clean-dev` | Stop and **delete** the app data volume | Destructive |
+
+## Host apps and MCP
+
+| Command | Effect | Ports / notes |
+| --- | --- | --- |
+| `make run` | Build MCP, run Rust API | Host **:2000** |
+| `make run-mcp` | MCP over stdio | Talks to `:2000` / `:3000` |
+| `make run-mcp-http` | MCP over HTTP | Host **:8181** |
+| `npm run start:api` (in `frontend/`) | NestJS | Host **:3000** |
+| `npm run start:www` (in `frontend/`) | Angular workstation | Host **:4200** |
+
+Preferred Cursor MCP entry: bash `.cursor/scripts/open-trading-mcp.sh` from the
+product repo root — see [MCP tools](/mcp/).
+
+## Desktop and WASM
+
+| Command | Effect |
+| --- | --- |
+| `make desktop-dev` / `make tauri-dev` | Desktop shell; start Hybrid data first |
+| `make desktop-electron` / `make desktop-tauri` | Package installers |
+| `make pack` | Rebuild `wasm/pkg/` |
+
+## Checks
+
+| Command | Effect |
+| --- | --- |
+| `make ci-backend` / `make ci-wasm` / `make ci-tauri` | Project CI slices |
+| `make lint-frontend` / `make test-frontend` | Frontend checks |
+| `make help` | Curated common targets |
+
+Source: the
+[product Make guide](https://github.com/open-trading-ai/OpenTrading/blob/dev/docs/MAKE.md).

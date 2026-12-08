@@ -1,18 +1,51 @@
 ---
+const stackFigure = `  Two local stacks — pick one. Do not mix.
+
+  ┌─ Hybrid (develop) ─────────────────────────────────────────┐
+  │  Browser ──► localhost:4200  Angular (host)                │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Nest :3000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │            Rust :2000 (host)                               │
+  │                 │                                          │
+  │                 ▼                                          │
+  │   Docker data:  Postgres :5433   PostgREST :2345           │
+  │                                                            │
+  │  First time / cold data:  make docker-run                  │
+  │    (or: docker-build-sql → docker-run-sql → docker-run-rest)│
+  │  Host apps (3 terminals): make run · start:api · start:www │
+  │  Later session, data still up: start only the 3 host apps  │
+  │    (“apps only” shortcut — still this stack, still :4200)  │
+  └────────────────────────────────────────────────────────────┘
+
+  ┌─ Complete Docker (evaluate) ───────────────────────────────┐
+  │  Browser ──► localhost:8080  nginx + Nest + Rust + DB      │
+  │                 (one container: open-trading)              │
+  │  MCP HTTP loopback: 127.0.0.1:8181                         │
+  │  Command: make docker-run-dev                              │
+  └────────────────────────────────────────────────────────────┘
+
+  MCP (hybrid): client → bash .cursor/scripts/open-trading-mcp.sh
+                → tools call Nest :3000 and/or Rust :2000`;
+
 const paths = [
   {
     number: '01',
     title: 'Install',
-    summary: 'Your first local workstation.',
-    description: 'Build and start the complete Docker stack, check its health, and open the application.',
+    summary: 'Clone and pick a stack.',
+    description:
+      'Hybrid on :4200 for coding, or Complete Docker on :8080 to evaluate. Same figure as the product guide.',
     label: 'Get started',
     href: '/get-started/',
   },
   {
     number: '02',
     title: 'Develop',
-    summary: 'Work on the application.',
-    description: 'Run services separately and find your way around the Angular, NestJS, and Rust stack.',
+    summary: 'Hybrid day-to-day.',
+    description:
+      'SQL + PostgREST in Docker; Rust, Nest, and Angular on the host. Open localhost:4200.',
     label: 'Local development',
     href: '/develop/',
   },
@@ -20,7 +53,8 @@ const paths = [
     number: '03',
     title: 'Integrate',
     summary: 'Connect your AI tools.',
-    description: 'Use the MCP server from an external client. Understand transports, services, and sessions.',
+    description:
+      'Use the MCP wrapper script from the product repo. Point at Nest and Rust for your stack.',
     label: 'MCP tools',
     href: '/mcp/',
   },
@@ -36,6 +70,25 @@ const paths = [
 ---
 
 <div class="docs-home not-content">
+  <section class="stack-overview" aria-labelledby="local-stacks">
+    <div class="section-heading">
+      <h2 id="local-stacks">Local stacks</h2>
+      <span class="docs-eyebrow" aria-hidden="true">Pick one · do not mix</span>
+    </div>
+    <p class="stack-caption">
+      Hybrid = fast reload on <code>:4200</code>. Complete Docker = one container on
+      <code>:8080</code>. “Apps only” is the Hybrid shortcut when data is already
+      up — still <code>:4200</code>.
+    </p>
+    <pre class="stack-figure" tabindex="0"><code>{stackFigure}</code></pre>
+    <p class="stack-links">
+      <a href="/get-started/">Get started</a>
+      <span aria-hidden="true">·</span>
+      <a href="/develop/">Hybrid walkthrough</a>
+      <span aria-hidden="true">·</span>
+      <a href="/make/">Make commands</a>
+    </p>
+  </section>
   <section aria-labelledby="choose-a-path">
     <div class="section-heading">
       <h2 id="choose-a-path">Choose your next step</h2>
@@ -74,6 +127,52 @@ const paths = [
 <style>
   .docs-home {
     padding-top: 0.25rem;
+  }
+
+  .stack-overview {
+    margin-bottom: 2.5rem;
+  }
+
+  .stack-caption {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .stack-figure {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--ot-line);
+    border-radius: 0.375rem;
+    background: var(--ot-panel);
+    color: var(--sl-color-gray-1);
+    font-family: var(--sl-font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.55;
+  }
+
+  .stack-figure code {
+    font: inherit;
+    white-space: pre;
+  }
+
+  .stack-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.85rem 0 0;
+    color: var(--ot-muted);
+    font-size: 0.8125rem;
+  }
+
+  .stack-links a {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+    text-decoration-color: var(--sl-color-gray-4);
+    text-underline-offset: 0.3em;
   }
 
   .section-heading {

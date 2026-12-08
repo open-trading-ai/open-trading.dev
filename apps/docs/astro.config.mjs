@@ -57,6 +57,7 @@ export default defineConfig({
           label: 'Develop',
           items: [
             { label: 'Local development', slug: 'develop' },
+            { label: 'Make commands', slug: 'make' },
             { label: 'Architecture', slug: 'architecture' },
           ],
         },

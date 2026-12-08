@@ -13,33 +13,33 @@ import { Aside } from '@astrojs/starlight/components';
 ## Before you connect
 
 Use a local product checkout and Rust toolchain. MCP tools call Nest and Rust
-over HTTP, so those services must be up. Pick a local mode from
-[Get started](/get-started/) (Docker `:8080`, Hybrid `:4200`, or apps only), then
-point `OT_NEST_URL` / `OT_RUST_URL` at the matching APIs.
+over HTTP, so those services must be up. Pick a local stack from
+[Get started](/get-started/) (Hybrid `:4200`, Hybrid shortcut when data is
+already up, or Complete Docker `:8080`), then point `OT_NEST_URL` /
+`OT_RUST_URL` at the matching APIs.
+
+| Stack | Typical Nest / Rust URLs |
+| --- | --- |
+| Hybrid / shortcut | `http://localhost:3000` · `http://localhost:2000` |
+| Complete Docker | Proxied under `http://localhost:8080` (same host paths Nest/Rust expose through nginx) |
 
 The tool catalog is the contract:
 [`backend/crates/mcp/src/tool_catalog.rs`](https://github.com/open-trading-ai/OpenTrading/blob/dev/backend/crates/mcp/src/tool_catalog.rs).
 Use the client's `tools/list` result for current parameter schemas rather than
 guessing tool names or borrowing a different MCP server's API.
 
-## Connect over stdio
+## Connect over stdio (recommended)
 
-Build from the product repository root:
-
-```sh title="Terminal · build the MCP binary"
-cd backend
-cargo build --locked --bin open-trading-mcp
-```
-
-Add a server entry to your client's MCP configuration. Replace the absolute
-checkout path below with your actual path; on Windows the executable ends in
-`.exe`.
+Prefer the product repo wrapper. It builds and runs the local
+`open-trading-mcp` binary. Configure the client with **cwd = product repository
+root**, or pass an absolute path to the script in `args`.
 
 ```json title="Example · Cursor or Claude Desktop MCP configuration"
 {
   "mcpServers": {
     "open-trading-mcp": {
-      "command": "/absolute/path/to/open-trading/backend/target/debug/open-trading-mcp",
+      "command": "bash",
+      "args": [".cursor/scripts/open-trading-mcp.sh"],
       "env": {
         "OT_RUST_URL": "http://localhost:2000",
         "OT_NEST_URL": "http://localhost:3000"
@@ -49,9 +49,14 @@ checkout path below with your actual path; on Windows the executable ends in
 }
 ```
 
-The client launches the binary and communicates over stdin/stdout. There is no
+The client launches the process and communicates over stdin/stdout. There is no
 HTTP URL in this mode. Restart or reload the MCP server in the client after
-changing its configuration or rebuilding the binary.
+changing its configuration. For Hybrid, leave Nest and Rust on `:3000` / `:2000`
+as in the example.
+
+You can still build manually (`cd backend && cargo build --locked --bin open-trading-mcp`)
+and point `command` at the binary if you need that; the wrapper is the supported
+default.
 
 ## Connect over HTTP
 
@@ -62,7 +67,7 @@ make run-mcp-http
 ```
 
 Connect an MCP client or Inspector with **Streamable HTTP** at
-`http://localhost:8181`. The complete Docker app already exposes its HTTP MCP
+`http://localhost:8181`. The Complete Docker app already exposes its HTTP MCP
 listener at `http://127.0.0.1:8181` by default; do not start a second listener on
 the same port.
 
@@ -144,7 +149,7 @@ credential into a public example, issue, screenshot, or repository.
 4. Use the existing `NestClient` or `RustApiClient` for those service calls.
 5. Run the relevant checks, rebuild the binary, and reload the client's server.
 
-With a configured hybrid stack and market connectivity, run from the product
+With a configured Hybrid stack and market connectivity, run from the product
 root:
 
 ```sh title="Terminal · MCP validation"
