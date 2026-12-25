@@ -26,7 +26,9 @@
     'docs.open-trading.dev': { section: 'docs', domain: 'open-trading.dev' },
   };
 
-  const site = SITES[String(window.location.hostname || '').toLowerCase()];
+  const hostname = String(window.location.hostname || '').toLowerCase();
+  // Own properties only: inherited names such as 'constructor' must not pass the allowlist.
+  const site = Object.hasOwn(SITES, hostname) ? SITES[hostname] : undefined;
   if (window.__otGaBooted || !site) {
     return;
   }
@@ -148,8 +150,33 @@
 
   // --- one page_view per path + query change (hash-only changes ignored) ---
   let lastPath = null;
+  // Referrer of the previous view: the original document referrer, then each
+  // virtual page location, so SPA navigations do not all report the landing referrer.
+  let previousLocation = document.referrer;
+  // The initial view waits for DOMContentLoaded: this script runs in <head>,
+  // before the SPA has set the route title.
+  let initialPending = document.readyState === 'loading';
+  let initialView = null;
   function currentPath() {
     return window.location.pathname + window.location.search;
+  }
+  function sendView(pagePath, pageLocation) {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      page_location: pageLocation,
+      page_title: document.title,
+      page_referrer: previousLocation,
+      site_section: GA_SITE_SECTION,
+    });
+    previousLocation = pageLocation;
+  }
+  // Sends the deferred initial view once, before any later view.
+  function flushInitialView() {
+    if (initialView) {
+      const view = initialView;
+      initialView = null;
+      sendView(view.pagePath, view.pageLocation);
+    }
   }
   function sendPageView() {
     const path = currentPath();
@@ -161,13 +188,15 @@
     // rewrite the page_view that was scheduled for this route.
     const pagePath = path;
     const pageLocation = window.location.href;
+    if (initialPending) {
+      initialPending = false;
+      initialView = { pagePath: pagePath, pageLocation: pageLocation };
+      document.addEventListener('DOMContentLoaded', flushInitialView);
+      return;
+    }
+    flushInitialView();
     window.setTimeout(function () {
-      window.gtag('event', 'page_view', {
-        page_path: pagePath,
-        page_location: pageLocation,
-        page_title: document.title,
-        site_section: GA_SITE_SECTION,
-      });
+      sendView(pagePath, pageLocation);
     }, 0);
   }
   function wrapHistory(name) {
@@ -276,9 +305,12 @@
 
   function maybeBanner() {
     // Re-read: another tab on the same domain may have decided meanwhile.
-    if (readChoice() === null) {
+    const current = readChoice();
+    if (current === null) {
       showBanner();
     } else {
+      // Apply the re-read choice: another tab may have changed it since the load-time read.
+      window.gtag('consent', 'update', current === 'granted' ? ANALYTICS_GRANTED : DENIED);
       removeBanner();
     }
   }
