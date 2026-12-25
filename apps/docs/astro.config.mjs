@@ -85,6 +85,10 @@ export default defineConfig({
       ],
       head: [
         {
+          tag: 'script',
+          attrs: { src: '/ga-consent.js' },
+        },
+        {
           tag: 'meta',
           attrs: {
             name: 'theme-color',
