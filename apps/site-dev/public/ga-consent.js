@@ -157,6 +157,8 @@
   // before the SPA has set the route title.
   let initialPending = document.readyState === 'loading';
   let initialView = null;
+  // Views that happen before the deferred initial view is sent, kept in order.
+  const queuedViews = [];
   function currentPath() {
     return window.location.pathname + window.location.search;
   }
@@ -170,11 +172,15 @@
     });
     previousLocation = pageLocation;
   }
-  // Sends the deferred initial view once, before any later view.
+  // Sends the deferred initial view once, then any views queued before it.
   function flushInitialView() {
     if (initialView) {
       const view = initialView;
       initialView = null;
+      sendView(view.pagePath, view.pageLocation);
+    }
+    while (queuedViews.length) {
+      const view = queuedViews.shift();
       sendView(view.pagePath, view.pageLocation);
     }
   }
@@ -194,7 +200,10 @@
       document.addEventListener('DOMContentLoaded', flushInitialView);
       return;
     }
-    flushInitialView();
+    if (initialView) {
+      queuedViews.push({ pagePath: pagePath, pageLocation: pageLocation });
+      return;
+    }
     window.setTimeout(function () {
       sendView(pagePath, pageLocation);
     }, 0);
