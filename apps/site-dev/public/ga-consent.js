@@ -159,14 +159,33 @@
   let initialView = null;
   // Views that happen before the deferred initial view is sent, kept in order.
   const queuedViews = [];
+  // Title last seen on each path + query, so a deferred view keeps the title of
+  // its own route even if the title has moved on before the view is sent.
+  const titlesByPath = {};
+  let lastTitle = document.title;
+  function rememberTitle() {
+    if (document.title !== lastTitle) {
+      lastTitle = document.title;
+      titlesByPath[currentPath()] = lastTitle;
+    }
+  }
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(rememberTitle).observe(document, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+  }
   function currentPath() {
     return window.location.pathname + window.location.search;
   }
   function sendView(pagePath, pageLocation) {
+    rememberTitle();
+    const ownTitle = Object.hasOwn(titlesByPath, pagePath) ? titlesByPath[pagePath] : document.title;
     window.gtag('event', 'page_view', {
       page_path: pagePath,
       page_location: pageLocation,
-      page_title: document.title,
+      page_title: ownTitle,
       page_referrer: previousLocation,
       site_section: GA_SITE_SECTION,
     });
