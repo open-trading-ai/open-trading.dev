@@ -163,6 +163,8 @@
   // its own route even if the title has moved on before the view is sent.
   const titlesByPath = {};
   let lastTitle = document.title;
+  // The landing path starts with the title served in the HTML.
+  titlesByPath[currentPath()] = lastTitle;
   function rememberTitle() {
     if (document.title !== lastTitle) {
       lastTitle = document.title;
