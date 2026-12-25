@@ -12,6 +12,7 @@ const isOverview = Astro.locals.starlightRoute.id === '';
     <a href="https://github.com/open-trading-ai/OpenTrading">Source</a>
     <a href="/security/">Security</a>
     <a href="https://github.com/open-trading-ai/OpenTrading/blob/dev/LICENSE">BUSL-1.1</a>
+    <button type="button" class="docs-footer__cookies" data-ot-cookies>Cookies</button>
   </nav>
   <div class="docs-footer__signature">
     <img
@@ -55,6 +56,21 @@ const isOverview = Astro.locals.starlightRoute.id === '';
     color: var(--sl-color-white);
   }
 
+  .docs-footer__cookies {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--sl-color-gray-4);
+    cursor: pointer;
+  }
+
+  .docs-footer__cookies:hover {
+    color: var(--sl-color-white);
+  }
+
   .docs-footer__signature {
     display: flex;
     align-items: center;
@@ -76,3 +92,15 @@ const isOverview = Astro.locals.starlightRoute.id === '';
     line-height: 1.75;
   }
 </style>
+
+<script>
+  // Reopens the consent banner served by ga-consent.js (absent outside prod hosts).
+  document.querySelectorAll<HTMLButtonElement>('[data-ot-cookies]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const consent = (window as Window & { otConsent?: { open?: () => void } }).otConsent;
+      if (consent && typeof consent.open === 'function') {
+        consent.open();
+      }
+    });
+  });
+</script>

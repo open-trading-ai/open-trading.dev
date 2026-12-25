@@ -130,6 +130,22 @@
   color: var(--ot-text-muted);
 }
 
+.footer__cookies {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ot-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer__cookies:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 60rem) {
   .footer__main {
     grid-template-columns: minmax(0, 1fr);
