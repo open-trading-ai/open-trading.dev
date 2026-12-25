@@ -11,4 +11,13 @@ import { siteUrls } from '../../site-urls';
 export class SiteFooter {
   protected readonly urls = siteUrls;
   protected readonly year = new Date().getFullYear();
+
+  /** Reopens the consent banner served by ga-consent.js (absent outside prod hosts). */
+  protected openCookieSettings(): void {
+    const consent = (window as Window & { otConsent?: { open?: () => void } })
+      .otConsent;
+    if (consent && typeof consent.open === 'function') {
+      consent.open();
+    }
+  }
 }
