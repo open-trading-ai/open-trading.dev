@@ -135,6 +135,7 @@
     (document.head || document.documentElement).appendChild(tag);
   }
   if (!hadTag) {
+    window.gtag('set', { send_page_view: false });
     window.gtag('js', new Date());
     window.gtag('config', GA_MEASUREMENT_ID, {
       cookie_domain: GA_COOKIE_DOMAIN,
