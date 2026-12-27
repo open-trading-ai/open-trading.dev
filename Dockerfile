@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 RUN npx nx build site-dev --configuration=production
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/apps/site-dev/browser /usr/share/nginx/html
 EXPOSE 8080
